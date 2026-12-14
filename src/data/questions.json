@@ -1916,8 +1916,8 @@
   {
     "id": "cl-b-088",
     "source": "conaset-2024",
-    "topic": "normas-circulacion",
-    "chapter": 6,
+    "topic": "convivencia-vial",
+    "chapter": 3,
     "prompt": "¿Qué significa conducir 'a la defensiva'?",
     "options": [
       "Circular siempre por encima del límite de velocidad para anticiparse",
@@ -4028,8 +4028,8 @@
   {
     "id": "cl-b-184",
     "source": "conaset-2024",
-    "topic": "informaciones-importantes",
-    "chapter": 9,
+    "topic": "convivencia-vial",
+    "chapter": 3,
     "prompt": "¿Qué se entiende por 'conducción agresiva'?",
     "options": [
       "Circular a velocidad máxima en autopistas",
@@ -10196,8 +10196,8 @@
   {
     "id": "cl-b-462",
     "source": "conaset-classic",
-    "topic": "circunstancias-especiales",
-    "chapter": 7,
+    "topic": "convivencia-vial",
+    "chapter": 3,
     "prompt": "Hacerle saber cómo se siente. Encender y apagar sus luces delanteras repetidamente. Tratar de no reaccionar. Tocar la bocina. Usted está a punto de volver a casa conduciendo, pero no puede encontrar los anteojos que necesita usar para conducir. ¿Qué debería hacer usted?",
     "options": [
       "Conducir a casa lentamente por calles tranquilas.",
@@ -13559,5 +13559,3591 @@
     "explanation": null,
     "manualPage": 51,
     "manualExcerpt": "Una modificación legal en el año 2014, conocida como Ley Emilia, sanciona con cárcel efectiva de al menos un año a las personas conductoras, que en estado de ebriedad, generan lesiones gravísimas o la muerte a terceros. Además, se consideran delitos calificados: La reincidencia.…"
+  },
+  {
+    "id": "cl-b-ch3-01",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Qué se entiende por una buena Convivencia Vial según el Libro para la Conducción en Chile?",
+    "options": [
+      "Circular siempre a la velocidad máxima permitida para evitar congestión.",
+      "Una interacción armoniosa y segura donde conductores, usuarios de las vías, peatones y pasajeros se respetan entre sí.",
+      "Priorizar siempre el paso de los vehículos motorizados sobre peatones y ciclistas.",
+      "Usar la bocina para advertir a otros conductores de sus errores."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Una buena Convivencia Vial implica respeto mutuo entre todas las personas usuarias de las vías, logrando una interacción armoniosa y segura.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-02",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Cuál es la definición de Educación Vial según el manual oficial CONASET?",
+    "options": [
+      "El aprendizaje exclusivo de la mecánica básica del automóvil.",
+      "La adquisición de valores imprescindibles para la conducción, hábitos y actitudes positivas de convivencia, normas de comportamiento y conocimiento de señales.",
+      "La memorización de los montos de todas las multas de tránsito.",
+      "La práctica de maniobras de estacionamiento en espacios reducidos."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Educación Vial abarca valores (respeto, solidaridad, comprensión, perdón y tolerancia), normas de la Ley de Tránsito y el catálogo de señales.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-03",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Cuál es la meta final de la Seguridad Vial según el Libro para la Conducción en Chile?",
+    "options": [
+      "Aumentar la velocidad promedio en autopistas urbanas.",
+      "La eliminación total de los siniestros de tránsito, partiendo por su reducción y la minimización de sus consecuencias.",
+      "Reducir el consumo de combustible del parque automotriz.",
+      "Fiscalizar exclusivamente a los conductores principiantes."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Seguridad Vial busca eliminar los siniestros de tránsito, reduciendo su ocurrencia y minimizando sus consecuencias.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-04",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "En la mayoría de las personas conductoras, ¿cómo suele ser su percepción del riesgo al volante?",
+    "options": [
+      "Siempre superior al riesgo real.",
+      "Objetiva y exacta en todas las condiciones.",
+      "Suele estar por debajo del riesgo real, siendo subjetiva y poco realista.",
+      "Idéntica sin importar la experiencia o imprudencia del conductor."
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La percepción del riesgo suele estar por debajo del riesgo real, lo que lleva a asumir conductas imprudentes.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-05",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el Capítulo de Convivencia Vial, ¿cuál es el mayor riesgo a la hora de conducir?",
+    "options": [
+      "Conducir vehículos con transmisión manual.",
+      "La imprudencia y la falta de práctica de quienes conducen.",
+      "Circular durante el día en zonas residenciales.",
+      "Respetar los límites de velocidad establecidos."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual señala expresamente que la imprudencia y la falta de práctica de quienes conducen constituyen el mayor riesgo.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-06",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Cuál es el primer paso para combatir el crecimiento de la siniestralidad vial?",
+    "options": [
+      "Evitar conducir por carreteras interurbanas.",
+      "Eliminar la idea de que 'los siniestros de tránsito solo le ocurren a los demás'.",
+      "Aumentar la cilindrada de los vehículos particulares.",
+      "Confiar únicamente en los sistemas electrónicos del automóvil."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Adquirir una percepción objetiva del riesgo comienza por descartar la falsa creencia de que los siniestros solo les ocurren a otros.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-07",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Al no respetar una luz roja de un semáforo o un paso de peatones señalizado, ¿qué ocurre además de cometer una infracción a la Ley de Tránsito?",
+    "options": [
+      "Nada más, siempre que no haya Carabineros fiscalizando.",
+      "Se atenta contra la Convivencia Vial y se debilita el principio de confianza, poniendo en riesgo a sí mismo y a los demás.",
+      "Solo se expone a una advertencia verbal.",
+      "Se mejora la fluidez del tránsito en la intersección."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Infringir normas básicas como la luz roja atenta contra la Convivencia Vial y debilita el principio de confianza que permite circular con seguridad.",
+    "manualPage": 33,
+    "manualExcerpt": "Una buena Convivencia Vial es aquella en donde las personas conductoras de vehículos, usuarias de las vías, peatones y pasajeros, se respeten entre sí, resultando una interacción armoniosa y segura. Para lograr dicho cometido, es necesario que todas las person…"
+  },
+  {
+    "id": "cl-b-ch3-08",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿En qué consiste el 'principio de confianza' que inspira la convivencia ordenada en el tránsito?",
+    "options": [
+      "En confiar en que el vehículo nunca fallará mecánicamente.",
+      "En esperar que cada integrante del tránsito cumpla con su papel y respete las normas de convivencia y comportamiento vial.",
+      "En asumir que todos los peatones siempre cederán el paso a los automóviles.",
+      "En conducir sin reducir la velocidad en intersecciones sin semáforo."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El principio de confianza supone que cada usuario respetará su sentido de circulación, semáforos y prioridades, haciendo posible la circulación segura.",
+    "manualPage": 34,
+    "manualExcerpt": "principales factores de riesgo Las distracciones son un factor importante y una de las principales causas de siniestros. Alcohol y drogas, que disminuyen las facultades para conducir. Fatiga, cansancio, sueño o somnolencia, el consumo de fármacos o conducir en…"
+  },
+  {
+    "id": "cl-b-ch3-09",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el manual CONASET, ¿cuál de los siguientes grupos corresponde a los principales factores de riesgo que pueden generar la pérdida de control del vehículo?",
+    "options": [
+      "Distracciones, alcohol y drogas, fatiga/sueño/estrés/fármacos y velocidad inadecuada.",
+      "Color del vehículo, tipo de tapiz y antigüedad de la radio.",
+      "Circular por la pista derecha y mantener distancia de seguimiento.",
+      "Usar el cinturón de seguridad y revisar los espejos."
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual enumera cuatro grandes factores de riesgo: distracciones, alcohol y drogas, fatiga/sueño/fármacos/estrés, y velocidad inadecuada.",
+    "manualPage": 34,
+    "manualExcerpt": "principales factores de riesgo Las distracciones son un factor importante y una de las principales causas de siniestros. Alcohol y drogas, que disminuyen las facultades para conducir. Fatiga, cansancio, sueño o somnolencia, el consumo de fármacos o conducir en…"
+  },
+  {
+    "id": "cl-b-ch3-10",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Qué porcentaje aproximado de los siniestros con víctimas está relacionado con la velocidad inadecuada según el capítulo de Convivencia Vial?",
+    "options": [
+      "Menos del 5%.",
+      "La cuarta parte (25%) de los siniestros con víctimas.",
+      "Exactamente el 50%.",
+      "El 95% de los siniestros."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "El manual indica que la velocidad inadecuada está presente en la cuarta parte de los siniestros con víctimas.",
+    "manualPage": 34,
+    "manualExcerpt": "principales factores de riesgo Las distracciones son un factor importante y una de las principales causas de siniestros. Alcohol y drogas, que disminuyen las facultades para conducir. Fatiga, cansancio, sueño o somnolencia, el consumo de fármacos o conducir en…"
+  },
+  {
+    "id": "cl-b-ch3-11",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Cómo define el Libro para la Conducción en Chile el concepto de 'Entorno Vial'?",
+    "options": [
+      "Exclusivamente la superficie asfaltada de las autopistas concesionadas.",
+      "Un espacio de convivencia social donde se desarrollan las personas, mucho más que solo calles o carreteras.",
+      "El conjunto de talleres mecánicos y estaciones de servicio.",
+      "Solo las vías con más de dos pistas por sentido."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El Entorno Vial es un espacio de convivencia social utilizado por personas —peatones, ciclistas, pasajeros y conductores— que son en realidad el tránsito.",
+    "manualPage": 34,
+    "manualExcerpt": "principales factores de riesgo Las distracciones son un factor importante y una de las principales causas de siniestros. Alcohol y drogas, que disminuyen las facultades para conducir. Fatiga, cansancio, sueño o somnolencia, el consumo de fármacos o conducir en…"
+  },
+  {
+    "id": "cl-b-ch3-12",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el capítulo de Convivencia Vial, ¿cuál es el principio fundamental en la conducción de un vehículo?",
+    "options": [
+      "La rapidez para llegar a destino.",
+      "La precaución, admitiendo que todas las personas pueden equivocarse y practicando la conducción defensiva y preventiva.",
+      "La competencia con otros conductores en la vía.",
+      "Mantener siempre la prioridad a toda costa."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La precaución es el principio fundamental: debemos admitir que cualquiera puede cometer errores y conducir de forma defensiva y preventiva.",
+    "manualPage": 35,
+    "manualExcerpt": "La Convivencia Vial exige un compromiso con la Educación Vial, un compromiso con las demás personas y contigo misma/o. Quienes conducen automóviles deben ser conscientes de que son integrantes de la circulación, junto con peatones y ciclistas, que son las y lo…"
+  },
+  {
+    "id": "cl-b-ch3-13",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Cuál es considerada por el manual CONASET como la mejor virtud que se puede tener al conducir un vehículo en el Entorno Vial?",
+    "options": [
+      "La audacia al adelantar.",
+      "La solidaridad, que permite ceder el paso, dejar espacio para ser adelantado y considerar a usuarios vulnerables.",
+      "La velocidad de reacción en partidas de semáforo.",
+      "El uso frecuente de luces altas para abrir paso."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La solidaridad permite que el Entorno Vial funcione armónicamente mediante acciones como ceder el paso y respetar a los usuarios vulnerables.",
+    "manualPage": 35,
+    "manualExcerpt": "La Convivencia Vial exige un compromiso con la Educación Vial, un compromiso con las demás personas y contigo misma/o. Quienes conducen automóviles deben ser conscientes de que son integrantes de la circulación, junto con peatones y ciclistas, que son las y lo…"
+  },
+  {
+    "id": "cl-b-ch3-14",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Qué significa la clave de Convivencia Vial 'ver y ser visible'?",
+    "options": [
+      "Conducir siempre con las luces de emergencia encendidas.",
+      "Observar constantemente el entorno y asegurarse de que los demás usuarios perciban tu presencia, sin darla por hecho.",
+      "Mirar únicamente el vehículo que va inmediatamente delante.",
+      "Utilizar vidrios polarizados oscuros en el parabrisas."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La prevención exige ver oportunamente a los demás usuarios y hacerse visible, sin asumir jamás que otro conductor ya notó tu presencia.",
+    "manualPage": 35,
+    "manualExcerpt": "La Convivencia Vial exige un compromiso con la Educación Vial, un compromiso con las demás personas y contigo misma/o. Quienes conducen automóviles deben ser conscientes de que son integrantes de la circulación, junto con peatones y ciclistas, que son las y lo…"
+  },
+  {
+    "id": "cl-b-ch3-15",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Qué actitud debe mantener una persona conductora en todo momento para favorecer una buena Convivencia Vial?",
+    "options": [
+      "Una actitud apresurada para despejar las calles cuanto antes.",
+      "Una actitud segura, responsable, tranquila y considerada con las demás personas usuarias de las vías.",
+      "Una actitud indiferente frente a peatones y ciclistas.",
+      "Una actitud desafiante frente a conductores que cometen errores."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual recalca mantener siempre una actitud de respeto, calma, responsabilidad y consideración hacia todas las personas usuarias de las vías.",
+    "manualPage": 35,
+    "manualExcerpt": "La Convivencia Vial exige un compromiso con la Educación Vial, un compromiso con las demás personas y contigo misma/o. Quienes conducen automóviles deben ser conscientes de que son integrantes de la circulación, junto con peatones y ciclistas, que son las y lo…"
+  },
+  {
+    "id": "cl-b-sim-001",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL OCTOGONAL ROJA CON LA PALABRA PARE?",
+    "options": [
+      "DISMINUIR LA VELOCIDAD",
+      "DETENERSE COMPLETAMENTE ANTES DE LA LÍNEA DE PARE",
+      "CEDER EL PASO",
+      "PROHIBIDO CONTINUAR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 80,
+    "manualExcerpt": "Semáforo para el transporte público: En vías donde existen pistas exclusivas para buses pueden utilizarse semáforos especiales para regular el tránsito en los cruces. Estos semáforos afectan sólo a los vehículos que circulan por la pista exclusiva. Los colores de las luces…"
+  },
+  {
+    "id": "cl-b-sim-002",
+    "source": "conaset-2024",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL TRIANGULAR CON VÉRTICE HACIA ABAJO Y BORDE ROJO?",
+    "options": [
+      "PELIGRO ADELANTE",
+      "ZONA ESCOLAR",
+      "CEDA EL PASO",
+      "PROHIBIDO EL PASO"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 72,
+    "manualExcerpt": "Cuando circules detrás de una persona ciclista, debes prestar atención ante los cruces, ya que esta podría querer virar olvidando señalizar. No adelantes a una persona ciclista antes o en un cruce, y especialmente si vas a virar a la derecha. Espera que esta haya pasado la…"
+  },
+  {
+    "id": "cl-b-sim-003",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL CIRCULAR ROJA CON UNA BARRA HORIZONTAL BLANCA?",
+    "options": [
+      "VELOCIDAD MÁXIMA",
+      "PROHIBIDO EL PASO EN AMBAS DIRECCIONES",
+      "CEDA EL PASO",
+      "FIN DE RESTRICCIÓN"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 78,
+    "manualExcerpt": "Los semáforos En los cruces con altos flujos vehiculares se instalan semáforos para regular la circulación de los vehículos y aumentar la seguridad de los mismos. Pese a que estos buscan aportar a una buena Convivencia Vial, el no conocimiento de su significado o el…"
+  },
+  {
+    "id": "cl-b-sim-004",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA LÍNEA CONTINUA AMARILLA AL CENTRO DE LA CALZADA?",
+    "options": [
+      "PUEDE ADELANTAR CON PRECAUCIÓN",
+      "PROHIBIDO ADELANTAR EN AMBAS DIRECCIONES",
+      "SOLO PROHIBIDO ADELANTAR DE DERECHA A IZQUIERDA",
+      "FIN DE ZONA RESTRINGIDA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 82,
+    "manualExcerpt": "Señales horizontales o demarcaciones Las demarcaciones (marcas viales) aclaran y fortalecen las normas. Es así como pueden servir de advertencia, para dividir la calzada o también para indicar prohibiciones. Estas constan de líneas longitudinales o transversales, flechas…"
+  },
+  {
+    "id": "cl-b-sim-005",
+    "source": "conaset-2024",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE ZONA ESCOLAR?",
+    "options": [
+      "VELOCIDAD MÁXIMA 60 KM/H",
+      "PROHIBIDO ESTACIONAR",
+      "PRECAUCIÓN, REDUCIR VELOCIDAD A 30 KM/H",
+      "SOLO PARA BUSES ESCOLARES"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 70,
+    "manualExcerpt": "El deterioro de las capacidades psicomotoras necesarias para la conducción puede suponer, por ejemplo, pérdida de fuerza al momento de frenar, peor manejo del volante, disminución en la capacidad para mantener la atención, procesamiento más lento de la información de la vía…"
+  },
+  {
+    "id": "cl-b-sim-006",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL CIRCULAR AZUL CON FLECHA BLANCA HACIA ARRIBA?",
+    "options": [
+      "PROHIBIDO CONTINUAR",
+      "DIRECCIÓN OBLIGATORIA",
+      "VELOCIDAD MÍNIMA",
+      "CARRIL EXCLUSIVO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 13,
+    "manualExcerpt": "El sistema de combustible Este sistema es el encargado de suministrar combustible al motor para su correcto funcionamiento. Si al conducir sientes un fuerte olor a gasolina debes detenerte para investigar la causa del problema. Así puedes prevenir el riesgo de incendio en…"
+  },
+  {
+    "id": "cl-b-sim-007",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE DOBLE CURVA PELIGROSA?",
+    "options": [
+      "AUMENTAR LA VELOCIDAD",
+      "REDUCIR LA VELOCIDAD Y CONDUCIR CON PRECAUCIÓN",
+      "PROHIBIDO CONTINUAR",
+      "CAMBIAR DE CARRIL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 86,
+    "manualExcerpt": "La señal debe darse con tiempo suficiente antes de iniciar la maniobra pensada, y debe ser visible e inequívoca. El que señalices no te libera de la posibilidad de un siniestro. Concentra tu atención en lo que estás haciendo y no dejes de tener consideración hacia las demás…"
+  },
+  {
+    "id": "cl-b-sim-008",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE CRUCE DE PEATONES?",
+    "options": [
+      "ZONA DE ESTACIONAMIENTO",
+      "REDUCIR VELOCIDAD Y CEDER PASO A PEATONES",
+      "PROHIBIDO EL PASO DE PEATONES",
+      "ZONA EXCLUSIVA DE PEATONES"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 84,
+    "manualExcerpt": "Recuerda: El espacio requerido para virar por un vehículo de gran tamaño puede exceder el ancho de una pista. Detente si estás en una situación como la mostrada en la imagen, o si estás detrás del camión, y espera a que finalice su maniobra. Las reglas del tránsito Además…"
+  },
+  {
+    "id": "cl-b-sim-009",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL CIRCULAR CON EL NÚMERO 60?",
+    "options": [
+      "VELOCIDAD MÍNIMA 60 KM/H",
+      "VELOCIDAD MÁXIMA 60 KM/H",
+      "DISTANCIA 60 METROS",
+      "ZONA 60"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 86,
+    "manualExcerpt": "La señal debe darse con tiempo suficiente antes de iniciar la maniobra pensada, y debe ser visible e inequívoca. El que señalices no te libera de la posibilidad de un siniestro. Concentra tu atención en lo que estás haciendo y no dejes de tener consideración hacia las demás…"
+  },
+  {
+    "id": "cl-b-sim-010",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE CRUCE FERROVIARIO SIN BARRERA?",
+    "options": [
+      "ACELERAR PARA CRUZAR RÁPIDO",
+      "DETENERSE Y VERIFICAR QUE NO VENGA TREN ANTES DE CRUZAR",
+      "CONTINUAR NORMAL",
+      "CRUCE SOLO DE NOCHE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 113,
+    "manualExcerpt": "5 Vehículos a tracción animal y carretones de mano Deben llevar un farol en la parte delantera de cada uno de los costados que sobresalga de su estructura y que proyecten luz blanca hacia adelante y luz roja hacia atrás. Ten presente que todas las luces que los vehículos…"
+  },
+  {
+    "id": "cl-b-sim-011",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE ZONA DE CURVAS?",
+    "options": [
+      "RUTA TURÍSTICA",
+      "ZONA CON MÚLTIPLES CURVAS, REDUCIR VELOCIDAD",
+      "CIRCUITO DE CARRERAS",
+      "ZONA RECREATIVA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 86,
+    "manualExcerpt": "La señal debe darse con tiempo suficiente antes de iniciar la maniobra pensada, y debe ser visible e inequívoca. El que señalices no te libera de la posibilidad de un siniestro. Concentra tu atención en lo que estás haciendo y no dejes de tener consideración hacia las demás…"
+  },
+  {
+    "id": "cl-b-sim-012",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE ANIMALES EN LA CALZADA?",
+    "options": [
+      "ZONA RURAL",
+      "PRECAUCIÓN, POSIBLE PRESENCIA DE ANIMALES EN LA VÍA",
+      "PROHIBIDO TRANSPORTAR ANIMALES",
+      "ZONA DE CAZA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 97,
+    "manualExcerpt": "Cuando te acerques a un vehículo de locomoción colectiva o de transporte de escolares que se haya detenido para tomar o dejar pasajeros. En este último caso, debes detenerte si es necesario. Cuando te aproximes a niñas y/o niños que estén en la calzada o cerca de ella y, en…"
+  },
+  {
+    "id": "cl-b-sim-013",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE VIENTO LATERAL?",
+    "options": [
+      "ZONA DE VENTILACIÓN",
+      "PRECAUCIÓN POR RÁFAGAS DE VIENTO LATERAL QUE PUEDEN AFECTAR LA ESTABILIDAD",
+      "ÁREA DE DESCANSO",
+      "ZONA DE PARAPENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 125,
+    "manualExcerpt": "La Niebla Este fenómeno reduce la visibilidad. Cuando es muy espesa, prácticamente la elimina. Además, reduce la adherencia de los neumáticos al mojarse el pavimento y, por consiguiente, existe peligro de deslizamiento igual que cuando comienza a llover. La niebla requiere…"
+  },
+  {
+    "id": "cl-b-sim-014",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE PUENTE ANGOSTO?",
+    "options": [
+      "PUENTE PEATONAL",
+      "REDUCIR VELOCIDAD, EL PUENTE NO PERMITE DOS VEHÍCULOS SIMULTÁNEAMENTE",
+      "ZONA DE PESCA",
+      "LÍMITE DE PESO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 105,
+    "manualExcerpt": "Señales que regulan el estacionamiento y la detención En el lugar en el que esté puesta esta señal no deberás estacionar ni detenerte para tomar o dejar pasajeros. En el lugar en el que esté puesta esta señal no deberás estacionar. En los lugares en los que está permitido…"
+  },
+  {
+    "id": "cl-b-sim-015",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE CAMINO SINUOSO?",
+    "options": [
+      "ZONA DE AVENTURA",
+      "PRECAUCIÓN, MÚLTIPLES CURVAS EN EL CAMINO, REDUCIR VELOCIDAD",
+      "FIN DE AUTOPISTA",
+      "ZONA DE RALLY"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 125,
+    "manualExcerpt": "La Niebla Este fenómeno reduce la visibilidad. Cuando es muy espesa, prácticamente la elimina. Además, reduce la adherencia de los neumáticos al mojarse el pavimento y, por consiguiente, existe peligro de deslizamiento igual que cuando comienza a llover. La niebla requiere…"
+  },
+  {
+    "id": "cl-b-sim-016",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ INDICA LA LUZ AMARILLA DEL SEMÁFORO?",
+    "options": [
+      "ACELERAR PARA CRUZAR",
+      "PRECAUCIÓN, PREPARARSE PARA DETENERSE",
+      "CONTINUAR NORMALMENTE",
+      "EL SEMÁFORO ESTÁ DAÑADO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 78,
+    "manualExcerpt": "Los semáforos En los cruces con altos flujos vehiculares se instalan semáforos para regular la circulación de los vehículos y aumentar la seguridad de los mismos. Pese a que estos buscan aportar a una buena Convivencia Vial, el no conocimiento de su significado o el…"
+  },
+  {
+    "id": "cl-b-sim-017",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA LA LUZ ROJA DEL SEMÁFORO?",
+    "options": [
+      "DISMINUIR LA VELOCIDAD",
+      "PRECAUCIÓN",
+      "DETENERSE COMPLETAMENTE",
+      "CEDER EL PASO"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 78,
+    "manualExcerpt": "Los semáforos En los cruces con altos flujos vehiculares se instalan semáforos para regular la circulación de los vehículos y aumentar la seguridad de los mismos. Pese a que estos buscan aportar a una buena Convivencia Vial, el no conocimiento de su significado o el…"
+  },
+  {
+    "id": "cl-b-sim-018",
+    "source": "conaset-2024",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿QUÉ INDICA UN SEMÁFORO CON LUZ AMARILLA INTERMITENTE?",
+    "options": [
+      "SEMÁFORO AVERIADO, CONTINUAR NORMALMENTE",
+      "PRECAUCIÓN, CRUCE CON PRIORIDAD INDETERMINADA",
+      "PASO LIBRE",
+      "ZONA ESCOLAR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 68,
+    "manualExcerpt": "Las y los usuarios vulnerables Si bien todas las personas usuarias de las vías públicas están propensas a sufrir algún tipo de siniestro de tránsito, hay ciertas personas que son más vulnerables. Estas corresponden a niñas y niños, peatones en general (particularmente…"
+  },
+  {
+    "id": "cl-b-sim-019",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ SIGNIFICA UNA FLECHA VERDE EN EL SEMÁFORO?",
+    "options": [
+      "PERMITIDO GIRAR EN ESA DIRECCIÓN AUNQUE EL SEMÁFORO ESTÉ EN ROJO",
+      "SOLO PARA BICICLETAS",
+      "CARRIL EXCLUSIVO DE BUSES",
+      "ZONA PEATONAL"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 19,
+    "manualExcerpt": "Un desgaste irregular puede deberse a problemas de alineamiento, de amortiguación o a que has estado conduciendo con una presión de aire inadecuada. Debes mantener los neumáticos a la presión indicada por el fabricante para evitar que el automóvil patine. Un desgaste…"
+  },
+  {
+    "id": "cl-b-sim-020",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE PASO PEATONAL ELEVADO?",
+    "options": [
+      "ZONA DE ESTACIONAMIENTO",
+      "PROXIMIDAD DE UN PASO CEBRA ELEVADO, REDUCIR VELOCIDAD",
+      "FIN DE ZONA URBANA",
+      "ZONA DE CARGA Y DESCARGA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 113,
+    "manualExcerpt": "5 Vehículos a tracción animal y carretones de mano Deben llevar un farol en la parte delantera de cada uno de los costados que sobresalga de su estructura y que proyecten luz blanca hacia adelante y luz roja hacia atrás. Ten presente que todas las luces que los vehículos…"
+  },
+  {
+    "id": "cl-b-sim-021",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL RECTANGULAR AZUL CON LETRA H?",
+    "options": [
+      "HOSPITAL PRÓXIMO",
+      "HOTEL",
+      "HELIPUERTO",
+      "HIDRANTE"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 81,
+    "manualExcerpt": "Señales de advertencia de peligro: tienen como propósito advertir la existencia de peligros o riesgos permanentes. Estas tienen forma de rombo, su color de fondo es amarillo y su símbolo es negro. Excepto la señal denominada Cruz de San Andrés. En algunos casos, existen…"
+  },
+  {
+    "id": "cl-b-sim-022",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE DESVÍO?",
+    "options": [
+      "FIN DE CARRETERA",
+      "RUTA ALTERNATIVA OBLIGATORIA",
+      "ZONA DE OBRAS",
+      "CAMINO EN MAL ESTADO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 122,
+    "manualExcerpt": "Cuando la calzada esté anegada: Si no tienes alternativa y te ves en la obligación de pasar por un tramo inundado, circula lentamente en primera y a velocidad constante. Cuando salgas del agua, antes de recuperar la velocidad que las circunstancias permitan, comprueba la…"
+  },
+  {
+    "id": "cl-b-sim-023",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE PROHIBICIÓN DE DOBLAR A LA IZQUIERDA?",
+    "options": [
+      "SOLO PUEDEN DOBLAR CAMIONES",
+      "NINGÚN VEHÍCULO PUEDE GIRAR A LA IZQUIERDA",
+      "DOBLE VÍA",
+      "ACCESO RESTRINGIDO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 105,
+    "manualExcerpt": "Señales que regulan el estacionamiento y la detención En el lugar en el que esté puesta esta señal no deberás estacionar ni detenerte para tomar o dejar pasajeros. En el lugar en el que esté puesta esta señal no deberás estacionar. En los lugares en los que está permitido…"
+  },
+  {
+    "id": "cl-b-sim-024",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA LA SEÑAL DE ZONA DE NIEBLA?",
+    "options": [
+      "ZONA CON LLUVIA FRECUENTE",
+      "PRECAUCIÓN, REDUCIR VELOCIDAD Y USAR LUCES APROPIADAS",
+      "FIN DE ZONA URBANA",
+      "ZONA DE MONTAÑA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 125,
+    "manualExcerpt": "La Niebla Este fenómeno reduce la visibilidad. Cuando es muy espesa, prácticamente la elimina. Además, reduce la adherencia de los neumáticos al mojarse el pavimento y, por consiguiente, existe peligro de deslizamiento igual que cuando comienza a llover. La niebla requiere…"
+  },
+  {
+    "id": "cl-b-sim-025",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE CALZADA RESBALADIZA?",
+    "options": [
+      "ZONA DE HIELO PERMANENTE",
+      "PRECAUCIÓN, LA CALZADA PUEDE ESTAR RESBALADIZA, REDUCIR VELOCIDAD",
+      "PROHIBIDO FRENAR BRUSCAMENTE",
+      "ZONA DE RALLY"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 120,
+    "manualExcerpt": "EN CONCLUSIÓN, NO OLVIDES: Espejos - señalización - maniobra. Ten especial cuidado durante la noche y cuando haya escasa visibilidad, ya que en tales circunstancias es más difícil apreciar velocidades y distancias. En autopistas y carreteras debes circular por la pista de…"
+  },
+  {
+    "id": "cl-b-sim-026",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE OBRAS EN LA VÍA?",
+    "options": [
+      "ZONA DE CONSTRUCCIÓN PRIVADA",
+      "PRECAUCIÓN, HAY TRABAJOS EN LA VÍA, REDUCIR VELOCIDAD",
+      "FIN DE AUTOPISTA",
+      "ZONA INDUSTRIAL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 125,
+    "manualExcerpt": "La Niebla Este fenómeno reduce la visibilidad. Cuando es muy espesa, prácticamente la elimina. Además, reduce la adherencia de los neumáticos al mojarse el pavimento y, por consiguiente, existe peligro de deslizamiento igual que cuando comienza a llover. La niebla requiere…"
+  },
+  {
+    "id": "cl-b-sim-027",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE PASO NIVEL SIN BARRERAS?",
+    "options": [
+      "CRUCE PEATONAL",
+      "CRUCE FERROVIARIO SIN BARRERA, DETENERSE Y VERIFICAR",
+      "PUENTE PEATONAL",
+      "ZONA DE TRENES TURÍSTICOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 107,
+    "manualExcerpt": "Sin embargo, no debes retroceder en un cruce, aunque hayas traspasado la línea de detención, a menos que recibas una indicación expresa de Carabineros. Antes de retroceder verifica que no haya peatones, especialmente niñas y/o niños, u obstáculos detrás tuyo. Retrocede…"
+  },
+  {
+    "id": "cl-b-sim-028",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ INDICA UNA SEÑAL DE FIN DE ZONA URBANA?",
+    "options": [
+      "INICIO DE AUTOPISTA",
+      "AUMENTAR VELOCIDAD AL LÍMITE INTERURBANO",
+      "FIN DE CARRETERA",
+      "ZONA DE DESCANSO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 113,
+    "manualExcerpt": "5 Vehículos a tracción animal y carretones de mano Deben llevar un farol en la parte delantera de cada uno de los costados que sobresalga de su estructura y que proyecten luz blanca hacia adelante y luz roja hacia atrás. Ten presente que todas las luces que los vehículos…"
+  },
+  {
+    "id": "cl-b-sim-029",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ SIGNIFICA UNA SEÑAL DE INICIO DE AUTOPISTA?",
+    "options": [
+      "VELOCIDAD MÍNIMA 80 KM/H",
+      "INICIO DE VÍA RÁPIDA CON SUS NORMAS ESPECÍFICAS",
+      "FIN DE ZONA URBANA",
+      "PEAJE PRÓXIMO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 118,
+    "manualExcerpt": "Esperar cerca de tu vehículo, pero lejos de la calzada y de la berma. Si crees que corres algún riesgo, regresa al vehículo ingresando a este por la puerta del lado derecho. Y abróchate el cinturón de seguridad. Si no puedes llegar con tu vehículo a la berma: Enciende tus…"
+  },
+  {
+    "id": "cl-b-sim-030",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SE DEBE HACER AL APROXIMARSE A UNA INTERSECCIÓN SIN SEÑALIZACIÓN?",
+    "options": [
+      "ACELERAR PARA PASAR PRIMERO",
+      "CEDER EL PASO AL VEHÍCULO QUE VIENE POR LA DERECHA",
+      "TOCAR BOCINA Y CONTINUAR",
+      "EL VEHÍCULO MÁS GRANDE TIENE PRIORIDAD"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 84,
+    "manualExcerpt": "Recuerda: El espacio requerido para virar por un vehículo de gran tamaño puede exceder el ancho de una pista. Detente si estás en una situación como la mostrada en la imagen, o si estás detrás del camión, y espera a que finalice su maniobra. Las reglas del tránsito Además…"
+  },
+  {
+    "id": "cl-b-sim-031",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿CUÁL ES LA DISTANCIA MÍNIMA DE SEGURIDAD EN AUTOPISTA A 100 KM/H?",
+    "options": [
+      "20 METROS",
+      "50 METROS",
+      "AL MENOS 3 SEGUNDOS DE DISTANCIA",
+      "1 METRO POR KM/H"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 118,
+    "manualExcerpt": "Esperar cerca de tu vehículo, pero lejos de la calzada y de la berma. Si crees que corres algún riesgo, regresa al vehículo ingresando a este por la puerta del lado derecho. Y abróchate el cinturón de seguridad. Si no puedes llegar con tu vehículo a la berma: Enciende tus…"
+  },
+  {
+    "id": "cl-b-sim-032",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿EN QUÉ CASOS SE PUEDE ADELANTAR A OTRO VEHÍCULO?",
+    "options": [
+      "SIEMPRE QUE SE TENGA PRISA",
+      "SOLO POR LA DERECHA",
+      "CUANDO HAY VISIBILIDAD SUFICIENTE, LÍNEA DISCONTINUA Y NO HAY RIESGO",
+      "EN CURVAS SI SE VE BIEN"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 82,
+    "manualExcerpt": "Señales horizontales o demarcaciones Las demarcaciones (marcas viales) aclaran y fortalecen las normas. Es así como pueden servir de advertencia, para dividir la calzada o también para indicar prohibiciones. Estas constan de líneas longitudinales o transversales, flechas…"
+  },
+  {
+    "id": "cl-b-sim-033",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ DEBE HACER UN CONDUCTOR CUANDO UN VEHÍCULO DE EMERGENCIA SE APROXIMA?",
+    "options": [
+      "ACELERAR PARA NO ENTORPECER",
+      "DETENERSE O CEDER EL PASO INMEDIATAMENTE",
+      "CONTINUAR NORMALMENTE",
+      "TOCAR BOCINA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 143,
+    "manualExcerpt": "De igual modo, una licencia es suspendida por la acumulación de dos infracciones gravísimas o graves en un período de doce meses. Son infracciones o contravenciones gravísimas, las siguientes: No detenerse ante la luz roja de las señales luminosas del tránsito, o ante la…"
+  },
+  {
+    "id": "cl-b-sim-034",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES LA VELOCIDAD MÁXIMA EN ZONA URBANA EN CHILE?",
+    "options": [
+      "40 KM/H",
+      "50 KM/H",
+      "60 KM/H",
+      "80 KM/H"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 96,
+    "manualExcerpt": "La velocidad Es fácil acostumbrarse a las velocidades altas y dejarse cegar por ellas. Recuerda que a medida que Luego de un rato de conducción por una autopista, la velocidad se siente aumenta la velocidad, se agradable, y no te das cuenta de lo rápido que vas hasta que al…"
+  },
+  {
+    "id": "cl-b-sim-035",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES LA VELOCIDAD MÁXIMA EN AUTOPISTAS URBANAS EN CHILE?",
+    "options": [
+      "80 KM/H",
+      "100 KM/H",
+      "120 KM/H",
+      "60 KM/H"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 96,
+    "manualExcerpt": "La velocidad Es fácil acostumbrarse a las velocidades altas y dejarse cegar por ellas. Recuerda que a medida que Luego de un rato de conducción por una autopista, la velocidad se siente aumenta la velocidad, se agradable, y no te das cuenta de lo rápido que vas hasta que al…"
+  },
+  {
+    "id": "cl-b-sim-036",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SE DEBE HACER AL APROXIMARSE A UN PASO A NIVEL?",
+    "options": [
+      "ACELERAR PARA CRUZAR RÁPIDO",
+      "REDUCIR VELOCIDAD, MIRAR EN AMBAS DIRECCIONES Y CRUZAR SOLO SI ES SEGURO",
+      "CONTINUAR A VELOCIDAD NORMAL",
+      "TOCAR BOCINA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 96,
+    "manualExcerpt": "La velocidad Es fácil acostumbrarse a las velocidades altas y dejarse cegar por ellas. Recuerda que a medida que Luego de un rato de conducción por una autopista, la velocidad se siente aumenta la velocidad, se agradable, y no te das cuenta de lo rápido que vas hasta que al…"
+  },
+  {
+    "id": "cl-b-sim-037",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁNDO ESTÁ PERMITIDO EL USO DE BOCINA?",
+    "options": [
+      "PARA SALUDAR A CONOCIDOS",
+      "SOLO EN CASO DE PELIGRO INMINENTE",
+      "PARA AVISAR AL CONDUCTOR DE ADELANTE",
+      "SIEMPRE QUE SE NECESITE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 105,
+    "manualExcerpt": "Señales que regulan el estacionamiento y la detención En el lugar en el que esté puesta esta señal no deberás estacionar ni detenerte para tomar o dejar pasajeros. En el lugar en el que esté puesta esta señal no deberás estacionar. En los lugares en los que está permitido…"
+  },
+  {
+    "id": "cl-b-sim-038",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ SE DEBE HACER ANTE UNA FALLA DE FRENOS EN MOVIMIENTO?",
+    "options": [
+      "APAGAR EL MOTOR INMEDIATAMENTE",
+      "USAR FRENO DE MANO PROGRESIVAMENTE, BAJAR MARCHAS Y BUSCAR SUPERFICIE DE FRICCIÓN",
+      "ABRIR LA PUERTA Y SALTAR",
+      "ACELERAR Y BUSCAR CHOQUE SUAVE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 16,
+    "manualExcerpt": "Un amortiguador en malas condiciones puede tener consecuencias peligrosas, como por ejemplo: Vehículo con pérdida de estabilidad, especialmente en curvas, con viento lateral o al circular sobre una superficie mojada. Aumento de la distancia de frenado, sobre todo con…"
+  },
+  {
+    "id": "cl-b-sim-039",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES LA DISTANCIA MÍNIMA PARA ESTACIONAR ANTES DE UNA ESQUINA?",
+    "options": [
+      "5 METROS",
+      "10 METROS",
+      "15 METROS",
+      "20 METROS"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 106,
+    "manualExcerpt": "A menos de 10 metros de una esquina. A menos de 15 metros de la puerta principal de entrada a recintos militares, policiales o de Gendarmería de Chile. A menos de 20 metros de una señal que indique una parada de vehículos de locomoción colectiva. A menos de 20 metros de un…"
+  },
+  {
+    "id": "cl-b-sim-040",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SE DEBE HACER ANTES DE CAMBIAR DE CARRIL?",
+    "options": [
+      "SOLO MIRAR POR EL ESPEJO RETROVISOR",
+      "MIRAR ESPEJOS, PUNTO CIEGO Y SEÑALIZAR CON ANTERIORIDAD",
+      "SEÑALIZAR Y CAMBIAR INMEDIATAMENTE",
+      "TOCAR BOCINA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 91,
+    "manualExcerpt": "AL CAMBIARTE DE PISTA DEBES: Verificar a través del espejo retrovisor, de los espejos laterales y mirando por encima de tu hombro que no vienen vehículos que te impidan el cambio. Advierte tu intención de cambiar de pista mediante el brazo o accionando los dispositivos…"
+  },
+  {
+    "id": "cl-b-sim-041",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿CUÁNDO ES OBLIGATORIO EL USO DE LUCES BAJAS?",
+    "options": [
+      "SOLO DE NOCHE",
+      "EN TÚNELES, LLUVIA INTENSA, NIEBLA Y CUANDO LA VISIBILIDAD SEA REDUCIDA",
+      "SOLO EN AUTOPISTAS",
+      "SIEMPRE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 110,
+    "manualExcerpt": "Distancias de visibilidad ropas oscuras ropas claras ropas con reflectante con luces bajas 25 m 60 m 125 m con luces altas 150 m 300 m 450 m 150 175 250 275 350 375 450 metros 150 175 250 275 350 375 450 metros Encendido de luces Para poder ver y ser visible, desde media…"
+  },
+  {
+    "id": "cl-b-sim-042",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER SI UN NEUMÁTICO EXPLOTA EN MOVIMIENTO?",
+    "options": [
+      "FRENAR BRUSCAMENTE",
+      "MANTENER EL VOLANTE FIRME, NO FRENAR BRUSCAMENTE Y REDUCIR VELOCIDAD GRADUALMENTE",
+      "GIRAR BRUSCAMENTE",
+      "ACELERAR PARA ESTABILIZAR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 19,
+    "manualExcerpt": "Un desgaste irregular puede deberse a problemas de alineamiento, de amortiguación o a que has estado conduciendo con una presión de aire inadecuada. Debes mantener los neumáticos a la presión indicada por el fabricante para evitar que el automóvil patine. Un desgaste…"
+  },
+  {
+    "id": "cl-b-sim-043",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES LA DISTANCIA MÍNIMA PARA SEÑALIZAR ANTES DE DOBLAR?",
+    "options": [
+      "10 METROS",
+      "30 METROS",
+      "50 METROS",
+      "100 METROS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 92,
+    "manualExcerpt": "Recuerda que tus preparativos para efectuar un viraje tienen que comenzar con anticipación, de modo que las demás personas no se sorprendan con la maniobra que has pensado hacer. La distancia con que debas señalizar tu maniobra dependerá de la velocidad en cada ocasión. En…"
+  },
+  {
+    "id": "cl-b-sim-044",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ VEHÍCULOS TIENEN PRIORIDAD DE PASO EN ROTONDAS?",
+    "options": [
+      "LOS QUE ENTRAN A LA ROTONDA",
+      "LOS QUE YA ESTÁN CIRCULANDO DENTRO DE LA ROTONDA",
+      "LOS VEHÍCULOS MÁS GRANDES",
+      "LOS QUE VIENEN POR LA DERECHA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 94,
+    "manualExcerpt": "Viraje en “U” Se denomina viraje en “U” a aquella maniobra mediante la cual el vehículo vira en 180º, tomando la dirección contraria a la cual venía. Estos virajes pueden realizarse en vías de doble tránsito cuando no existe línea de centro de calzada continua, así como en…"
+  },
+  {
+    "id": "cl-b-sim-045",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ SE DEBE HACER AL CONDUCIR POR UNA PENDIENTE PRONUNCIADA?",
+    "options": [
+      "SUBIR EN PUNTO MUERTO PARA AHORRAR COMBUSTIBLE",
+      "BAJAR EN PUNTO MUERTO",
+      "USAR FRENOS MOTOR Y MARCHAS APROPIADAS",
+      "SIEMPRE USAR FRENO DE MANO"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 123,
+    "manualExcerpt": "Medidas que debes adoptar para mejorar la adherencia y prevenir deslizamientos: Como norma general, cuando haya nieve conduce lentamente y en forma suave, sin movimientos bruscos de la dirección, ni cambios de marcha repentinos. Los frenos, acelerador, embrague, palanca de…"
+  },
+  {
+    "id": "cl-b-sim-046",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁNDO ESTÁ PROHIBIDO ADELANTAR?",
+    "options": [
+      "EN RECTAS CON BUENA VISIBILIDAD",
+      "EN CURVAS, CIMAS DE COLINAS, INTERSECCIONES Y LÍNEA CONTINUA",
+      "EN AUTOPISTAS",
+      "CUANDO EL OTRO VEHÍCULO VA LENTO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 94,
+    "manualExcerpt": "Viraje en “U” Se denomina viraje en “U” a aquella maniobra mediante la cual el vehículo vira en 180º, tomando la dirección contraria a la cual venía. Estos virajes pueden realizarse en vías de doble tránsito cuando no existe línea de centro de calzada continua, así como en…"
+  },
+  {
+    "id": "cl-b-sim-047",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ ES EL PUNTO CIEGO AL CONDUCIR?",
+    "options": [
+      "EL ESPEJO ROTO",
+      "ZONA QUE NO SE VE POR LOS ESPEJOS Y QUE DEBE VERIFICARSE GIRANDO LA CABEZA",
+      "EL ÁREA DETRÁS DEL VEHÍCULO",
+      "LA ZONA BAJO EL VEHÍCULO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 98,
+    "manualExcerpt": "velocidad mayor que aquella que su capacidad les permite. Muchos siniestros en carretera ocurren en solitario, esto es, sin que haya participación de algún otro vehículo o peatón. El vehículo La conducción varía de un automóvil a otro, por eso es importante que conduzcas…"
+  },
+  {
+    "id": "cl-b-sim-048",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES LA VELOCIDAD MÁXIMA EN CAMINOS RURALES EN CHILE?",
+    "options": [
+      "60 KM/H",
+      "80 KM/H",
+      "100 KM/H",
+      "120 KM/H"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 104,
+    "manualExcerpt": "Estacionamiento y detención No debes estacionar ni detener tu vehículo donde pueda constituirse en un riesgo para otras personas. Un vehículo estacionado puede impedir o perturbar la circulación del resto. Por tal razón, cuando necesites estacionar utiliza, en la medida que…"
+  },
+  {
+    "id": "cl-b-sim-049",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ SE DEBE HACER AL ESTACIONAR EN UNA CUESTA?",
+    "options": [
+      "PONER SOLO EL FRENO DE MANO",
+      "DEJAR EN MARCHA Y RUEDAS GIRADAS HACIA LA ACERA MÁS FRENO DE MANO",
+      "DEJAR EN PUNTO MUERTO",
+      "DEJAR EN 1RA MARCHA SOLO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 25,
+    "manualExcerpt": "La fuerza de gravedad Si has andado en bicicleta y has tratado de frenar al ir cuesta abajo en una pendiente muy pronunciada, es probable que hayas experimentado que existen fuerzas que pueden provocarte dificultades. Ese mismo fenómeno se presenta cuando conduces un…"
+  },
+  {
+    "id": "cl-b-sim-050",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿EN QUÉ CARRIL SE DEBE CIRCULAR NORMALMENTE EN UNA VÍA DE VARIOS CARRILES?",
+    "options": [
+      "EN EL CARRIL IZQUIERDO",
+      "EN EL CARRIL CENTRAL",
+      "EN EL CARRIL DERECHO",
+      "EN CUALQUIER CARRIL"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 87,
+    "manualExcerpt": "También recuerda que esta es la forma que tienen las personas ciclistas para advertir sus maniobras. Además, pueden indicar su viraje a la derecha con el brazo derecho extendido horizontalmente y complementar la advertencia con la utilización de un señalizador eléctrico…"
+  },
+  {
+    "id": "cl-b-sim-051",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER ANTE UN ENCANDILAMIENTO NOCTURNO?",
+    "options": [
+      "APAGAR LAS LUCES",
+      "MIRAR HACIA EL BORDE DERECHO DE LA VÍA Y REDUCIR VELOCIDAD",
+      "ACELERAR PARA PASAR RÁPIDO",
+      "TOCAR BOCINA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 91,
+    "manualExcerpt": "AL CAMBIARTE DE PISTA DEBES: Verificar a través del espejo retrovisor, de los espejos laterales y mirando por encima de tu hombro que no vienen vehículos que te impidan el cambio. Advierte tu intención de cambiar de pista mediante el brazo o accionando los dispositivos…"
+  },
+  {
+    "id": "cl-b-sim-052",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES EL TIEMPO MÁXIMO DE CONDUCCIÓN SIN DESCANSO?",
+    "options": [
+      "2 HORAS",
+      "4 HORAS",
+      "5 HORAS",
+      "8 HORAS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 97,
+    "manualExcerpt": "Cuando te acerques a un vehículo de locomoción colectiva o de transporte de escolares que se haya detenido para tomar o dejar pasajeros. En este último caso, debes detenerte si es necesario. Cuando te aproximes a niñas y/o niños que estén en la calzada o cerca de ella y, en…"
+  },
+  {
+    "id": "cl-b-sim-053",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ DISTANCIA MÍNIMA SE DEBE DEJAR AL ESTACIONAR FRENTE A UN HIDRANTE?",
+    "options": [
+      "3 METROS",
+      "5 METROS",
+      "8 METROS",
+      "10 METROS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 104,
+    "manualExcerpt": "Estacionamiento y detención No debes estacionar ni detener tu vehículo donde pueda constituirse en un riesgo para otras personas. Un vehículo estacionado puede impedir o perturbar la circulación del resto. Por tal razón, cuando necesites estacionar utiliza, en la medida que…"
+  },
+  {
+    "id": "cl-b-sim-054",
+    "source": "conaset-2024",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿QUÉ SE DEBE HACER AL VER UN NIÑO EN LA VÍA?",
+    "options": [
+      "TOCAR BOCINA Y CONTINUAR",
+      "REDUCIR VELOCIDAD DRÁSTICAMENTE Y ESTAR PREPARADO PARA FRENAR",
+      "CAMBIAR DE CARRIL RÁPIDAMENTE",
+      "ACELERAR PARA PASAR ANTES"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 74,
+    "manualExcerpt": "¿CÓMO SE USA CORRECTAMENTE EL CINTURÓN DE SEGURIDAD? El cinturón debe pasar por la mitad del hombro y pecho. El niño o niña abordo debe sentarse apoyando completamente la espalda en el respaldo del asiento. La banda inferior debe estar bien ajustada sobre la parte superior…"
+  },
+  {
+    "id": "cl-b-sim-055",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿CUÁNDO SE DEBEN USAR LAS LUCES DE EMERGENCIA?",
+    "options": [
+      "PARA ESTACIONAR EN DOBLE FILA",
+      "CUANDO EL VEHÍCULO ESTÁ DETENIDO DE URGENCIA O REPRESENTA UN PELIGRO",
+      "PARA INDICAR QUE SE VA A DOBLAR",
+      "EN AUTOPISTAS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 146,
+    "manualExcerpt": "Si vas manejando tu vehículo y sufres una falla total de frenos, esto es, al presionar el freno este se va hasta el fondo sin ofrecer ninguna resistencia, puedes realizar alguna de las maniobras recomendadas a continuación. Estas deben ser usadas de forma progresiva, es…"
+  },
+  {
+    "id": "cl-b-sim-056",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ ESTÁ PROHIBIDO HACER MIENTRAS SE CONDUCE?",
+    "options": [
+      "TOMAR AGUA",
+      "USAR EL TELÉFONO CON LA MANO, COMER, APLICAR MAQUILLAJE U OTRAS DISTRACCIONES",
+      "CONVERSAR CON PASAJEROS",
+      "ESCUCHAR MÚSICA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 98,
+    "manualExcerpt": "velocidad mayor que aquella que su capacidad les permite. Muchos siniestros en carretera ocurren en solitario, esto es, sin que haya participación de algún otro vehículo o peatón. El vehículo La conducción varía de un automóvil a otro, por eso es importante que conduzcas…"
+  },
+  {
+    "id": "cl-b-sim-057",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ HACER SI SE ROMPE UN FARO EN LA NOCHE?",
+    "options": [
+      "CONTINUAR LENTAMENTE",
+      "DETENERSE EN UN LUGAR SEGURO Y ENCENDER LUCES DE EMERGENCIA",
+      "SEGUIR CON UN SOLO FARO",
+      "PEDIR AYUDA CON BOCINA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 109,
+    "manualExcerpt": "Conducción en circunstancias especiales Conducción en la oscuridad En la oscuridad, un vehículo circula a una velocidad cercana a los 90 km/h. La persona que conduce va con la mirada fija hacia el frente. De pronto, siente un golpe en la carrocería y se pregunta qué pudo…"
+  },
+  {
+    "id": "cl-b-sim-058",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿CUÁL ES LA NORMA PARA CONDUCIR CON LLUVIA INTENSA?",
+    "options": [
+      "AUMENTAR VELOCIDAD",
+      "REDUCIR VELOCIDAD, AUMENTAR DISTANCIA Y USAR LUCES BAJAS",
+      "ACTIVAR LUZ ALTA",
+      "DETENERSE INMEDIATAMENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 124,
+    "manualExcerpt": "Como los limpiaparabrisas no alcanzan a barrer toda la superficie del parabrisas, detente cuantas veces sea necesario para retirar la nieve del parabrisas, ventanas y luces. Aunque sea de noche, no conviene encender las luces altas cuando esté nevando porque estas no…"
+  },
+  {
+    "id": "cl-b-sim-059",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ ES EL AQUAPLANING?",
+    "options": [
+      "PERDER EL CONTROL EN CURVAS",
+      "PÉRDIDA DE ADHERENCIA POR CAPA DE AGUA ENTRE EL NEUMÁTICO Y LA CALZADA",
+      "UN TIPO DE FRENADO",
+      "UNA MANIOBRA DE EMERGENCIA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 121,
+    "manualExcerpt": "Medidas que debes adoptar para mejorar la adherencia y prevenir deslizamientos: Comprueba frecuentemente si los frenos responden, porque al mojarse pierden eficacia y hay que secarlos. Para ello, sin ánimo de frenar, pisa ligera y suavemente y en forma repetida, el pedal de…"
+  },
+  {
+    "id": "cl-b-sim-060",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿CUÁL ES EL LÍMITE DE ALCOHOLEMIA PARA CONDUCTORES EN CHILE?",
+    "options": [
+      "0,5 G/L",
+      "0,3 G/L",
+      "0,8 G/L",
+      "0,0 G/L"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 52,
+    "manualExcerpt": "Cómo varía la tasa de alcohol en la sangre Para conocer la tasa de alcohol que tiene una persona que ha bebido, se requiere analizar una muestra de sangre (alcoholemia) o efectuar una prueba espirométrica con equipos especiales usados por Carabineros de Chile. La cantidad…"
+  },
+  {
+    "id": "cl-b-sim-061",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ LIMITE DE ALCOHOLEMIA APLICA A CONDUCTORES NOVATOS EN CHILE?",
+    "options": [
+      "0,3 G/L",
+      "0,1 G/L",
+      "0,0 G/L TOLERANCIA CERO",
+      "0,5 G/L"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 50,
+    "manualExcerpt": "Sobre el alcohol en la conducción En el año 2012 fue promulgada la modificación a la Ley de Tránsito, conocida como Ley Tolerancia Cero, que redujo los niveles permitidos de alcohol en el organismo para definir lo que se entiende por conducción bajo la influencia del…"
+  },
+  {
+    "id": "cl-b-sim-062",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ EFECTOS TIENE EL ALCOHOL EN LA CONDUCCIÓN?",
+    "options": [
+      "MEJORA LOS REFLEJOS",
+      "REDUCE LOS REFLEJOS, ALTERA LA VISIÓN Y DISMINUYE LA CONCENTRACIÓN",
+      "AUMENTA LA VISIÓN NOCTURNA",
+      "REDUCE EL CANSANCIO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 53,
+    "manualExcerpt": "El alimento ingerido: La concentración de alcohol en la sangre varía según lo mucho o poco que se coma antes o mientras se bebe. El alimento reduce la cantidad de alcohol que pasa del estómago a la sangre. Debes saber que la mezcla de alcohol con bebidas carbonatadas…"
+  },
+  {
+    "id": "cl-b-sim-063",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ ES LA LEY DE TOLERANCIA CERO EN CHILE?",
+    "options": [
+      "PROHIBICIÓN DE FUMAR EN VEHÍCULOS",
+      "CERO ALCOHOL PARA CONDUCTORES NOVATOS Y TRANSPORTE PÚBLICO",
+      "PROHIBICIÓN TOTAL DE ALCOHOL",
+      "MULTA MÁXIMA POR ACCIDENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 50,
+    "manualExcerpt": "Sobre el alcohol en la conducción En el año 2012 fue promulgada la modificación a la Ley de Tránsito, conocida como Ley Tolerancia Cero, que redujo los niveles permitidos de alcohol en el organismo para definir lo que se entiende por conducción bajo la influencia del…"
+  },
+  {
+    "id": "cl-b-sim-064",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿CUÁNTO TARDA EN ELIMINARSE UNA UNIDAD DE ALCOHOL DEL ORGANISMO?",
+    "options": [
+      "30 MINUTOS",
+      "1 HORA APROXIMADAMENTE",
+      "2 HORAS",
+      "4 HORAS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 52,
+    "manualExcerpt": "Cómo varía la tasa de alcohol en la sangre Para conocer la tasa de alcohol que tiene una persona que ha bebido, se requiere analizar una muestra de sangre (alcoholemia) o efectuar una prueba espirométrica con equipos especiales usados por Carabineros de Chile. La cantidad…"
+  },
+  {
+    "id": "cl-b-sim-065",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ PASA SI SE NIEGA A REALIZAR EL TEST DE ALCOHOLEMIA?",
+    "options": [
+      "NO TIENE CONSECUENCIAS",
+      "SE PRESUME EBRIEDAD Y SE APLICAN SANCIONES",
+      "SOLO SE APLICA UNA MULTA MENOR",
+      "SE PUEDE REEMPLAZAR POR EXAMEN DE SANGRE VOLUNTARIO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 52,
+    "manualExcerpt": "Cómo varía la tasa de alcohol en la sangre Para conocer la tasa de alcohol que tiene una persona que ha bebido, se requiere analizar una muestra de sangre (alcoholemia) o efectuar una prueba espirométrica con equipos especiales usados por Carabineros de Chile. La cantidad…"
+  },
+  {
+    "id": "cl-b-sim-066",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ MEDICAMENTOS PUEDEN AFECTAR LA CONDUCCIÓN?",
+    "options": [
+      "SOLO LOS ANTIBIÓTICOS",
+      "ANTIHISTAMÍNICOS, ANSIOLÍTICOS, ANALGÉSICOS FUERTES Y OTROS QUE PRODUCEN SOMNOLENCIA",
+      "VITAMINAS",
+      "SOLO LOS ILEGALES"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 61,
+    "manualExcerpt": "Cuando vayas a consumir medicamentos, en especial los antes mencionados, debes consultar al médico sobre los posibles riesgos para la conducción, de forma tal de que puedas adoptar los cuidados necesarios. Tabla sobre los efectos que provocan ciertos medicamentos Los…"
+  },
+  {
+    "id": "cl-b-sim-067",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ ES LA CONDUCCIÓN EN ESTADO DE EBRIEDAD SEGÚN LA LEY CHILENA?",
+    "options": [
+      "ALCOHOLEMIA SOBRE 0,3 G/L",
+      "ALCOHOLEMIA SOBRE 0,5 G/L",
+      "ALCOHOLEMIA SOBRE 0,8 G/L",
+      "ALCOHOLEMIA SOBRE 1,0 G/L"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 50,
+    "manualExcerpt": "Sobre el alcohol en la conducción En el año 2012 fue promulgada la modificación a la Ley de Tránsito, conocida como Ley Tolerancia Cero, que redujo los niveles permitidos de alcohol en el organismo para definir lo que se entiende por conducción bajo la influencia del…"
+  },
+  {
+    "id": "cl-b-sim-068",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ EFECTO TIENE EL CANSANCIO EN LA CONDUCCIÓN?",
+    "options": [
+      "LO MISMO QUE EL ALCOHOL",
+      "REDUCE LOS REFLEJOS Y LA CONCENTRACIÓN SIMILARMENTE A LA INTOXICACIÓN",
+      "SOLO AFECTA LA VISIÓN",
+      "SOLO AFECTA DE NOCHE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 62,
+    "manualExcerpt": "Cansancio, sueño y fatiga Datos a nivel internacional revelan que entre el 15 y el 30% del total de los siniestros de tránsito ocurre porque el factor sueño está asociado directa o indirectamente, y muchos de ellos tienen consecuencias graves. El cansancio es una causa…"
+  },
+  {
+    "id": "cl-b-sim-069",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ SE DEBE HACER SI SE SIENTE SOMNOLENCIA AL CONDUCIR?",
+    "options": [
+      "ABRIR LA VENTANA Y CONTINUAR",
+      "PONER MÚSICA MÁS FUERTE",
+      "DETENERSE EN LUGAR SEGURO Y DESCANSAR",
+      "TOMAR CAFÉ Y SEGUIR"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 84,
+    "manualExcerpt": "Recuerda: El espacio requerido para virar por un vehículo de gran tamaño puede exceder el ancho de una pista. Detente si estás en una situación como la mostrada en la imagen, o si estás detrás del camión, y espera a que finalice su maniobra. Las reglas del tránsito Además…"
+  },
+  {
+    "id": "cl-b-sim-070",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ PENA CONTEMPLA LA LEY CHILENA POR ACCIDENTE CON RESULTADO DE MUERTE EN ESTADO DE EBRIEDAD?",
+    "options": [
+      "MULTA",
+      "SUSPENSIÓN DE LICENCIA POR 1 AÑO",
+      "PRESIDIO Y CANCELACIÓN DE LICENCIA",
+      "SOLO INDEMNIZACIÓN CIVIL"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 50,
+    "manualExcerpt": "Sobre el alcohol en la conducción En el año 2012 fue promulgada la modificación a la Ley de Tránsito, conocida como Ley Tolerancia Cero, que redujo los niveles permitidos de alcohol en el organismo para definir lo que se entiende por conducción bajo la influencia del…"
+  },
+  {
+    "id": "cl-b-sim-071",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ EFECTO TIENEN LAS DROGAS EN LA CONDUCCIÓN?",
+    "options": [
+      "MEJORAN LA CONCENTRACIÓN",
+      "ALTERAN LA PERCEPCIÓN, REFLEJOS Y JUICIO DEL CONDUCTOR",
+      "REDUCEN EL ESTRÉS AL VOLANTE",
+      "NO TIENEN EFECTO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 53,
+    "manualExcerpt": "El alimento ingerido: La concentración de alcohol en la sangre varía según lo mucho o poco que se coma antes o mientras se bebe. El alimento reduce la cantidad de alcohol que pasa del estómago a la sangre. Debes saber que la mezcla de alcohol con bebidas carbonatadas…"
+  },
+  {
+    "id": "cl-b-sim-072",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ ES EL SÍNDROME DE VISIÓN DE TÚNEL EN CONDUCTORES?",
+    "options": [
+      "UN TIPO DE SEÑAL",
+      "REDUCCIÓN DEL CAMPO VISUAL PERIFÉRICO ASOCIADO AL ALCOHOL U OTRAS CAUSAS",
+      "UN PROBLEMA DEL VEHÍCULO",
+      "UNA TÉCNICA DE CONDUCCIÓN"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 44,
+    "manualExcerpt": "Las limitaciones de la capacidad del cerebro para procesar la información no sólo se reflejan en una estimación errónea de la velocidad que se puede llevar, sino también cuando se trata de captar información o cuando se juzga la distancia entre otros vehículos. Como ejemplo…"
+  },
+  {
+    "id": "cl-b-sim-073",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿EN QUÉ PORCENTAJE AUMENTA EL RIESGO DE ACCIDENTE CON 0,5 G/L DE ALCOHOL?",
+    "options": [
+      "10%",
+      "25%",
+      "HASTA 7 VECES MÁS RIESGO",
+      "2 VECES MÁS RIESGO"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 53,
+    "manualExcerpt": "El alimento ingerido: La concentración de alcohol en la sangre varía según lo mucho o poco que se coma antes o mientras se bebe. El alimento reduce la cantidad de alcohol que pasa del estómago a la sangre. Debes saber que la mezcla de alcohol con bebidas carbonatadas…"
+  },
+  {
+    "id": "cl-b-sim-074",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿CUÁNTO TIEMPO DEBE ESPERAR UN CONDUCTOR QUE HA BEBIDO PARA CONDUCIR?",
+    "options": [
+      "1 HORA POR TRAGO",
+      "HASTA QUE EL ORGANISMO ELIMINE TODO EL ALCOHOL",
+      "30 MINUTOS",
+      "2 HORAS FIJAS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 50,
+    "manualExcerpt": "Sobre el alcohol en la conducción En el año 2012 fue promulgada la modificación a la Ley de Tránsito, conocida como Ley Tolerancia Cero, que redujo los niveles permitidos de alcohol en el organismo para definir lo que se entiende por conducción bajo la influencia del…"
+  },
+  {
+    "id": "cl-b-sim-075",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿CON QUÉ FRECUENCIA SE DEBE REVISAR LA PRESIÓN DE LOS NEUMÁTICOS?",
+    "options": [
+      "CADA AÑO",
+      "MENSUALMENTE O ANTES DE VIAJES LARGOS",
+      "SOLO CUANDO SE VEN DESINFLADOS",
+      "CADA 2 AÑOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 18,
+    "manualExcerpt": "Para que los neumáticos cumplan bien sus funciones de frenado, agarre y direccionalidad, los dibujos o surcos de sus bandas de rodamiento deben tener una profundidad aconsejable mínima de 3 mm. Cuando la profundidad de tales dibujos es muy baja (inferior a 1,6 mm) empeora…"
+  },
+  {
+    "id": "cl-b-sim-076",
+    "source": "conaset-2024",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "¿QUÉ INDICA EL TESTIGO DE ACEITE EN EL TABLERO?",
+    "options": [
+      "FALTA DE COMBUSTIBLE",
+      "NIVEL BAJO DE ACEITE O PROBLEMA EN EL SISTEMA DE LUBRICACIÓN",
+      "TEMPERATURA ALTA",
+      "FALLA DEL ALTERNADOR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 133,
+    "manualExcerpt": "frenado del vehículo, como se vio en la sección La energía y las leyes físicas del capítulo Los principios de la conducción (página 23). Si te detienes por más de un minuto, apaga el motor Es común que durante el viaje se produzcan detenciones ¿Sabías que es más económico…"
+  },
+  {
+    "id": "cl-b-sim-077",
+    "source": "conaset-2024",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "¿QUÉ ES EL SISTEMA ABS?",
+    "options": [
+      "SISTEMA DE AUDIO",
+      "SISTEMA ANTIBLOQUEO DE FRENOS QUE PERMITE DIRIGIR EL VEHÍCULO DURANTE EL FRENADO",
+      "SISTEMA DE AIRE ACONDICIONADO",
+      "SISTEMA DE AMORTIGUACIÓN"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 130,
+    "manualExcerpt": "Beneficios de un buen mantenimiento Tal como se señaló en la sección Funcionamiento del automóvil del capítulo Los principios de la conducción, un buen mantenimiento te permitirá conducir tu vehículo de forma segura y, además, te permitirá aumentar la vida útil de sus…"
+  },
+  {
+    "id": "cl-b-sim-078",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿CUÁNDO SE DEBEN CAMBIAR LOS NEUMÁTICOS?",
+    "options": [
+      "CADA 2 AÑOS",
+      "CUANDO LA PROFUNDIDAD DEL DIBUJO ES MENOR A 1,6 MM O MUESTRAN DAÑOS",
+      "CADA 100.000 KM",
+      "CADA 50.000 KM"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 18,
+    "manualExcerpt": "Para que los neumáticos cumplan bien sus funciones de frenado, agarre y direccionalidad, los dibujos o surcos de sus bandas de rodamiento deben tener una profundidad aconsejable mínima de 3 mm. Cuando la profundidad de tales dibujos es muy baja (inferior a 1,6 mm) empeora…"
+  },
+  {
+    "id": "cl-b-sim-079",
+    "source": "conaset-2024",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "¿QUÉ SE DEBE HACER SI EL MOTOR SE RECALIENTA?",
+    "options": [
+      "CONTINUAR LENTAMENTE",
+      "APAGAR EL AIRE ACONDICIONADO, ENCENDER CALEFACCIÓN Y DETENERSE EN LUGAR SEGURO",
+      "ACELERAR PARA REFRIGERAR EL MOTOR",
+      "AGREGAR AGUA FRÍA INMEDIATAMENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 133,
+    "manualExcerpt": "frenado del vehículo, como se vio en la sección La energía y las leyes físicas del capítulo Los principios de la conducción (página 23). Si te detienes por más de un minuto, apaga el motor Es común que durante el viaje se produzcan detenciones ¿Sabías que es más económico…"
+  },
+  {
+    "id": "cl-b-sim-080",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ INDICA EL TESTIGO DE BATERÍA?",
+    "options": [
+      "MOTOR CALIENTE",
+      "FALLA EN EL SISTEMA ELÉCTRICO O ALTERNADOR",
+      "FALTA DE ACEITE",
+      "PRESIÓN DE NEUMÁTICOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 12,
+    "manualExcerpt": "El sistema de lubricación Se trata del sistema encargado de distribuir aceite a todas las partes móviles dentro del motor con el objetivo de reducir el desgaste y la fricción entre las superficies de los componentes. Esta distribución se realiza a presión y cuando este…"
+  },
+  {
+    "id": "cl-b-sim-081",
+    "source": "conaset-2024",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "¿QUÉ SE DEBE VERIFICAR ANTES DE UN VIAJE LARGO?",
+    "options": [
+      "SOLO EL COMBUSTIBLE",
+      "FRENOS, NEUMÁTICOS, ACEITE, AGUA, LUCES Y DOCUMENTACIÓN",
+      "SOLO LAS LUCES",
+      "SOLO LOS FRENOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 129,
+    "manualExcerpt": "Mientras más carga haya en el vehículo, mayor es la fuerza que se debe hacer para moverlo. Con menor carga, se requiere menos esfuerzo. En el vehículo, esto se traduce en menos consumo de combustible. Cuida la aerodinámica Los equipos portaequipajes y bultos en el techo…"
+  },
+  {
+    "id": "cl-b-sim-082",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ ES EL SISTEMA ESP O CONTROL DE ESTABILIDAD?",
+    "options": [
+      "SISTEMA DE ENTRETENIMIENTO",
+      "SISTEMA QUE AYUDA A MANTENER EL CONTROL EN SITUACIONES DE PÉRDIDA DE TRACCIÓN",
+      "SISTEMA DE FRENOS ABS",
+      "SISTEMA DE DIRECCIÓN ASISTIDA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 15,
+    "manualExcerpt": "Existen diversos tipos de caja de cambios, clasificados en automática y manual, estas son diferenciadas por el uso de la palanca de cambios y, en el caso de los vehículos automáticos, carecer de pedal de embrague. La caja de cambios multiplica la fuerza del motor. Esta…"
+  },
+  {
+    "id": "cl-b-sim-083",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿CUÁNDO SE DEBE CAMBIAR EL ACEITE DEL MOTOR?",
+    "options": [
+      "CADA 50.000 KM",
+      "SEGÚN INDICACIÓN DEL FABRICANTE, GENERALMENTE CADA 5.000-10.000 KM O 1 AÑO",
+      "CADA 2 AÑOS",
+      "SOLO CUANDO ESTÁ NEGRO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 12,
+    "manualExcerpt": "El sistema de lubricación Se trata del sistema encargado de distribuir aceite a todas las partes móviles dentro del motor con el objetivo de reducir el desgaste y la fricción entre las superficies de los componentes. Esta distribución se realiza a presión y cuando este…"
+  },
+  {
+    "id": "cl-b-sim-084",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES LA REVISIÓN TÉCNICA EN CHILE?",
+    "options": [
+      "UNA INSPECCIÓN POLICIAL",
+      "VERIFICACIÓN OBLIGATORIA DEL ESTADO DEL VEHÍCULO PARA CIRCULAR EN LA VÍA PÚBLICA",
+      "UN EXAMEN MÉDICO",
+      "UNA RENOVACIÓN DEL PERMISO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-085",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ PROFUNDIDAD MÍNIMA DEBE TENER EL DIBUJO DEL NEUMÁTICO?",
+    "options": [
+      "0,5 MM",
+      "1,6 MM",
+      "3 MM",
+      "5 MM"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 19,
+    "manualExcerpt": "Un desgaste irregular puede deberse a problemas de alineamiento, de amortiguación o a que has estado conduciendo con una presión de aire inadecuada. Debes mantener los neumáticos a la presión indicada por el fabricante para evitar que el automóvil patine. Un desgaste…"
+  },
+  {
+    "id": "cl-b-sim-086",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ INDICA UN VOLANTE QUE VIBRA AL FRENAR?",
+    "options": [
+      "FALTA DE AIRE EN LOS NEUMÁTICOS",
+      "DISCOS DE FRENO DESGASTADOS O DEFORMADOS",
+      "MOTOR CON PROBLEMAS",
+      "DIRECCIÓN DESCALIBRADA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 17,
+    "manualExcerpt": "El ABS (sistema de frenado antibloqueo) detecta el instante en que las ruedas se bloquean y reduce ligeramente la presión sobre los frenos, mientras se mantiene presionado a fondo el pedal de freno. Permite que las ruedas sigan girando y que la persona conductora mantenga…"
+  },
+  {
+    "id": "cl-b-sim-087",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ SE DEBE HACER SI EL VEHÍCULO DERRAPA?",
+    "options": [
+      "FRENAR BRUSCAMENTE",
+      "GIRAR EL VOLANTE EN DIRECCIÓN CONTRARIA AL DERRAPE Y NO FRENAR BRUSCAMENTE",
+      "ACELERAR",
+      "APAGAR EL MOTOR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 25,
+    "manualExcerpt": "La fuerza de gravedad Si has andado en bicicleta y has tratado de frenar al ir cuesta abajo en una pendiente muy pronunciada, es probable que hayas experimentado que existen fuerzas que pueden provocarte dificultades. Ese mismo fenómeno se presenta cuando conduces un…"
+  },
+  {
+    "id": "cl-b-sim-088",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ ES EL FRENO DE MOTOR?",
+    "options": [
+      "USAR EL FRENO DE MANO",
+      "REDUCIR VELOCIDAD BAJANDO MARCHAS SIN USAR LOS FRENOS",
+      "UN TIPO DE FRENO ESPECIAL",
+      "EL FRENO DE SERVICIO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 16,
+    "manualExcerpt": "Un amortiguador en malas condiciones puede tener consecuencias peligrosas, como por ejemplo: Vehículo con pérdida de estabilidad, especialmente en curvas, con viento lateral o al circular sobre una superficie mojada. Aumento de la distancia de frenado, sobre todo con…"
+  },
+  {
+    "id": "cl-b-sim-089",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ DISTANCIA DE VISIBILIDAD MÍNIMA SE REQUIERE PARA ADELANTAR?",
+    "options": [
+      "50 METROS",
+      "100 METROS",
+      "200 METROS O MÁS SEGÚN VELOCIDAD",
+      "500 METROS"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 103,
+    "manualExcerpt": "Las reglas sobre el adelantamiento Los adelantamientos deben efectuarse siempre por la izquierda. No debes adelantar a otros vehículos traspasando para ello el eje o línea central de la calzada cuando: No dispongas de un espacio libre hacia delante, que te permita efectuar…"
+  },
+  {
+    "id": "cl-b-sim-090",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ SE DEBE HACER AL QUEDAR ATRAPADO EN VÍA DE FERROCARRIL?",
+    "options": [
+      "ESPERAR EN EL VEHÍCULO",
+      "SALIR DEL VEHÍCULO INMEDIATAMENTE Y ALEJARSE EN DIAGONAL",
+      "TOCAR BOCINA",
+      "LLAMAR A CARABINEROS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 143,
+    "manualExcerpt": "De igual modo, una licencia es suspendida por la acumulación de dos infracciones gravísimas o graves en un período de doce meses. Son infracciones o contravenciones gravísimas, las siguientes: No detenerse ante la luz roja de las señales luminosas del tránsito, o ante la…"
+  },
+  {
+    "id": "cl-b-sim-091",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ INDICA UN OLOR A QUEMADO EN LOS FRENOS?",
+    "options": [
+      "FALTA DE ACEITE",
+      "FRENOS SOBRECALENTADOS, DETENERSE Y DEJAR ENFRIAR",
+      "PROBLEMA DE MOTOR",
+      "FALLA DE BATERÍA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 13,
+    "manualExcerpt": "El sistema de combustible Este sistema es el encargado de suministrar combustible al motor para su correcto funcionamiento. Si al conducir sientes un fuerte olor a gasolina debes detenerte para investigar la causa del problema. Así puedes prevenir el riesgo de incendio en…"
+  },
+  {
+    "id": "cl-b-sim-092",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ ES EL CONTROL DE TRACCIÓN?",
+    "options": [
+      "UN TIPO DE SEGURO",
+      "SISTEMA QUE EVITA EL PATINAJE DE LAS RUEDAS MOTRICES",
+      "UN TIPO DE FRENOS",
+      "UN SISTEMA DE DIRECCIÓN"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 14,
+    "manualExcerpt": "El sistema de escape Se trata del conjunto de elementos y conductos que facilitan la expulsión al exterior de los gases que se han generado en la combustión, con el fin de mejorar el rendimiento del motor y su sonoridad. Estos gases de escape contienen sustancias tóxicas…"
+  },
+  {
+    "id": "cl-b-sim-093",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁNDO SE DEBEN REVISAR LOS FRENOS?",
+    "options": [
+      "CADA 10 AÑOS",
+      "SEGÚN DESGASTE, GENERALMENTE CADA 20.000-40.000 KM O ANTE CUALQUIER ANOMALÍA",
+      "SOLO CUANDO FALLAN",
+      "CADA 100.000 KM"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 95,
+    "manualExcerpt": "Pistas especiales 1 Pistas reservadas para el transporte público En algunas ciudades y sectores de ellas suele privilegiarse a los servicios de locomoción colectiva, asignándoles pistas de circulación exclusivas. No ingreses a ellas a menos que se encuentre permitido en…"
+  },
+  {
+    "id": "cl-b-sim-094",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER SI SE INCENDIA EL MOTOR?",
+    "options": [
+      "ABRIR EL CAPÓ INMEDIATAMENTE",
+      "APAGAR EL MOTOR, EVACUAR EL VEHÍCULO Y LLAMAR A BOMBEROS",
+      "ECHAR AGUA",
+      "CONTINUAR CONDUCIENDO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 13,
+    "manualExcerpt": "El sistema de combustible Este sistema es el encargado de suministrar combustible al motor para su correcto funcionamiento. Si al conducir sientes un fuerte olor a gasolina debes detenerte para investigar la causa del problema. Así puedes prevenir el riesgo de incendio en…"
+  },
+  {
+    "id": "cl-b-sim-095",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ SIGNIFICA EL TESTIGO DE AIRBAG?",
+    "options": [
+      "AIRBAG ACTIVADO",
+      "FALLA EN EL SISTEMA DE AIRBAG, DEBE REVISARSE",
+      "AIRBAG LISTO",
+      "VELOCIDAD EXCESIVA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 30,
+    "manualExcerpt": "El airbag El airbag es una bolsa de aire que se infla en apenas unas milésimas de segundo al producirse un impacto. Hay diferentes tipos: laterales, para la cabeza, frontales, traseros, entre otros. Además, existen distintos tipos de tecnología para que estos se activen…"
+  },
+  {
+    "id": "cl-b-sim-096",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿CUÁNDO SE DEBE CAMBIAR EL CINTURÓN DE SEGURIDAD?",
+    "options": [
+      "NUNCA",
+      "DESPUÉS DE UN ACCIDENTE O CUANDO PRESENTE DAÑOS O DESGASTE",
+      "CADA 5 AÑOS",
+      "CADA 100.000 KM"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 26,
+    "manualExcerpt": "Elementos de seguridad elementos de seguridad activa elementos de seguridad pasiva Son los sistemas que sirven para prevenir la ocurrencia de un siniestro de tránsito. Por ejemplo: neumáticos, frenos y luces. Son los componentes de seguridad del vehículo que contribuyen a…"
+  },
+  {
+    "id": "cl-b-sim-097",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ ES LA DIRECCIÓN HIDRÁULICA?",
+    "options": [
+      "UN TIPO DE FRENO",
+      "SISTEMA QUE FACILITA EL GIRO DEL VOLANTE MEDIANTE ASISTENCIA HIDRÁULICA",
+      "UN TIPO DE SUSPENSIÓN",
+      "UN SISTEMA DE AMORTIGUACIÓN"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 25,
+    "manualExcerpt": "La fuerza de gravedad Si has andado en bicicleta y has tratado de frenar al ir cuesta abajo en una pendiente muy pronunciada, es probable que hayas experimentado que existen fuerzas que pueden provocarte dificultades. Ese mismo fenómeno se presenta cuando conduces un…"
+  },
+  {
+    "id": "cl-b-sim-098",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ INDICA UN VEHÍCULO QUE TIRA HACIA UN LADO AL FRENAR?",
+    "options": [
+      "NEUMÁTICO DESINFLADO",
+      "FRENOS DESBALANCEADOS O NEUMÁTICOS CON DIFERENTE PRESIÓN",
+      "MOTOR DESALINEADO",
+      "DIRECCIÓN BLOQUEADA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 24,
+    "manualExcerpt": "Puedes estimar aproximadamente la distancia de reacción, multiplicando por tres la primera cifra de la velocidad. Este ejercicio es válido hasta los 99 km/h. Para velocidades sobre 100 km/h, debes considerar los 2 primeros dígitos (ver imagen de referencia). La distancia de…"
+  },
+  {
+    "id": "cl-b-sim-099",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ DOCUMENTOS DEBE LLEVAR UN CONDUCTOR CHILENO?",
+    "options": [
+      "SOLO LA LICENCIA",
+      "LICENCIA DE CONDUCIR, PADRÓN Y SEGURO OBLIGATORIO (SOAP) VIGENTES",
+      "LICENCIA Y CÉDULA",
+      "SOLO EL SEGURO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 168,
+    "manualExcerpt": "proceso de obtención de licencia de conducir Proceso de obtención de Licencia de Conducir ¡Aprobado! Ir a la Municipalidad Verificar si cumples con los requisitos Consultar en tu Municipalidad los horario y modalidades de obtención Cada Clase de Licencia tiene sus propios…"
+  },
+  {
+    "id": "cl-b-sim-100",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES EL SOAP EN CHILE?",
+    "options": [
+      "UN TIPO DE REVISIÓN TÉCNICA",
+      "SEGURO OBLIGATORIO DE ACCIDENTES PERSONALES DE TRÁNSITO",
+      "UN TIPO DE PERMISO",
+      "UNA MULTA DE TRÁNSITO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-101",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿CUÁNDO VENCE EL SOAP EN CHILE?",
+    "options": [
+      "CADA 2 AÑOS",
+      "ANUALMENTE",
+      "CADA 6 MESES",
+      "CADA 3 AÑOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-102",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ ES EL PADRÓN O PERMISO DE CIRCULACIÓN?",
+    "options": [
+      "UNA LICENCIA DE CONDUCIR",
+      "DOCUMENTO QUE ACREDITA QUE EL VEHÍCULO ESTÁ AL DÍA CON IMPUESTO Y PUEDE CIRCULAR",
+      "UN TIPO DE SEGURO",
+      "UN CERTIFICADO MECÁNICO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 21,
+    "manualExcerpt": "mente se está obstruyendo la circulación, así como también para advertir a las personas conductoras, que vienen detrás tuyo, de un peligro u obstrucción que haya más adelante, como por ejemplo, cuando estas siendo remolcado. Deben usarse sólo por el tiempo que sea necesario…"
+  },
+  {
+    "id": "cl-b-sim-103",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ LEY REGULA EL TRÁNSITO EN CHILE?",
+    "options": [
+      "LEY 18.290",
+      "LEY 16.744",
+      "LEY 19.300",
+      "LEY 20.123"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 42,
+    "manualExcerpt": "Localización Anteriormente, vimos como el conductor tuvo dificultad para percibir objetos importantes. En parte, ello se debió a las limitaciones del ojo para ver en la oscuridad, así como también al fenómeno de la percepción selectiva. Pero además, existe otro factor…"
+  },
+  {
+    "id": "cl-b-sim-104",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES UNA LICENCIA DE CONDUCIR CLASE A?",
+    "options": [
+      "PARA AUTOMÓVILES",
+      "PARA MOTOCICLETAS",
+      "PARA CAMIONES",
+      "PARA BUSES"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 168,
+    "manualExcerpt": "proceso de obtención de licencia de conducir Proceso de obtención de Licencia de Conducir ¡Aprobado! Ir a la Municipalidad Verificar si cumples con los requisitos Consultar en tu Municipalidad los horario y modalidades de obtención Cada Clase de Licencia tiene sus propios…"
+  },
+  {
+    "id": "cl-b-sim-105",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES UNA LICENCIA DE CONDUCIR CLASE B?",
+    "options": [
+      "PARA MOTOCICLETAS",
+      "PARA AUTOMÓVILES Y CAMIONETAS",
+      "PARA CAMIONES",
+      "PARA BUSES"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 168,
+    "manualExcerpt": "proceso de obtención de licencia de conducir Proceso de obtención de Licencia de Conducir ¡Aprobado! Ir a la Municipalidad Verificar si cumples con los requisitos Consultar en tu Municipalidad los horario y modalidades de obtención Cada Clase de Licencia tiene sus propios…"
+  },
+  {
+    "id": "cl-b-sim-106",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿CUÁNTO TIEMPO TIENE VIGENCIA UNA LICENCIA DE CONDUCIR EN CHILE?",
+    "options": [
+      "2 AÑOS",
+      "5 AÑOS",
+      "6 AÑOS O HASTA LOS 65 AÑOS",
+      "10 AÑOS"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 142,
+    "manualExcerpt": "Acompañante de una persona conductora de 17 años Excepcionalmente, una persona de 17 años puede obtener una Licencia Clase B siempre que cuente con autorización de su madre, padre, apoderados o representantes legales, y haya aprobado un curso en una Escuela de Conductores.…"
+  },
+  {
+    "id": "cl-b-sim-107",
+    "source": "conaset-2024",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿QUÉ ES UN CONDUCTOR NOVATO SEGÚN LA LEY CHILENA?",
+    "options": [
+      "QUIEN TIENE MENOS DE 18 AÑOS",
+      "QUIEN TIENE LICENCIA CON MENOS DE 2 AÑOS DE VIGENCIA",
+      "QUIEN NUNCA HA TENIDO LICENCIA",
+      "QUIEN TUVO ACCIDENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 6,
+    "manualExcerpt": "Antes de comenzar, debemos saber que es un error llamar a los accidentes de tránsito “accidentes”. Se define accidente como: “suceso eventual del que involuntariamente resulta un daño” y se le asocia a un fenómeno casual e impredecible. Es por esta razón que hemos cambiado…"
+  },
+  {
+    "id": "cl-b-sim-108",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿CUÁL ES LA EDAD MÍNIMA PARA OBTENER LICENCIA CLASE B EN CHILE?",
+    "options": [
+      "16 AÑOS",
+      "17 AÑOS",
+      "18 AÑOS",
+      "21 AÑOS"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 142,
+    "manualExcerpt": "Acompañante de una persona conductora de 17 años Excepcionalmente, una persona de 17 años puede obtener una Licencia Clase B siempre que cuente con autorización de su madre, padre, apoderados o representantes legales, y haya aprobado un curso en una Escuela de Conductores.…"
+  },
+  {
+    "id": "cl-b-sim-109",
+    "source": "conaset-2024",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿QUÉ OCURRE SI SE CONDUCE SIN LICENCIA EN CHILE?",
+    "options": [
+      "SOLO UNA ADVERTENCIA",
+      "MULTA Y RETENCIÓN DEL VEHÍCULO",
+      "SOLO UNA MULTA MENOR",
+      "NADA SI NO HAY ACCIDENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 8,
+    "manualExcerpt": "Estadísticas de siniestros en Chile2 Anualmente en Chile se registran más de 82.000 siniestros. Como consecuencia de éstos fallecen aproximadamente 1.600 personas, lo que significa que diariamente mueren entre 4 y 5 personas en las vías públicas. En promedio 450 de ellas…"
+  },
+  {
+    "id": "cl-b-sim-110",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES EL SISTEMA DE PUNTOS EN LICENCIAS CHILENAS?",
+    "options": [
+      "UN PROGRAMA DE BENEFICIOS",
+      "SISTEMA QUE CANCELA LA LICENCIA TRAS ACUMULAR INFRACCIONES GRAVES",
+      "UN SISTEMA DE DESCUENTOS",
+      "UN TIPO DE SEGURO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 142,
+    "manualExcerpt": "Acompañante de una persona conductora de 17 años Excepcionalmente, una persona de 17 años puede obtener una Licencia Clase B siempre que cuente con autorización de su madre, padre, apoderados o representantes legales, y haya aprobado un curso en una Escuela de Conductores.…"
+  },
+  {
+    "id": "cl-b-sim-111",
+    "source": "conaset-2024",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿QUÉ DEBE HACER EL CONDUCTOR INVOLUCRADO EN UN ACCIDENTE CON LESIONADOS?",
+    "options": [
+      "IRSE ANTES DE QUE LLEGUE POLICÍA",
+      "PRESTAR AUXILIO, NO MOVER HERIDOS SIN SABER Y LLAMAR A EMERGENCIAS",
+      "MOVER LOS VEHÍCULOS INMEDIATAMENTE",
+      "ESPERAR EN EL VEHÍCULO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 6,
+    "manualExcerpt": "Antes de comenzar, debemos saber que es un error llamar a los accidentes de tránsito “accidentes”. Se define accidente como: “suceso eventual del que involuntariamente resulta un daño” y se le asocia a un fenómeno casual e impredecible. Es por esta razón que hemos cambiado…"
+  },
+  {
+    "id": "cl-b-sim-112",
+    "source": "conaset-2024",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿QUÉ ES EL ABANDONO DE SITIO DEL ACCIDENTE?",
+    "options": [
+      "UN TIPO DE SEGURO",
+      "DELITO QUE OCURRE CUANDO EL CONDUCTOR SE ALEJA DEL LUGAR DEL ACCIDENTE SIN DAR AUXILIO",
+      "UNA INFRACCIÓN MENOR",
+      "UN TIPO DE MULTA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 6,
+    "manualExcerpt": "Antes de comenzar, debemos saber que es un error llamar a los accidentes de tránsito “accidentes”. Se define accidente como: “suceso eventual del que involuntariamente resulta un daño” y se le asocia a un fenómeno casual e impredecible. Es por esta razón que hemos cambiado…"
+  },
+  {
+    "id": "cl-b-sim-113",
+    "source": "conaset-2024",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿QUÉ ES EL MANEJO EN ESTADO DE EBRIEDAD EN CHILE?",
+    "options": [
+      "CONDUCIR CON 0,3 G/L",
+      "CONDUCIR CON ALCOHOLEMIA SOBRE 0,8 G/L",
+      "CONDUCIR CON 0,5 G/L",
+      "CONDUCIR BAJO EFECTO DE CUALQUIER ALCOHOL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 50,
+    "manualExcerpt": "Sobre el alcohol en la conducción En el año 2012 fue promulgada la modificación a la Ley de Tránsito, conocida como Ley Tolerancia Cero, que redujo los niveles permitidos de alcohol en el organismo para definir lo que se entiende por conducción bajo la influencia del…"
+  },
+  {
+    "id": "cl-b-sim-114",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES EL NÚMERO DE EMERGENCIAS PARA ACCIDENTES EN CHILE?",
+    "options": [
+      "133",
+      "131",
+      "132",
+      "911"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 95,
+    "manualExcerpt": "Pistas especiales 1 Pistas reservadas para el transporte público En algunas ciudades y sectores de ellas suele privilegiarse a los servicios de locomoción colectiva, asignándoles pistas de circulación exclusivas. No ingreses a ellas a menos que se encuentre permitido en…"
+  },
+  {
+    "id": "cl-b-sim-115",
+    "source": "conaset-2024",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿QUÉ ES LA RESPONSABILIDAD CIVIL EN UN ACCIDENTE?",
+    "options": [
+      "OBLIGACIÓN DE IR A LA CÁRCEL",
+      "OBLIGACIÓN DE REPARAR LOS DAÑOS CAUSADOS A TERCEROS",
+      "UN TIPO DE SEGURO",
+      "UNA MULTA POLICIAL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 6,
+    "manualExcerpt": "Antes de comenzar, debemos saber que es un error llamar a los accidentes de tránsito “accidentes”. Se define accidente como: “suceso eventual del que involuntariamente resulta un daño” y se le asocia a un fenómeno casual e impredecible. Es por esta razón que hemos cambiado…"
+  },
+  {
+    "id": "cl-b-sim-116",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿CUÁNDO ES OBLIGATORIO EL USO DE CINTURÓN DE SEGURIDAD?",
+    "options": [
+      "SOLO EN AUTOPISTAS",
+      "SIEMPRE QUE SE CIRCULE EN UN VEHÍCULO QUE TENGA CINTURÓN",
+      "SOLO EN ZONAS URBANAS",
+      "SOLO PARA EL CONDUCTOR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 26,
+    "manualExcerpt": "Elementos de seguridad elementos de seguridad activa elementos de seguridad pasiva Son los sistemas que sirven para prevenir la ocurrencia de un siniestro de tránsito. Por ejemplo: neumáticos, frenos y luces. Son los componentes de seguridad del vehículo que contribuyen a…"
+  },
+  {
+    "id": "cl-b-sim-117",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES LA INFRACCIÓN GRAVÍSIMA EN LA LEY DE TRÁNSITO CHILENA?",
+    "options": [
+      "EXCESO DE VELOCIDAD MENOR",
+      "INFRACCIÓN QUE PONE EN PELIGRO LA VIDA Y PUEDE CANCELAR LA LICENCIA",
+      "UNA MULTA MENOR",
+      "UN AVISO PREVENTIVO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 144,
+    "manualExcerpt": "Estacionar o detenerse en la calzada o berma de un camino con 2 o más pistas de circulación por sentido. No respetar el derecho preferente de paso de un peatón o de otra persona conductora. Virar en forma incorrecta. Conducir un vehículo con su sistema de dirección o de…"
+  },
+  {
+    "id": "cl-b-sim-118",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ PENA TIENE CONDUCIR SIN SEGURO SOAP EN CHILE?",
+    "options": [
+      "NINGUNA",
+      "MULTA DE HASTA 3 UTM Y RETENCIÓN DEL VEHÍCULO",
+      "SOLO UNA ADVERTENCIA",
+      "SUSPENSIÓN DE LICENCIA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-119",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER ANTE UN CONTROL POLICIAL?",
+    "options": [
+      "ACELERAR Y CONTINUAR",
+      "DETENERSE, BAJAR EL VIDRIO Y ENTREGAR LOS DOCUMENTOS",
+      "TOCAR BOCINA",
+      "LLAMAR A UN ABOGADO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 89,
+    "manualExcerpt": "Sobre esta materia, la ley señala que cuando dos o más vehículos circulan en un mismo sentido por la derecha, cada persona conductora debe mantener, respecto del vehículo que le antecede, una distancia suficiente para que cualquier otro pueda adelantarlo, ingresando sin…"
+  },
+  {
+    "id": "cl-b-sim-120",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES EL PERMISO PROVISORIO DE CONDUCCIÓN?",
+    "options": [
+      "UNA LICENCIA DEFINITIVA",
+      "AUTORIZACIÓN TEMPORAL PARA CONDUCIR DURANTE EL PROCESO DE OBTENCIÓN DE LA LICENCIA",
+      "UN TIPO DE SEGURO",
+      "UN PERMISO ESPECIAL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-121",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ VEHÍCULOS NECESITAN REVISIÓN TÉCNICA ANUAL EN CHILE?",
+    "options": [
+      "TODOS LOS VEHÍCULOS",
+      "VEHÍCULOS CON MÁS DE 5 AÑOS DESDE SU PRIMER PERMISO DE CIRCULACIÓN",
+      "SOLO CAMIONES",
+      "SOLO BUSES"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-122",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES LA MULTA POR EXCESO DE VELOCIDAD EN 20 KM/H SOBRE EL LÍMITE?",
+    "options": [
+      "INFRACCIÓN LEVE",
+      "INFRACCIÓN GRAVE",
+      "INFRACCIÓN GRAVÍSIMA",
+      "CANCELACIÓN DE LICENCIA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": null,
+    "manualPage": 142,
+    "manualExcerpt": "Acompañante de una persona conductora de 17 años Excepcionalmente, una persona de 17 años puede obtener una Licencia Clase B siempre que cuente con autorización de su madre, padre, apoderados o representantes legales, y haya aprobado un curso en una Escuela de Conductores.…"
+  },
+  {
+    "id": "cl-b-sim-123",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ PRIORIDAD TIENEN LOS PEATONES EN UN PASO CEBRA EN CHILE?",
+    "options": [
+      "NINGUNA PREFERENCIA",
+      "DEBEN CEDER EL PASO A LOS VEHÍCULOS",
+      "TIENEN PREFERENCIA ABSOLUTA DE PASO",
+      "SOLO DE DÍA"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 83,
+    "manualExcerpt": "Demarcaciones en los cruces: En un cruce regulado con semáforo adquiere gran importancia la línea blanca trasversal a la calzada que determina la línea de detención antes de la cual deben detenerse los vehículos ( 7 ). Además, son importantes las líneas blancas que señalan…"
+  },
+  {
+    "id": "cl-b-sim-124",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ ES EL SEGURO COMPLEMENTARIO DE VEHÍCULOS?",
+    "options": [
+      "UN TIPO DE SOAP",
+      "SEGURO VOLUNTARIO QUE CUBRE DAÑOS AL PROPIO VEHÍCULO Y A TERCEROS",
+      "UN PERMISO DE CIRCULACIÓN",
+      "UNA REVISIÓN TÉCNICA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 139,
+    "manualExcerpt": "Disposiciones aplicables a los vehículos Los vehículos motorizados no pueden circular sin su placa patente, el permiso de circulación otorgado por la respectiva Municipalidad y el certificado de un Seguro Obligatorio de Accidentes Personales. El no cumplimiento de estas…"
+  },
+  {
+    "id": "cl-b-sim-125",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER AL ENCONTRAR UN ANIMAL EN LA VÍA?",
+    "options": [
+      "TOCARLO CON EL VEHÍCULO",
+      "REDUCIR VELOCIDAD, ESQUIVAR CON PRECAUCIÓN O DETENERSE SEGÚN LA SITUACIÓN",
+      "ACELERAR PARA ASUSTARLO",
+      "CONTINUAR A VELOCIDAD NORMAL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 84,
+    "manualExcerpt": "Recuerda: El espacio requerido para virar por un vehículo de gran tamaño puede exceder el ancho de una pista. Detente si estás en una situación como la mostrada en la imagen, o si estás detrás del camión, y espera a que finalice su maniobra. Las reglas del tránsito Además…"
+  },
+  {
+    "id": "cl-b-sim-126",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER SI SE ATASCA EL ACELERADOR?",
+    "options": [
+      "APAGAR EL MOTOR",
+      "CAMBIAR A PUNTO MUERTO, FRENAR Y DETENERSE EN LUGAR SEGURO",
+      "CORTAR EL CABLE DEL ACELERADOR",
+      "TOCAR BOCINA Y PEDIR AYUDA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 17,
+    "manualExcerpt": "El ABS (sistema de frenado antibloqueo) detecta el instante en que las ruedas se bloquean y reduce ligeramente la presión sobre los frenos, mientras se mantiene presionado a fondo el pedal de freno. Permite que las ruedas sigan girando y que la persona conductora mantenga…"
+  },
+  {
+    "id": "cl-b-sim-127",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER EN CASO DE INCENDIO EN EL VEHÍCULO?",
+    "options": [
+      "SEGUIR CONDUCIENDO",
+      "DETENERSE, APAGAR MOTOR, EVACUAR Y USAR EXTINTOR O ESPERAR BOMBEROS",
+      "ABRIR VENTANAS SOLO",
+      "ESPERAR DENTRO DEL VEHÍCULO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 13,
+    "manualExcerpt": "El sistema de combustible Este sistema es el encargado de suministrar combustible al motor para su correcto funcionamiento. Si al conducir sientes un fuerte olor a gasolina debes detenerte para investigar la causa del problema. Así puedes prevenir el riesgo de incendio en…"
+  },
+  {
+    "id": "cl-b-sim-128",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER SI CAE A UN CUERPO DE AGUA?",
+    "options": [
+      "ABRIR LA PUERTA INMEDIATAMENTE",
+      "ESPERAR QUE EL VEHÍCULO SE LLENE DE AGUA, ABRIR PUERTA Y NADAR",
+      "LLAMAR AL CELULAR",
+      "ROMPER EL VIDRIO CON LAS MANOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 101,
+    "manualExcerpt": "¿Qué espacio libre tengo hacia adelante? ¿Qué distancia de adelantamiento necesito? ¿A qué velocidad circula el vehículo que va adelante? ¿Con cuánta rapidez puedo acelerar? ¿A qué velocidad puedo hacer el adelantamiento? Siempre que un vehículo venga en sentido contrario…"
+  },
+  {
+    "id": "cl-b-sim-129",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ HACER AL CONDUCIR SOBRE HIELO O NIEVE?",
+    "options": [
+      "REDUCIR VELOCIDAD Y EVITAR FRENADAS Y GIROS BRUSCOS",
+      "FRENAR FUERTE PARA DETENERSE RÁPIDO",
+      "ACELERAR PARA MANTENER TRACCIÓN",
+      "APAGAR EL MOTOR"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 124,
+    "manualExcerpt": "Como los limpiaparabrisas no alcanzan a barrer toda la superficie del parabrisas, detente cuantas veces sea necesario para retirar la nieve del parabrisas, ventanas y luces. Aunque sea de noche, no conviene encender las luces altas cuando esté nevando porque estas no…"
+  },
+  {
+    "id": "cl-b-sim-130",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER SI SE QUEDA SIN FRENOS EN UNA BAJADA?",
+    "options": [
+      "APAGAR EL MOTOR",
+      "USAR FRENO DE MANO PROGRESIVAMENTE Y BAJAR MARCHAS",
+      "SALTAR DEL VEHÍCULO",
+      "ACELERAR PARA MANTENER CONTROL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 16,
+    "manualExcerpt": "Un amortiguador en malas condiciones puede tener consecuencias peligrosas, como por ejemplo: Vehículo con pérdida de estabilidad, especialmente en curvas, con viento lateral o al circular sobre una superficie mojada. Aumento de la distancia de frenado, sobre todo con…"
+  },
+  {
+    "id": "cl-b-sim-131",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ SIGNIFICA UN VEHÍCULO QUE SUENA LA BOCINA CONTINUAMENTE?",
+    "options": [
+      "EL CONDUCTOR ESTÁ SALUDANDO",
+      "PUEDE INDICAR FALLA ELÉCTRICA O QUE EL CONDUCTOR ESTÁ INCONSCIENTE",
+      "UNA EMERGENCIA MENOR",
+      "EL VEHÍCULO ESTÁ EN REVERSA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 146,
+    "manualExcerpt": "Si vas manejando tu vehículo y sufres una falla total de frenos, esto es, al presionar el freno este se va hasta el fondo sin ofrecer ninguna resistencia, puedes realizar alguna de las maniobras recomendadas a continuación. Estas deben ser usadas de forma progresiva, es…"
+  },
+  {
+    "id": "cl-b-sim-132",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ HACER AL CONDUCIR CON NIEBLA DENSA?",
+    "options": [
+      "USAR LUZ ALTA Y ACELERAR",
+      "REDUCIR VELOCIDAD, USAR LUCES DE NIEBLA O BAJAS Y AUMENTAR DISTANCIA",
+      "APAGAR LAS LUCES",
+      "DETENERSE EN MITAD DE LA VÍA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 125,
+    "manualExcerpt": "La Niebla Este fenómeno reduce la visibilidad. Cuando es muy espesa, prácticamente la elimina. Además, reduce la adherencia de los neumáticos al mojarse el pavimento y, por consiguiente, existe peligro de deslizamiento igual que cuando comienza a llover. La niebla requiere…"
+  },
+  {
+    "id": "cl-b-sim-133",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ HACER SI SE REVIENTA UN NEUMÁTICO EN AUTOPISTA?",
+    "options": [
+      "FRENAR BRUSCAMENTE",
+      "MANTENER EL VOLANTE FIRME, SOLTAR EL ACELERADOR Y FRENAR PROGRESIVAMENTE",
+      "GIRAR BRUSCAMENTE",
+      "ACELERAR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 117,
+    "manualExcerpt": "Aumentando tu velocidad cuando sea más conveniente, sin sobrepasar el máximo permitido. Cambiándote de pista. Las carreteras buenas y rápidas no tienen sólo ventajas. El conducir por estas resulta monótono, lo que influye en que te canses fácilmente o te pueda dar sueño.…"
+  },
+  {
+    "id": "cl-b-sim-134",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER AL VER UN VEHÍCULO MAL ESTACIONADO QUE OBSTRUYE?",
+    "options": [
+      "GOLPEARLO LEVEMENTE PARA MOVERLO",
+      "BUSCAR VÍA ALTERNA O ESPERAR, NUNCA MOVER EL VEHÍCULO AJENO",
+      "PASAR POR ENCIMA",
+      "DEJAR PASAR Y CONTINUAR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 101,
+    "manualExcerpt": "¿Qué espacio libre tengo hacia adelante? ¿Qué distancia de adelantamiento necesito? ¿A qué velocidad circula el vehículo que va adelante? ¿Con cuánta rapidez puedo acelerar? ¿A qué velocidad puedo hacer el adelantamiento? Siempre que un vehículo venga en sentido contrario…"
+  },
+  {
+    "id": "cl-b-sim-135",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ ES LA CONDUCCIÓN DEFENSIVA?",
+    "options": [
+      "CONDUCIR AGRESIVAMENTE",
+      "ESTILO DE CONDUCCIÓN QUE ANTICIPA PELIGROS Y MINIMIZA RIESGOS",
+      "CONDUCIR LENTO SIEMPRE",
+      "CEDER EL PASO SIEMPRE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 97,
+    "manualExcerpt": "Cuando te acerques a un vehículo de locomoción colectiva o de transporte de escolares que se haya detenido para tomar o dejar pasajeros. En este último caso, debes detenerte si es necesario. Cuando te aproximes a niñas y/o niños que estén en la calzada o cerca de ella y, en…"
+  },
+  {
+    "id": "cl-b-sim-136",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER AL CRUZAR UNA INTERSECCIÓN CON SEMÁFORO APAGADO?",
+    "options": [
+      "CONTINUAR NORMAL",
+      "TRATAR COMO SEÑAL DE PARE, CEDER A QUIEN YA PASÓ Y AVANZAR CON PRECAUCIÓN",
+      "ACELERAR PARA CRUZAR PRIMERO",
+      "ESPERAR 5 MINUTOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 83,
+    "manualExcerpt": "Demarcaciones en los cruces: En un cruce regulado con semáforo adquiere gran importancia la línea blanca trasversal a la calzada que determina la línea de detención antes de la cual deben detenerse los vehículos ( 7 ). Además, son importantes las líneas blancas que señalan…"
+  },
+  {
+    "id": "cl-b-sim-137",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ HACER SI TE QUEDAS SIN COMBUSTIBLE EN UNA AUTOPISTA?",
+    "options": [
+      "DETENERSE EN LA PISTA",
+      "LLEVAR EL VEHÍCULO AL COSTADO, ENCENDER LUCES DE EMERGENCIA Y COLOCAR TRIÁNGULOS",
+      "LLAMAR INMEDIATAMENTE",
+      "PEDIR COMBUSTIBLE A OTRO CONDUCTOR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 118,
+    "manualExcerpt": "Esperar cerca de tu vehículo, pero lejos de la calzada y de la berma. Si crees que corres algún riesgo, regresa al vehículo ingresando a este por la puerta del lado derecho. Y abróchate el cinturón de seguridad. Si no puedes llegar con tu vehículo a la berma: Enciende tus…"
+  },
+  {
+    "id": "cl-b-sim-138",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ DISTANCIA MÍNIMA DEJAR AL ESTACIONAR FRENTE A UNA ENTRADA DE VEHÍCULOS?",
+    "options": [
+      "3 METROS",
+      "5 METROS",
+      "8 METROS",
+      "10 METROS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 105,
+    "manualExcerpt": "Señales que regulan el estacionamiento y la detención En el lugar en el que esté puesta esta señal no deberás estacionar ni detenerte para tomar o dejar pasajeros. En el lugar en el que esté puesta esta señal no deberás estacionar. En los lugares en los que está permitido…"
+  },
+  {
+    "id": "cl-b-sim-139",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ HACER AL CONDUCIR POR UNA ZONA DE OBRAS?",
+    "options": [
+      "IGNORAR LAS SEÑALES DE OBRA",
+      "RESPETAR LA SEÑALIZACIÓN TEMPORAL Y VELOCIDAD INDICADA",
+      "ACELERAR PARA PASAR RÁPIDO",
+      "CAMBIAR DE CARRIL CONSTANTEMENTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 84,
+    "manualExcerpt": "Recuerda: El espacio requerido para virar por un vehículo de gran tamaño puede exceder el ancho de una pista. Detente si estás en una situación como la mostrada en la imagen, o si estás detrás del camión, y espera a que finalice su maniobra. Las reglas del tránsito Además…"
+  },
+  {
+    "id": "cl-b-sim-140",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿QUÉ FACTORES AUMENTAN LA DISTANCIA DE FRENADO?",
+    "options": [
+      "SOLO LA VELOCIDAD",
+      "VELOCIDAD, MAL ESTADO DE FRENOS, NEUMÁTICOS DESGASTADOS Y PISO MOJADO",
+      "SOLO EL PISO MOJADO",
+      "SOLO LOS FRENOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 88,
+    "manualExcerpt": "Otra regla aplicable en carreteras que te permite saber si marchas a una distancia adecuada del vehículo que va delante, es la denominada “Regla de los Tres Segundos”: Para usarla, fija tu mirada en un punto, por ejemplo, un árbol. Tan pronto el vehículo que circula…"
+  },
+  {
+    "id": "cl-b-sim-141",
+    "source": "conaset-2024",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿QUÉ HACER AL CONDUCIR EN ZONA DE BOMBEROS O AMBULANCIAS?",
+    "options": [
+      "CONTINUAR NORMAL",
+      "CEDER EL PASO INMEDIATAMENTE Y NO SEGUIR AL VEHÍCULO DE EMERGENCIA",
+      "ACELERAR",
+      "CAMBIAR DE CARRIL"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 155,
+    "manualExcerpt": "señales de tránsito verticales PROXIMIDAD ROTONDA CRUCES BIFURCACIONES Y CONVERGENCIAS CRUCES BIFURCACIONES Y CONVERGENCIAS CRUCES BIFURCACIONES Y CONVERGENCIAS CRUCES BIFURCACIONES Y CONVERGENCIAS CRUCES BIFURCACIONES Y CONVERGENCIAS CRUCES BIFURCACIONES Y CONVERGENCIAS…"
+  },
+  {
+    "id": "cl-b-sim-142",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿CUÁNDO SE DEBEN USAR CADENAS DE NIEVE?",
+    "options": [
+      "SIEMPRE EN INVIERNO",
+      "CUANDO HAY NIEVE O HIELO Y ASÍ LO EXIGEN LAS AUTORIDADES",
+      "NUNCA",
+      "SOLO EN AUTOS ANTIGUOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 123,
+    "manualExcerpt": "Medidas que debes adoptar para mejorar la adherencia y prevenir deslizamientos: Como norma general, cuando haya nieve conduce lentamente y en forma suave, sin movimientos bruscos de la dirección, ni cambios de marcha repentinos. Los frenos, acelerador, embrague, palanca de…"
+  },
+  {
+    "id": "cl-b-sim-143",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER SI SE TRABA LA DIRECCIÓN AL INTENTAR GIRAR?",
+    "options": [
+      "FORZAR EL GIRO",
+      "VERIFICAR SI EL SEGURO DE DIRECCIÓN ESTÁ ACTIVADO Y MOVER EL VOLANTE SUAVEMENTE",
+      "APAGAR EL MOTOR",
+      "LLAMAR A GRÚA"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 25,
+    "manualExcerpt": "La fuerza de gravedad Si has andado en bicicleta y has tratado de frenar al ir cuesta abajo en una pendiente muy pronunciada, es probable que hayas experimentado que existen fuerzas que pueden provocarte dificultades. Ese mismo fenómeno se presenta cuando conduces un…"
+  },
+  {
+    "id": "cl-b-sim-144",
+    "source": "conaset-2024",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿QUÉ HACER AL VER UN ACCIDENTE RECIENTE EN LA VÍA?",
+    "options": [
+      "FOTOGRAFIARLO Y CONTINUAR",
+      "REDUCIR VELOCIDAD, NO DETENERSE EN PISTA Y LLAMAR AL 131 O 133",
+      "DETENERSE EN PLENA PISTA",
+      "ACELERAR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 6,
+    "manualExcerpt": "Antes de comenzar, debemos saber que es un error llamar a los accidentes de tránsito “accidentes”. Se define accidente como: “suceso eventual del que involuntariamente resulta un daño” y se le asocia a un fenómeno casual e impredecible. Es por esta razón que hemos cambiado…"
+  },
+  {
+    "id": "cl-b-sim-145",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ ES EL EFECTO TÚNEL AL CONDUCIR RÁPIDO?",
+    "options": [
+      "MEJOR VISIÓN PERIFÉRICA",
+      "REDUCCIÓN DEL CAMPO VISUAL PERIFÉRICO AL AUMENTAR LA VELOCIDAD",
+      "UN TIPO DE VÍA",
+      "UNA SEÑAL DE TRÁNSITO"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 114,
+    "manualExcerpt": "Al poner carga en el interior de tu vehículo no obstruyas la visión de las esquinas traseras ni el campo visual del espejo retrovisor. Nunca lleves objetos duros, con puntas o pesados en el estante de atrás, ya que con un pequeño choque o una frenada brusca, pueden se…"
+  },
+  {
+    "id": "cl-b-sim-146",
+    "source": "conaset-2024",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿QUÉ DISTANCIA SE DEBE DEJAR AL SEGUIR A UN CAMIÓN?",
+    "options": [
+      "LA MISMA QUE A UN AUTO",
+      "MAYOR DISTANCIA POR MAYOR CARGA Y TIEMPO DE FRENADO",
+      "MENOR DISTANCIA PARA APROVECHAR SU ESTELA",
+      "10 METROS FIJOS"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 115,
+    "manualExcerpt": "Frenos Cuando los remolques tienen capacidad de carga superior a 750 kilogramos, deben poseer frenos, siendo los frenos de empuje los más corrientes. Con ellos, el frenado tiene lugar cuando el remolque empuja al vehículo. Los frenos de empuje pueden acoplarse a todos los…"
+  },
+  {
+    "id": "cl-b-sim-147",
+    "source": "conaset-2024",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿QUÉ HACER SI EL VEHÍCULO COMIENZA A PATINAR EN CURVA?",
+    "options": [
+      "FRENAR BRUSCAMENTE Y GIRAR",
+      "SOLTAR EL ACELERADOR Y MIRAR HACIA DONDE SE QUIERE IR, SIN MOVIMIENTOS BRUSCOS",
+      "ACELERAR PARA SALIR DEL DERRAPE",
+      "CORTAR EL MOTOR"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 23,
+    "manualExcerpt": "La energía y las leyes físicas La energía del movimiento Tienes que tener en cuenta que las personas que se desplazan en un vehículo están sujetas a las leyes físicas del movimiento y sus consecuencias. Por ejemplo, un vehículo que se aproxima a una curva tiende a continuar…"
+  },
+  {
+    "id": "cl-b-sim-148",
+    "source": "conaset-2024",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿CUÁL ES LA REGLA DE ORO AL CONDUCIR?",
+    "options": [
+      "IR SIEMPRE RÁPIDO",
+      "ANTICIPAR, RESPETAR LAS NORMAS Y CONDUCIR A LA DEFENSIVA PARA LLEGAR SANO",
+      "CEDER SIEMPRE EL PASO",
+      "SEGUIR AL AUTO DE ADELANTE"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": null,
+    "manualPage": 88,
+    "manualExcerpt": "Otra regla aplicable en carreteras que te permite saber si marchas a una distancia adecuada del vehículo que va delante, es la denominada “Regla de los Tres Segundos”: Para usarla, fija tu mirada en un punto, por ejemplo, un árbol. Tan pronto el vehículo que circula…"
   }
 ]
