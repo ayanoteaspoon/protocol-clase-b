@@ -1,37 +1,66 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
-import rawManual from '@/data/manual.json'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import rawLessons from '@/data/lessons.json'
 import { Page } from '@/components/patterns/page'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
-import { SegmentedControl } from '@/components/ui/segmented-control'
 import { QUESTION_COUNTS_BY_TOPIC } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
-import type { ExamConfig, ManualChapter } from '@/types/exam'
+import { cn } from '@/lib/utils'
+import type { ExamConfig, StudyChapter, StudyLesson } from '@/types/exam'
 
-const MANUAL_CHAPTERS = rawManual as ManualChapter[]
-const TOTAL_MANUAL_PAGES = MANUAL_CHAPTERS.reduce((sum, ch) => sum + ch.sections.length, 0)
+const STUDY_CHAPTERS = rawLessons as StudyChapter[]
+export const TOTAL_LESSONS = STUDY_CHAPTERS.reduce((sum, ch) => sum + ch.lessons.length, 0)
 
 export interface ManualViewProps {
   chapter: number
   targetPage?: number | null
-  readPages: Record<number, boolean>
-  onMarkPageRead: (page: number) => void
+  readLessons: Record<string, boolean>
+  onMarkLessonRead: (lessonId: string) => void
   onChapterChange: (chapter: number) => void
   onLaunchExam: (config: ExamConfig) => void
 }
 
-function pageImageUrl(page: number): string {
-  return `${import.meta.env.BASE_URL}manual-pages/page-${String(page).padStart(3, '0')}.webp`
+function pageInRange(page: number, rangeStr: string): boolean {
+  // Matches strings like "50–53", "70, 73–75", "87–89, 96–98"
+  for (const part of rangeStr.split(',')) {
+    const clean = part.trim()
+    const m = clean.match(/^(\d+)\s*[–-]\s*(\d+)$/)
+    if (m) {
+      const a = Number(m[1])
+      const b = Number(m[2])
+      if (page >= a && page <= b) return true
+    } else if (/^\d+$/.test(clean) && Number(clean) === page) {
+      return true
+    }
+  }
+  return false
+}
+
+function highlightText(text: string, query?: string): React.ReactNode {
+  const q = query?.trim()
+  if (!q || q.length < 2) return text
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
+  if (parts.length === 1) return text
+  return parts.map((p, i) =>
+    p.toLowerCase() === q.toLowerCase() ? (
+      <mark key={i} className="rounded bg-primary/30 px-0.5 text-on-surface">
+        {p}
+      </mark>
+    ) : (
+      <Fragment key={i}>{p}</Fragment>
+    )
+  )
 }
 
 function renderInline(text: string, highlight?: string): React.ReactNode {
-  const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
+  const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g)
   return tokens.map((tok, i) => {
     if (tok.startsWith('**') && tok.endsWith('**')) {
       return (
@@ -47,200 +76,248 @@ function renderInline(text: string, highlight?: string): React.ReactNode {
         </em>
       )
     }
+    if (tok.startsWith('`') && tok.endsWith('`')) {
+      return (
+        <code
+          key={i}
+          className="rounded-md bg-surface-container-highest px-1.5 py-0.5 font-mono text-[12px] text-on-surface"
+        >
+          {highlightText(tok.slice(1, -1), highlight)}
+        </code>
+      )
+    }
     return <Fragment key={i}>{highlightText(tok, highlight)}</Fragment>
   })
 }
 
-function highlightText(text: string, query?: string): React.ReactNode {
-  const q = query?.trim()
-  if (!q || q.length < 2) return text
-  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
-  if (parts.length === 1) return text
-  return parts.map((p, i) =>
-    p.toLowerCase() === q.toLowerCase() ? (
-      <mark key={i} className="rounded bg-primary/25 px-0.5 text-on-surface">
-        {p}
-      </mark>
-    ) : (
-      <Fragment key={i}>{p}</Fragment>
-    )
-  )
+function parseTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim())
 }
 
-function MarkdownBlocks({ content, highlight }: { content: string; highlight?: string }) {
-  const rawBlocks = content.split(/\n{2,}/)
-  const nodes: React.ReactNode[] = []
-  let listItems: string[] = []
-  let listOrdered = false
+function isTableBlock(block: string): boolean {
+  const lines = block.split('\n').map((l) => l.trim()).filter(Boolean)
+  if (lines.length < 2) return false
+  return lines[0]!.includes('|') && /^\|?[\s:-]+\|[\s|:-]+$/.test(lines[1]!)
+}
 
-  const flushList = (keyBase: number) => {
-    if (listItems.length === 0) return
-    const items = listItems
-    listItems = []
-    const ListTag = listOrdered ? 'ol' : 'ul'
-    nodes.push(
-      <ListTag
-        key={`list-${keyBase}`}
-        className={
-          listOrdered
-            ? 'list-decimal space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-on-surface-variant'
-            : 'list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-on-surface-variant'
+/**
+ * Full theme-aware Notion-style GFM Markdown renderer:
+ * Headings, responsive tables, styled callout boxes, bullet/numbered lists, inline formatting.
+ */
+function NotionMarkdown({ content, highlight }: { content: string; highlight?: string }) {
+  const blocks = content.split(/\n{2,}/)
+
+  return (
+    <div className="space-y-4">
+      {blocks.map((raw, idx) => {
+        const block = raw.trim()
+        if (!block) return null
+
+        // Horizontal rule
+        if (/^---+$/.test(block)) {
+          return <hr key={idx} className="border-outline-variant/60" />
         }
-      >
-        {items.map((item, idx) => (
-          <li key={idx}>{renderInline(item, highlight)}</li>
-        ))}
-      </ListTag>
-    )
-  }
 
-  rawBlocks.forEach((raw, idx) => {
-    const block = raw.trim()
-    if (!block) return
+        // GFM Table
+        if (isTableBlock(block)) {
+          const lines = block.split('\n').map((l) => l.trim()).filter(Boolean)
+          const headers = parseTableRow(lines[0]!)
+          const rows = lines.slice(2).map(parseTableRow)
+          return (
+            <div
+              key={idx}
+              className="overflow-x-auto rounded-2xl border border-outline-variant/70 bg-surface-container/60"
+            >
+              <table className="w-full min-w-[420px] border-collapse text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-outline-variant/70 bg-surface-container-high/80">
+                    {headers.map((h, hi) => (
+                      <th key={hi} className="px-3.5 py-2.5 font-semibold text-on-surface">
+                        {renderInline(h, highlight)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant/40">
+                  {rows.map((cells, ri) => (
+                    <tr key={ri} className="transition-colors hover:bg-surface-container-high/40">
+                      {cells.map((cell, ci) => (
+                        <td key={ci} className="px-3.5 py-2.5 align-top leading-relaxed text-on-surface-variant">
+                          {renderInline(cell, highlight)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
 
-    if (block.startsWith('- ') || block.startsWith('* ')) {
-      if (listItems.length > 0 && listOrdered) flushList(idx)
-      listOrdered = false
-      for (const line of block.split('\n')) {
-        const clean = line.replace(/^[-*]\s+/, '').trim()
-        if (clean) listItems.push(clean)
-      }
-      return
-    }
+        // Headings
+        if (block.startsWith('### ')) {
+          return (
+            <h3 key={idx} className="pt-2 text-[15px] font-semibold tracking-tight text-on-surface">
+              {renderInline(block.slice(4), highlight)}
+            </h3>
+          )
+        }
+        if (block.startsWith('## ')) {
+          return (
+            <h2
+              key={idx}
+              className="border-b border-outline-variant/50 pb-1.5 pt-3 text-[17.5px] font-semibold tracking-tight text-on-surface"
+            >
+              {renderInline(block.slice(3), highlight)}
+            </h2>
+          )
+        }
+        if (block.startsWith('# ')) {
+          return (
+            <h1 key={idx} className="pt-2 text-xl font-semibold tracking-tight text-on-surface">
+              {renderInline(block.slice(2), highlight)}
+            </h1>
+          )
+        }
 
-    if (/^\d+\.\s+/.test(block)) {
-      if (listItems.length > 0 && !listOrdered) flushList(idx)
-      listOrdered = true
-      for (const line of block.split('\n')) {
-        const clean = line.replace(/^\d+\.\s+/, '').trim()
-        if (clean) listItems.push(clean)
-      }
-      return
-    }
+        // Callouts / Blockquotes
+        if (block.startsWith('> ')) {
+          const text = block.replace(/^>\s?/gm, '').trim()
+          const isExamKey = /^\*\*Clave de examen/i.test(text)
+          const isWarning = /^\*\*(Atención|Peligro|Cuidado|Importante)/i.test(text)
+          return (
+            <div
+              key={idx}
+              className={cn(
+                'flex items-start gap-3 rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed',
+                isExamKey
+                  ? 'bg-primary-container text-on-primary-container inset-ring inset-ring-primary-container-edge'
+                  : isWarning
+                    ? 'bg-warning-container text-on-warning-container'
+                    : 'border-l-2 border-primary bg-surface-container-high/70 text-on-surface-variant'
+              )}
+            >
+              <Icon
+                name={isExamKey ? 'bolt' : isWarning ? 'warning' : 'info'}
+                size={18}
+                className="mt-0.5 shrink-0"
+              />
+              <div className="min-w-0 flex-1">{renderInline(text, highlight)}</div>
+            </div>
+          )
+        }
 
-    flushList(idx)
+        // Unordered list
+        const lines = block.split('\n')
+        if (lines.every((l) => /^\s*[-*]\s+/.test(l))) {
+          return (
+            <ul key={idx} className="list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-on-surface-variant">
+              {lines.map((line, li) => (
+                <li key={li}>{renderInline(line.replace(/^\s*[-*]\s+/, '').trim(), highlight)}</li>
+              ))}
+            </ul>
+          )
+        }
 
-    if (block.startsWith('### ')) {
-      nodes.push(
-        <h4 key={idx} className="pt-1 text-[13.5px] font-semibold tracking-tight text-on-surface">
-          {renderInline(block.slice(4), highlight)}
-        </h4>
-      )
-    } else if (block.startsWith('## ')) {
-      nodes.push(
-        <h3 key={idx} className="pt-1.5 text-[15px] font-semibold tracking-tight text-on-surface">
-          {renderInline(block.slice(3), highlight)}
-        </h3>
-      )
-    } else if (block.startsWith('> ')) {
-      nodes.push(
-        <blockquote
-          key={idx}
-          className="rounded-r-xl border-l-2 border-primary bg-surface-container-high/80 px-3.5 py-2.5 text-[13px] leading-relaxed text-on-surface-variant"
-        >
-          {renderInline(block.replace(/^>\s?/gm, ''), highlight)}
-        </blockquote>
-      )
-    } else {
-      nodes.push(
-        <p key={idx} className="text-[13.5px] leading-relaxed text-on-surface-variant">
-          {renderInline(block, highlight)}
-        </p>
-      )
-    }
-  })
+        // Ordered list
+        if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) {
+          return (
+            <ol key={idx} className="list-decimal space-y-1.5 pl-5 text-[14px] leading-relaxed text-on-surface-variant">
+              {lines.map((line, li) => (
+                <li key={li}>{renderInline(line.replace(/^\s*\d+\.\s+/, '').trim(), highlight)}</li>
+              ))}
+            </ol>
+          )
+        }
 
-  flushList(rawBlocks.length)
-  return <div className="space-y-3">{nodes}</div>
+        // Paragraph
+        return (
+          <p key={idx} className="text-[14px] leading-[1.7] text-on-surface-variant">
+            {renderInline(block, highlight)}
+          </p>
+        )
+      })}
+    </div>
+  )
 }
 
 export function ManualView({
   chapter,
   targetPage,
-  readPages,
-  onMarkPageRead,
+  readLessons,
+  onMarkLessonRead,
   onChapterChange,
   onLaunchExam,
 }: ManualViewProps) {
   const [search, setSearch] = useState('')
-  const [readerMode, setReaderMode] = useState<'original' | 'text'>('original')
-  const current = MANUAL_CHAPTERS.find((c) => c.chapter === chapter) ?? MANUAL_CHAPTERS[0]!
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const current = STUDY_CHAPTERS.find((c) => c.chapter === chapter) ?? STUDY_CHAPTERS[0]!
+  const [lessonIdx, setLessonIdx] = useState(0)
 
-  const [pageIdx, setPageIdx] = useState(0)
-
-  // Jump to exact targetPage or first unread page when chapter / targetPage changes
+  // Match targetPage or first unread lesson when chapter changes
   useEffect(() => {
     if (targetPage) {
-      const found = current.sections.findIndex((s) => s.page === targetPage)
-      if (found >= 0) {
+      const hit = current.lessons.findIndex((l) => pageInRange(targetPage, l.pages))
+      if (hit >= 0) {
         setSearch('')
-        setPageIdx(found)
+        setLessonIdx(hit)
+        scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
         return
       }
     }
-    const firstUnread = current.sections.findIndex((s) => !readPages[s.page])
-    setPageIdx(firstUnread >= 0 ? firstUnread : 0)
+    const firstUnread = current.lessons.findIndex((l) => !readLessons[l.id])
+    setLessonIdx(firstUnread >= 0 ? firstUnread : 0)
+    scrollRef.current?.scrollTo({ top: 0 })
   }, [chapter, targetPage]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const activeSection = current.sections[pageIdx] ?? current.sections[0]!
-  const isLastPageOfChapter = pageIdx >= current.sections.length - 1
+  const activeLesson = current.lessons[lessonIdx] ?? current.lessons[0]!
+  const isLastLesson = lessonIdx >= current.lessons.length - 1
 
   const goNext = useCallback(() => {
-    if (activeSection) onMarkPageRead(activeSection.page)
-    if (pageIdx < current.sections.length - 1) {
-      setPageIdx((i) => i + 1)
+    onMarkLessonRead(activeLesson.id)
+    if (lessonIdx < current.lessons.length - 1) {
+      setLessonIdx((i) => i + 1)
+      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
     }
-  }, [activeSection, current.sections.length, onMarkPageRead, pageIdx])
+  }, [activeLesson.id, current.lessons.length, lessonIdx, onMarkLessonRead])
 
   const goPrev = useCallback(() => {
-    if (pageIdx > 0) setPageIdx((i) => i - 1)
-  }, [pageIdx])
-
-  // Keyboard navigation ← / → in guided page reader
-  useEffect(() => {
-    if (search.trim().length >= 2) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
-      if (e.key === 'ArrowRight') {
-        e.preventDefault()
-        goNext()
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault()
-        goPrev()
-      }
+    if (lessonIdx > 0) {
+      setLessonIdx((i) => i - 1)
+      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [goNext, goPrev, search])
+  }, [lessonIdx])
 
   const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase()
     if (q.length < 2) return null
-    const matches: Array<{ chapter: ManualChapter; page: number; heading: string; content: string }> = []
-    for (const ch of MANUAL_CHAPTERS) {
-      for (const sec of ch.sections) {
-        if (sec.content.toLowerCase().includes(q) || sec.heading.toLowerCase().includes(q)) {
-          matches.push({ chapter: ch, page: sec.page, heading: sec.heading, content: sec.content })
-          if (matches.length >= 25) return matches
+    const matches: Array<{ chapter: StudyChapter; lesson: StudyLesson; lessonIndex: number }> = []
+    for (const ch of STUDY_CHAPTERS) {
+      ch.lessons.forEach((lesson, idx) => {
+        if (lesson.title.toLowerCase().includes(q) || lesson.markdown.toLowerCase().includes(q)) {
+          matches.push({ chapter: ch, lesson, lessonIndex: idx })
         }
-      }
+      })
     }
     return matches
   }, [search])
 
-  const totalRead = useMemo(() => Object.keys(readPages).length, [readPages])
+  const totalRead = useMemo(() => Object.keys(readLessons).length, [readLessons])
   const chapterRead = useMemo(
-    () => current.sections.filter((s) => readPages[s.page]).length,
-    [current.sections, readPages]
+    () => current.lessons.filter((l) => readLessons[l.id]).length,
+    [current.lessons, readLessons]
   )
-  const overallPct = Math.round((totalRead / TOTAL_MANUAL_PAGES) * 100)
-  const chapterPct = Math.round((chapterRead / current.sections.length) * 100)
+  const overallPct = Math.round((totalRead / TOTAL_LESSONS) * 100)
+  const chapterPct = Math.round((chapterRead / current.lessons.length) * 100)
   const topicQuestionCount = QUESTION_COUNTS_BY_TOPIC[current.topic]
 
-  const launchChapterCheck = () => {
-    if (activeSection) onMarkPageRead(activeSection.page)
+  const launchChapterQuiz = () => {
+    onMarkLessonRead(activeLesson.id)
     onLaunchExam({
       mode: 'practice',
       topic: current.topic,
@@ -254,42 +331,29 @@ export function ManualView({
     <>
       <Page.Header>
         <Page.Leading>
-          <Page.Title>Aprender la Teoría — Manual CONASET 2024</Page.Title>
+          <Page.Title>Aprender la Teoría</Page.Title>
           <Badge variant="tonal">
-            {totalRead}/{TOTAL_MANUAL_PAGES} págs ({overallPct}%)
+            {totalRead}/{TOTAL_LESSONS} lecciones ({overallPct}%)
           </Badge>
         </Page.Leading>
         <Page.Actions>
-          <SegmentedControl
-            value={readerMode}
-            onChange={setReaderMode}
-            options={[
-              { value: 'original', label: 'Original 1:1', icon: 'auto_stories' },
-              { value: 'text', label: 'Texto', icon: 'article' },
-            ]}
-          />
-          <Button
-            variant="filled"
-            size="sm"
-            disabled={topicQuestionCount === 0}
-            onClick={launchChapterCheck}
-          >
+          <Button variant="filled" size="sm" disabled={topicQuestionCount === 0} onClick={launchChapterQuiz}>
             <Icon name="quiz" size={16} />
             <span className="hidden sm:inline">Comprobar Cap. {current.chapter}</span>
           </Button>
         </Page.Actions>
       </Page.Header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         <Page.Body inset="p-6">
           <Page.Center className="max-w-5xl space-y-5">
-            {/* Search & Chapter progress */}
+            {/* Global Manual Search */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="flex-1">
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Buscar en el Manual Oficial CONASET 2024 (ej: tacómetro, alcoholemia, 50 km/h, rotonda)…"
+                  placeholder="Buscar en el Manual CONASET 2024 (ej: Ley Emilia, 50 km/h, SRI, aquaplaning, tacómetro)…"
                 />
               </div>
               {search && (
@@ -299,13 +363,56 @@ export function ManualView({
               )}
             </div>
 
-            {!searchResults && (
+            {searchResults ? (
+              searchResults.length === 0 ? (
+                <EmptyState
+                  icon="search_off"
+                  title="Sin coincidencias en los apuntes"
+                  description={`No se encontró "${search}" en las 31 lecciones del manual.`}
+                />
+              ) : (
+                <div className="space-y-3">
+                  <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">
+                    {searchResults.length} lecciones encontradas
+                  </div>
+                  {searchResults.map(({ chapter: ch, lesson, lessonIndex }) => (
+                    <Card key={lesson.id} variant="tonal">
+                      <CardHeader className="pb-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <Badge variant="tonal">Cap. {ch.chapter}</Badge>
+                            <Badge variant="surface">págs. {lesson.pages}</Badge>
+                            <Badge variant="surface">{lesson.readMinutes} min</Badge>
+                          </div>
+                          <Button
+                            variant="tonal"
+                            size="sm"
+                            onClick={() => {
+                              onChapterChange(ch.chapter)
+                              setLessonIdx(lessonIndex)
+                              setSearch('')
+                              scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+                            }}
+                          >
+                            Abrir lección
+                          </Button>
+                        </div>
+                        <CardTitle className="text-[15px]">{lesson.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="text-[13px] text-on-surface-variant">
+                        {ch.title} — {ch.summary}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )
+            ) : (
               <>
-                {/* Chapter selector pills with completion indicator */}
+                {/* Chapter Pills */}
                 <div className="flex flex-wrap gap-1.5">
                   {TOPICS.map((t) => {
-                    const chData = MANUAL_CHAPTERS.find((c) => c.chapter === t.chapter)
-                    const chDone = chData ? chData.sections.every((s) => readPages[s.page]) : false
+                    const chData = STUDY_CHAPTERS.find((c) => c.chapter === t.chapter)
+                    const chDone = chData ? chData.lessons.every((l) => readLessons[l.id]) : false
                     return (
                       <Button
                         key={t.chapter}
@@ -322,152 +429,135 @@ export function ManualView({
                   })}
                 </div>
 
-                {/* Chapter Header + Progress */}
-                <Card variant="tonal">
-                  <CardHeader className="pb-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <Badge variant="tonal">CAPÍTULO {current.chapter}</Badge>
-                          <Badge variant="surface">
-                            Pág. {activeSection.page} ({pageIdx + 1} de {current.sections.length})
-                          </Badge>
-                          {readPages[activeSection.page] && <Badge variant="success">Leída</Badge>}
+                {/* Responsive Notion Layout: Lesson Outline + Rich Reader */}
+                <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+                  {/* Lesson Outline */}
+                  <aside className="space-y-3">
+                    <Card variant="tonal">
+                      <CardHeader className="pb-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="tonal">CAP. {current.chapter}</Badge>
+                          <span className="font-mono text-xs text-on-surface-muted">
+                            {chapterRead}/{current.lessons.length}
+                          </span>
                         </div>
-                        <CardTitle className="pt-1.5 text-lg">{current.title}</CardTitle>
-                      </div>
-                      <span className="font-mono text-xs text-on-surface-variant">
-                        Capítulo: {chapterRead}/{current.sections.length} ({chapterPct}%)
-                      </span>
-                    </div>
-                    <Progress value={chapterPct} className="mt-2" />
-                  </CardHeader>
-                </Card>
-
-                {/* Main Page Reader Card */}
-                <Card variant="elevated" className="overflow-hidden">
-                  <CardContent className="p-4 sm:p-6">
-                    {readerMode === 'original' ? (
-                      <div className="flex flex-col items-center gap-4">
-                        <img
-                          key={activeSection.page}
-                          src={pageImageUrl(activeSection.page)}
-                          alt={`Libro para la Conducción en Chile — Capítulo ${current.chapter}, página ${activeSection.page}`}
-                          className="w-full max-w-[780px] rounded-xl border border-outline-variant bg-white shadow-md"
-                        />
-                        <p className="text-center text-[11.5px] text-on-surface-muted">
-                          Reproducción autorizada por CONASET (Julio 2024) ·{' '}
-                          <em>Libro para la Conducción en Chile — Licencia Clase B</em>, pág. {activeSection.page}.
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="mx-auto max-w-3xl space-y-3">
-                        <h3 className="text-base font-semibold text-on-surface">{activeSection.heading}</h3>
-                        <MarkdownBlocks content={activeSection.content} />
-                      </div>
-                    )}
-                  </CardContent>
-
-                  {/* Page Footer Navigation */}
-                  <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant/60 pt-4">
-                    <Button variant="surface" size="md" disabled={pageIdx === 0} onClick={goPrev}>
-                      <Icon name="arrow_back" size={16} />
-                      <span>Página anterior</span>
-                    </Button>
-
-                    <span className="hidden font-mono text-[11px] text-on-surface-muted sm:inline">
-                      Atajos: ← / → cambiar página
-                    </span>
-
-                    {!isLastPageOfChapter ? (
-                      <Button variant="filled" size="md" onClick={goNext}>
-                        <span>{readPages[activeSection.page] ? 'Siguiente página' : 'Marcar leída y seguir'}</span>
-                        <Icon name="arrow_forward" size={16} />
-                      </Button>
-                    ) : (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Button variant="filled" size="md" onClick={launchChapterCheck}>
-                          <Icon name="quiz" size={16} />
-                          <span>Comprobar Cap. {current.chapter} (8 preg.)</span>
-                        </Button>
-                        {current.chapter < MANUAL_CHAPTERS.length && (
-                          <Button
-                            variant="tonal"
-                            size="md"
-                            onClick={() => {
-                              onMarkPageRead(activeSection.page)
-                              onChapterChange(current.chapter + 1)
-                            }}
-                          >
-                            <span>Ir al Cap. {current.chapter + 1}</span>
-                            <Icon name="arrow_forward" size={16} />
-                          </Button>
-                        )}
-                      </div>
-                    )}
-                  </CardFooter>
-                </Card>
-
-                {/* End-of-chapter reinforcement callout */}
-                {isLastPageOfChapter && (
-                  <Alert
-                    variant="success"
-                    title={`¡Terminaste el Capítulo ${current.chapter}: ${current.title}!`}
-                  >
-                    Pon a prueba lo que acabas de leer con un mini-control de 8 preguntas de este capítulo (con
-                    explicación paso a paso) antes de avanzar al siguiente.
-                  </Alert>
-                )}
-              </>
-            )}
-
-            {/* Search results */}
-            {searchResults &&
-              (searchResults.length === 0 ? (
-                <EmptyState
-                  icon="search_off"
-                  title="Sin coincidencias en el manual"
-                  description={`No se encontró "${search}" en el Libro para la Conducción en Chile.`}
-                />
-              ) : (
-                <div className="space-y-3">
-                  <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">
-                    {searchResults.length} páginas encontradas — haz clic para abrir la página oficial 1:1
-                  </div>
-                  {searchResults.map((hit) => (
-                    <Card key={`${hit.chapter.chapter}-${hit.page}`} variant="tonal">
-                      <CardHeader className="pb-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="tonal">Cap. {hit.chapter.chapter}</Badge>
-                            <Badge variant="surface">Pág. {hit.page}</Badge>
-                          </div>
-                          <Button
-                            variant="tonal"
-                            size="sm"
-                            onClick={() => {
-                              onChapterChange(hit.chapter.chapter)
-                              const idx = hit.chapter.sections.findIndex((s) => s.page === hit.page)
-                              if (idx >= 0) setPageIdx(idx)
-                              setSearch('')
-                            }}
-                          >
-                            <Icon name="auto_stories" size={14} />
-                            <span>Abrir pág. {hit.page}</span>
-                          </Button>
-                        </div>
-                        <CardTitle className="text-[14px]">{hit.heading}</CardTitle>
+                        <CardTitle className="pt-1 text-[15px]">{current.title}</CardTitle>
+                        <CardDescription className="text-[12px]">{current.summary}</CardDescription>
+                        <Progress value={chapterPct} className="mt-2" />
                       </CardHeader>
-                      <CardContent>
-                        <MarkdownBlocks
-                          content={hit.content.slice(0, 600) + (hit.content.length > 600 ? '…' : '')}
-                          highlight={search}
-                        />
+                      <CardContent className="space-y-1.5 pt-0">
+                        {current.lessons.map((lesson, idx) => {
+                          const isActive = idx === lessonIdx
+                          const done = Boolean(readLessons[lesson.id])
+                          return (
+                            <button
+                              key={lesson.id}
+                              type="button"
+                              onClick={() => {
+                                setLessonIdx(idx)
+                                scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+                              }}
+                              className={cn(
+                                'flex w-full cursor-pointer items-start gap-2.5 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors',
+                                isActive
+                                  ? 'bg-primary-container text-on-primary-container font-medium'
+                                  : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+                              )}
+                            >
+                              <Icon
+                                name={done ? 'check_circle' : isActive ? 'auto_stories' : 'article'}
+                                size={16}
+                                className={cn('mt-0.5 shrink-0', done && !isActive && 'text-tertiary')}
+                              />
+                              <span className="min-w-0 flex-1">
+                                <span className="block leading-snug">{lesson.title}</span>
+                                <span className="mt-0.5 block font-mono text-[10.5px] opacity-75">
+                                  p. {lesson.pages} · {lesson.readMinutes} min
+                                </span>
+                              </span>
+                            </button>
+                          )
+                        })}
                       </CardContent>
                     </Card>
-                  ))}
+                  </aside>
+
+                  {/* Main Notion-Style Lesson Card */}
+                  <div className="min-w-0 space-y-4">
+                    <Card variant="elevated">
+                      <CardHeader className="space-y-2 border-b border-outline-variant/50 pb-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <Badge variant="surface">
+                              Lección {lessonIdx + 1} de {current.lessons.length}
+                            </Badge>
+                            <Badge variant="surface">Manual CONASET p. {activeLesson.pages}</Badge>
+                            <Badge variant="surface">~{activeLesson.readMinutes} min lectura</Badge>
+                            {readLessons[activeLesson.id] && <Badge variant="success">Leída</Badge>}
+                          </div>
+                        </div>
+                        <h1 className="text-xl font-semibold tracking-tight text-on-surface sm:text-2xl">
+                          {activeLesson.title}
+                        </h1>
+                      </CardHeader>
+
+                      <CardContent className="pt-5">
+                        <NotionMarkdown content={activeLesson.markdown} />
+                      </CardContent>
+
+                      <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant/50 pt-4">
+                        <Button variant="surface" size="md" disabled={lessonIdx === 0} onClick={goPrev}>
+                          <Icon name="arrow_back" size={16} />
+                          <span>Anterior</span>
+                        </Button>
+
+                        {!isLastLesson ? (
+                          <Button variant="filled" size="md" onClick={goNext}>
+                            <span>{readLessons[activeLesson.id] ? 'Siguiente lección' : 'Marcar leída y seguir'}</span>
+                            <Icon name="arrow_forward" size={16} />
+                          </Button>
+                        ) : (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Button variant="filled" size="md" onClick={launchChapterQuiz}>
+                              <Icon name="quiz" size={16} />
+                              <span>Comprobar Cap. {current.chapter} (8 preg.)</span>
+                            </Button>
+                            {current.chapter < STUDY_CHAPTERS.length && (
+                              <Button
+                                variant="tonal"
+                                size="md"
+                                onClick={() => {
+                                  onMarkLessonRead(activeLesson.id)
+                                  onChapterChange(current.chapter + 1)
+                                }}
+                              >
+                                <span>Ir al Cap. {current.chapter + 1}</span>
+                                <Icon name="arrow_forward" size={16} />
+                              </Button>
+                            )}
+                          </div>
+                        )}
+                      </CardFooter>
+                    </Card>
+
+                    {isLastLesson && (
+                      <Alert
+                        variant="success"
+                        title={`¡Completaste el Capítulo ${current.chapter}: ${current.title}!`}
+                      >
+                        Refuerza lo que acabas de estudiar con un mini-control de 8 preguntas de este capítulo (con
+                        explicación de cada alternativa) antes de avanzar al siguiente.
+                      </Alert>
+                    )}
+
+                    <p className="text-center text-[11.5px] text-on-surface-muted">
+                      Apuntes transcritos del <em>Libro para la Conducción en Chile — Licencia Clase B</em> (CONASET,
+                      julio 2024). Reproducción autorizada por CONASET.
+                    </p>
+                  </div>
                 </div>
-              ))}
+              </>
+            )}
           </Page.Center>
         </Page.Body>
       </div>

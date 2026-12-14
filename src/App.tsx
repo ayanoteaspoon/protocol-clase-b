@@ -76,7 +76,7 @@ function DrivingApp() {
   const [manualChapter, setManualChapter] = useState<number>(1)
   const [manualTargetPage, setManualTargetPage] = useState<number | null>(null)
 
-  const { progress, recordExamCompletion, toggleBookmark, markPageRead, resetProgress } = useExamProgress()
+  const { progress, recordExamCompletion, toggleBookmark, markLessonRead, resetProgress } = useExamProgress()
   const [exam, dispatchExam] = useReducer(examReducer, { phase: 'idle' })
   const recordedExamIdRef = useRef<string | null>(null)
 
@@ -414,8 +414,8 @@ function DrivingApp() {
                   <ManualView
                     chapter={manualChapter}
                     targetPage={manualTargetPage}
-                    readPages={progress.readPages}
-                    onMarkPageRead={markPageRead}
+                    readLessons={progress.readLessons}
+                    onMarkLessonRead={markLessonRead}
                     onChapterChange={(ch) => {
                       setManualChapter(ch)
                       setManualTargetPage(null)

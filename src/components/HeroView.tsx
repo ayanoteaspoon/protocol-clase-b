@@ -42,8 +42,8 @@ export function HeroView({
     const missed = entries.filter((e) => !e.lastCorrect).length
     const officialRuns = progress.history.filter((h) => h.mode === 'official')
     const passedRuns = officialRuns.filter((h) => h.passed).length
-    const pagesRead = Object.keys(progress.readPages).length
-    return { mastered, missed, officialRuns: officialRuns.length, passedRuns, pagesRead }
+    const lessonsRead = Object.keys(progress.readLessons).length
+    return { mastered, missed, officialRuns: officialRuns.length, passedRuns, lessonsRead }
   }, [progress])
 
   const activeChapter = TOPICS[chapterIndex]!
@@ -202,7 +202,7 @@ export function HeroView({
               <Button variant="tonal" size="lg" onClick={() => onOpenManual(1)}>
                 <Icon name="menu_book" size={18} />
                 <span>
-                  Aprender la Teoría{stats.pagesRead > 0 ? ` (${stats.pagesRead}/156)` : ''}
+                  Aprender la Teoría{stats.lessonsRead > 0 ? ` (${stats.lessonsRead}/31)` : ''}
                 </span>
               </Button>
             </div>
@@ -258,8 +258,8 @@ export function HeroView({
               </span>
             </div>
             <div>
-              <span className="text-on-surface-muted">MANUAL </span>
-              <span className="font-semibold text-on-surface">{stats.pagesRead}/156 págs</span>
+              <span className="text-on-surface-muted">TEORÍA </span>
+              <span className="font-semibold text-on-surface">{stats.lessonsRead}/31 lecciones</span>
             </div>
             <div>
               <span className="text-on-surface-muted">APROBADOS </span>

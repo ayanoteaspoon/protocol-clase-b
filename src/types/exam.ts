@@ -28,6 +28,23 @@ export interface Question {
   manualExcerpt: string | null
 }
 
+export interface StudyLesson {
+  id: string
+  title: string
+  pages: string
+  readMinutes: number
+  markdown: string
+}
+
+export interface StudyChapter {
+  chapter: number
+  topic: TopicSlug
+  title: string
+  pages: string
+  summary: string
+  lessons: StudyLesson[]
+}
+
 export interface ManualSection {
   page: number
   heading: string
@@ -121,4 +138,5 @@ export interface UserProgress {
   streak: number
   bestStreak: number
   readPages: Record<number, boolean>
+  readLessons: Record<string, boolean>
 }
