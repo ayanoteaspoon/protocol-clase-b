@@ -9,6 +9,7 @@ const EMPTY_PROGRESS: UserProgress = {
   history: [],
   streak: 0,
   bestStreak: 0,
+  readPages: {},
 }
 
 function loadProgress(): UserProgress {
@@ -22,6 +23,7 @@ function loadProgress(): UserProgress {
       history: Array.isArray(parsed.history) ? parsed.history : [],
       streak: typeof parsed.streak === 'number' ? parsed.streak : 0,
       bestStreak: typeof parsed.bestStreak === 'number' ? parsed.bestStreak : 0,
+      readPages: parsed.readPages ?? {},
     }
   } catch {
     return EMPTY_PROGRESS
@@ -99,6 +101,16 @@ export function useExamProgress() {
     })
   }, [])
 
+  const markPageRead = useCallback((page: number) => {
+    setProgress((prev) => {
+      if (prev.readPages[page]) return prev
+      return {
+        ...prev,
+        readPages: { ...prev.readPages, [page]: true },
+      }
+    })
+  }, [])
+
   const resetProgress = useCallback(() => {
     setProgress(EMPTY_PROGRESS)
   }, [])
@@ -108,6 +120,7 @@ export function useExamProgress() {
     recordAnswer,
     recordExamCompletion,
     toggleBookmark,
+    markPageRead,
     resetProgress,
   }
 }

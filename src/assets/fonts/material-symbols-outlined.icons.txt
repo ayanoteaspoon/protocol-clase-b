@@ -10,10 +10,12 @@ arrow_back
 arrow_downward
 arrow_forward
 arrow_upward
+article
 assignment_turned_in
 attach_file
 audio_file
 auto_awesome
+auto_stories
 block
 bolt
 bookmark

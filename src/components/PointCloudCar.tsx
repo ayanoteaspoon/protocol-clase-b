@@ -295,8 +295,8 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40)
-    camera.position.set(0, 1.45, 5.4)
-    camera.lookAt(0, 0.58, 0)
+    camera.position.set(0, 1.55, 7.1)
+    camera.lookAt(0, 0.36, 0)
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -328,10 +328,10 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     const carGroup = new THREE.Group()
     const points = new THREE.Points(geometry, material)
     carGroup.add(points)
-    // Start at a dramatic Endfield 3/4 hero angle
+    // Start at a dramatic Endfield 3/4 hero angle, centered inside the reticle without cropping
     carGroup.rotation.y = -0.68
     carGroup.rotation.x = 0.12
-    carGroup.position.y = -0.18
+    carGroup.position.set(0, -0.32, 0)
     scene.add(carGroup)
 
     // Smooth pointer-drag rotation with momentum + scroll zoom
@@ -340,7 +340,7 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     let lastY = 0
     let targetRotY = -0.68
     let targetRotX = 0.12
-    let targetZ = 5.4
+    let targetZ = 7.1
     let velY = 0
 
     const onPointerDown = (e: PointerEvent) => {
@@ -371,7 +371,7 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
-      targetZ = Math.max(3.4, Math.min(7.8, targetZ + e.deltaY * 0.003))
+      targetZ = Math.max(4.8, Math.min(9.6, targetZ + e.deltaY * 0.0035))
     }
 
     const dom = renderer.domElement

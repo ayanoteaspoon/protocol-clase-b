@@ -1,27 +1,36 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import rawManual from '@/data/manual.json'
 import { Page } from '@/components/patterns/page'
+import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
+import { Progress } from '@/components/ui/progress'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { QUESTION_COUNTS_BY_TOPIC } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
 import type { ExamConfig, ManualChapter } from '@/types/exam'
 
 const MANUAL_CHAPTERS = rawManual as ManualChapter[]
+const TOTAL_MANUAL_PAGES = MANUAL_CHAPTERS.reduce((sum, ch) => sum + ch.sections.length, 0)
 
 export interface ManualViewProps {
   chapter: number
   targetPage?: number | null
+  readPages: Record<number, boolean>
+  onMarkPageRead: (page: number) => void
   onChapterChange: (chapter: number) => void
   onLaunchExam: (config: ExamConfig) => void
 }
 
+function pageImageUrl(page: number): string {
+  return `${import.meta.env.BASE_URL}manual-pages/page-${String(page).padStart(3, '0')}.webp`
+}
+
 function renderInline(text: string, highlight?: string): React.ReactNode {
-  // Parse **bold** and *italic*, plus optional search highlight
   const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
   return tokens.map((tok, i) => {
     if (tok.startsWith('**') && tok.endsWith('**')) {
@@ -143,23 +152,68 @@ function MarkdownBlocks({ content, highlight }: { content: string; highlight?: s
   })
 
   flushList(rawBlocks.length)
-
   return <div className="space-y-3">{nodes}</div>
 }
 
-export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam }: ManualViewProps) {
+export function ManualView({
+  chapter,
+  targetPage,
+  readPages,
+  onMarkPageRead,
+  onChapterChange,
+  onLaunchExam,
+}: ManualViewProps) {
   const [search, setSearch] = useState('')
+  const [readerMode, setReaderMode] = useState<'original' | 'text'>('original')
   const current = MANUAL_CHAPTERS.find((c) => c.chapter === chapter) ?? MANUAL_CHAPTERS[0]!
 
+  const [pageIdx, setPageIdx] = useState(0)
+
+  // Jump to exact targetPage or first unread page when chapter / targetPage changes
   useEffect(() => {
-    if (!targetPage) return
-    setSearch('')
-    const id = window.setTimeout(() => {
-      const el = document.getElementById(`manual-page-${targetPage}`)
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 60)
-    return () => window.clearTimeout(id)
-  }, [chapter, targetPage])
+    if (targetPage) {
+      const found = current.sections.findIndex((s) => s.page === targetPage)
+      if (found >= 0) {
+        setSearch('')
+        setPageIdx(found)
+        return
+      }
+    }
+    const firstUnread = current.sections.findIndex((s) => !readPages[s.page])
+    setPageIdx(firstUnread >= 0 ? firstUnread : 0)
+  }, [chapter, targetPage]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const activeSection = current.sections[pageIdx] ?? current.sections[0]!
+  const isLastPageOfChapter = pageIdx >= current.sections.length - 1
+
+  const goNext = useCallback(() => {
+    if (activeSection) onMarkPageRead(activeSection.page)
+    if (pageIdx < current.sections.length - 1) {
+      setPageIdx((i) => i + 1)
+    }
+  }, [activeSection, current.sections.length, onMarkPageRead, pageIdx])
+
+  const goPrev = useCallback(() => {
+    if (pageIdx > 0) setPageIdx((i) => i - 1)
+  }, [pageIdx])
+
+  // Keyboard navigation ← / → in guided page reader
+  useEffect(() => {
+    if (search.trim().length >= 2) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        goNext()
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        goPrev()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [goNext, goPrev, search])
 
   const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -176,36 +230,52 @@ export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam 
     return matches
   }, [search])
 
+  const totalRead = useMemo(() => Object.keys(readPages).length, [readPages])
+  const chapterRead = useMemo(
+    () => current.sections.filter((s) => readPages[s.page]).length,
+    [current.sections, readPages]
+  )
+  const overallPct = Math.round((totalRead / TOTAL_MANUAL_PAGES) * 100)
+  const chapterPct = Math.round((chapterRead / current.sections.length) * 100)
   const topicQuestionCount = QUESTION_COUNTS_BY_TOPIC[current.topic]
+
+  const launchChapterCheck = () => {
+    if (activeSection) onMarkPageRead(activeSection.page)
+    onLaunchExam({
+      mode: 'practice',
+      topic: current.topic,
+      filter: 'all',
+      count: Math.min(8, topicQuestionCount),
+      title: `Verificación Cap. ${current.chapter} · ${current.title}`,
+    })
+  }
 
   return (
     <>
       <Page.Header>
         <Page.Leading>
-          <Page.Title>Manual CONASET 2024</Page.Title>
+          <Page.Title>Aprender la Teoría — Manual CONASET 2024</Page.Title>
           <Badge variant="tonal">
-            Cap. {current.chapter} · págs. {current.pages}
+            {totalRead}/{TOTAL_MANUAL_PAGES} págs ({overallPct}%)
           </Badge>
         </Page.Leading>
         <Page.Actions>
+          <SegmentedControl
+            value={readerMode}
+            onChange={setReaderMode}
+            options={[
+              { value: 'original', label: 'Original 1:1', icon: 'auto_stories' },
+              { value: 'text', label: 'Texto', icon: 'article' },
+            ]}
+          />
           <Button
             variant="filled"
             size="sm"
             disabled={topicQuestionCount === 0}
-            onClick={() =>
-              onLaunchExam({
-                mode: 'practice',
-                topic: current.topic,
-                filter: 'all',
-                count: Math.min(15, topicQuestionCount),
-                title: `Cap. ${current.chapter} · ${current.title}`,
-              })
-            }
+            onClick={launchChapterCheck}
           >
-            <Icon name="bolt" size={16} />
-            <span>
-              Practicar Cap. {current.chapter} ({topicQuestionCount})
-            </span>
+            <Icon name="quiz" size={16} />
+            <span className="hidden sm:inline">Comprobar Cap. {current.chapter}</span>
           </Button>
         </Page.Actions>
       </Page.Header>
@@ -213,12 +283,13 @@ export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <Page.Body inset="p-6">
           <Page.Center className="max-w-5xl space-y-5">
+            {/* Search & Chapter progress */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="flex-1">
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Buscar en las 170 páginas del Libro para la Conducción en Chile (ej: alcoholemia, 50 km/h, rotonda)…"
+                  placeholder="Buscar en el Manual Oficial CONASET 2024 (ej: tacómetro, alcoholemia, 50 km/h, rotonda)…"
                 />
               </div>
               {search && (
@@ -229,25 +300,130 @@ export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam 
             </div>
 
             {!searchResults && (
-              <div className="flex flex-wrap gap-1.5">
-                {TOPICS.map((t) => (
-                  <Button
-                    key={t.chapter}
-                    variant={t.chapter === current.chapter ? 'tonal' : 'surface'}
-                    size="sm"
-                    onClick={() => onChapterChange(t.chapter)}
-                  >
-                    <Icon name={t.icon} size={14} />
-                    <span>
-                      {t.chapter}. {t.shortTitle}
+              <>
+                {/* Chapter selector pills with completion indicator */}
+                <div className="flex flex-wrap gap-1.5">
+                  {TOPICS.map((t) => {
+                    const chData = MANUAL_CHAPTERS.find((c) => c.chapter === t.chapter)
+                    const chDone = chData ? chData.sections.every((s) => readPages[s.page]) : false
+                    return (
+                      <Button
+                        key={t.chapter}
+                        variant={t.chapter === current.chapter ? 'tonal' : 'surface'}
+                        size="sm"
+                        onClick={() => onChapterChange(t.chapter)}
+                      >
+                        <Icon name={chDone ? 'check_circle' : t.icon} size={14} />
+                        <span>
+                          {t.chapter}. {t.shortTitle}
+                        </span>
+                      </Button>
+                    )
+                  })}
+                </div>
+
+                {/* Chapter Header + Progress */}
+                <Card variant="tonal">
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="tonal">CAPÍTULO {current.chapter}</Badge>
+                          <Badge variant="surface">
+                            Pág. {activeSection.page} ({pageIdx + 1} de {current.sections.length})
+                          </Badge>
+                          {readPages[activeSection.page] && <Badge variant="success">Leída</Badge>}
+                        </div>
+                        <CardTitle className="pt-1.5 text-lg">{current.title}</CardTitle>
+                      </div>
+                      <span className="font-mono text-xs text-on-surface-variant">
+                        Capítulo: {chapterRead}/{current.sections.length} ({chapterPct}%)
+                      </span>
+                    </div>
+                    <Progress value={chapterPct} className="mt-2" />
+                  </CardHeader>
+                </Card>
+
+                {/* Main Page Reader Card */}
+                <Card variant="elevated" className="overflow-hidden">
+                  <CardContent className="p-4 sm:p-6">
+                    {readerMode === 'original' ? (
+                      <div className="flex flex-col items-center gap-4">
+                        <img
+                          key={activeSection.page}
+                          src={pageImageUrl(activeSection.page)}
+                          alt={`Libro para la Conducción en Chile — Capítulo ${current.chapter}, página ${activeSection.page}`}
+                          className="w-full max-w-[780px] rounded-xl border border-outline-variant bg-white shadow-md"
+                        />
+                        <p className="text-center text-[11.5px] text-on-surface-muted">
+                          Reproducción autorizada por CONASET (Julio 2024) ·{' '}
+                          <em>Libro para la Conducción en Chile — Licencia Clase B</em>, pág. {activeSection.page}.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="mx-auto max-w-3xl space-y-3">
+                        <h3 className="text-base font-semibold text-on-surface">{activeSection.heading}</h3>
+                        <MarkdownBlocks content={activeSection.content} />
+                      </div>
+                    )}
+                  </CardContent>
+
+                  {/* Page Footer Navigation */}
+                  <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant/60 pt-4">
+                    <Button variant="surface" size="md" disabled={pageIdx === 0} onClick={goPrev}>
+                      <Icon name="arrow_back" size={16} />
+                      <span>Página anterior</span>
+                    </Button>
+
+                    <span className="hidden font-mono text-[11px] text-on-surface-muted sm:inline">
+                      Atajos: ← / → cambiar página
                     </span>
-                  </Button>
-                ))}
-              </div>
+
+                    {!isLastPageOfChapter ? (
+                      <Button variant="filled" size="md" onClick={goNext}>
+                        <span>{readPages[activeSection.page] ? 'Siguiente página' : 'Marcar leída y seguir'}</span>
+                        <Icon name="arrow_forward" size={16} />
+                      </Button>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button variant="filled" size="md" onClick={launchChapterCheck}>
+                          <Icon name="quiz" size={16} />
+                          <span>Comprobar Cap. {current.chapter} (8 preg.)</span>
+                        </Button>
+                        {current.chapter < MANUAL_CHAPTERS.length && (
+                          <Button
+                            variant="tonal"
+                            size="md"
+                            onClick={() => {
+                              onMarkPageRead(activeSection.page)
+                              onChapterChange(current.chapter + 1)
+                            }}
+                          >
+                            <span>Ir al Cap. {current.chapter + 1}</span>
+                            <Icon name="arrow_forward" size={16} />
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </CardFooter>
+                </Card>
+
+                {/* End-of-chapter reinforcement callout */}
+                {isLastPageOfChapter && (
+                  <Alert
+                    variant="success"
+                    title={`¡Terminaste el Capítulo ${current.chapter}: ${current.title}!`}
+                  >
+                    Pon a prueba lo que acabas de leer con un mini-control de 8 preguntas de este capítulo (con
+                    explicación paso a paso) antes de avanzar al siguiente.
+                  </Alert>
+                )}
+              </>
             )}
 
-            {searchResults ? (
-              searchResults.length === 0 ? (
+            {/* Search results */}
+            {searchResults &&
+              (searchResults.length === 0 ? (
                 <EmptyState
                   icon="search_off"
                   title="Sin coincidencias en el manual"
@@ -256,7 +432,7 @@ export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam 
               ) : (
                 <div className="space-y-3">
                   <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">
-                    {searchResults.length} páginas encontradas
+                    {searchResults.length} páginas encontradas — haz clic para abrir la página oficial 1:1
                   </div>
                   {searchResults.map((hit) => (
                     <Card key={`${hit.chapter.chapter}-${hit.page}`} variant="tonal">
@@ -267,64 +443,31 @@ export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam 
                             <Badge variant="surface">Pág. {hit.page}</Badge>
                           </div>
                           <Button
-                            variant="ghost"
+                            variant="tonal"
                             size="sm"
                             onClick={() => {
                               onChapterChange(hit.chapter.chapter)
+                              const idx = hit.chapter.sections.findIndex((s) => s.page === hit.page)
+                              if (idx >= 0) setPageIdx(idx)
                               setSearch('')
                             }}
                           >
-                            Ir al capítulo
+                            <Icon name="auto_stories" size={14} />
+                            <span>Abrir pág. {hit.page}</span>
                           </Button>
                         </div>
                         <CardTitle className="text-[14px]">{hit.heading}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <MarkdownBlocks
-                          content={hit.content.slice(0, 800) + (hit.content.length > 800 ? '…' : '')}
+                          content={hit.content.slice(0, 600) + (hit.content.length > 600 ? '…' : '')}
                           highlight={search}
                         />
                       </CardContent>
                     </Card>
                   ))}
                 </div>
-              )
-            ) : (
-              <div className="space-y-4">
-                <Card variant="elevated">
-                  <CardHeader>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="tonal">CAPÍTULO {current.chapter}</Badge>
-                      <Badge variant="surface">Páginas {current.pages}</Badge>
-                      <Badge variant="surface">{current.wordCount.toLocaleString('es-CL')} palabras</Badge>
-                    </div>
-                    <CardTitle className="pt-1 text-xl">{current.title}</CardTitle>
-                    <CardDescription>
-                      Libro para la Conducción en Chile — Automovilistas Licencia Clase B (CONASET, julio 2024).
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-
-                {current.sections.map((sec) => (
-                  <Card
-                    key={sec.page}
-                    id={`manual-page-${sec.page}`}
-                    variant="tonal"
-                    className={targetPage === sec.page ? 'ring-2 ring-primary-ink' : undefined}
-                  >
-                    <CardHeader className="pb-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <CardTitle className="text-[14.5px]">{sec.heading}</CardTitle>
-                        <Badge variant="surface">Pág. {sec.page}</Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <MarkdownBlocks content={sec.content} />
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
+              ))}
           </Page.Center>
         </Page.Body>
       </div>

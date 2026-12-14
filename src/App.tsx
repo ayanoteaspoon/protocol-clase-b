@@ -76,7 +76,7 @@ function DrivingApp() {
   const [manualChapter, setManualChapter] = useState<number>(1)
   const [manualTargetPage, setManualTargetPage] = useState<number | null>(null)
 
-  const { progress, recordExamCompletion, toggleBookmark, resetProgress } = useExamProgress()
+  const { progress, recordExamCompletion, toggleBookmark, markPageRead, resetProgress } = useExamProgress()
   const [exam, dispatchExam] = useReducer(examReducer, { phase: 'idle' })
   const recordedExamIdRef = useRef<string | null>(null)
 
@@ -385,7 +385,7 @@ function DrivingApp() {
               onLaunchExam={launchExam}
               onResumeExam={() => navigate('exam')}
               onOpenBank={(t) => selectBankTopic(t ?? 'all')}
-              onOpenManual={(ch) => selectManualChapter(ch ?? 1)}
+              onOpenManual={(ch, pg) => selectManualChapter(ch ?? 1, pg)}
             />
           ) : (
             <Page.Root key={activeSection} animateIn={isFirstVisit} className="bg-surface">
@@ -414,6 +414,8 @@ function DrivingApp() {
                   <ManualView
                     chapter={manualChapter}
                     targetPage={manualTargetPage}
+                    readPages={progress.readPages}
+                    onMarkPageRead={markPageRead}
                     onChapterChange={(ch) => {
                       setManualChapter(ch)
                       setManualTargetPage(null)

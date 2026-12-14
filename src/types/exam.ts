@@ -120,4 +120,5 @@ export interface UserProgress {
   history: ExamHistoryEntry[]
   streak: number
   bestStreak: number
+  readPages: Record<number, boolean>
 }

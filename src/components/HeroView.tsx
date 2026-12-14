@@ -17,7 +17,7 @@ export interface HeroViewProps {
   onLaunchExam: (config: ExamConfig) => void
   onResumeExam: () => void
   onOpenBank: (topic?: TopicSlug | 'all') => void
-  onOpenManual: (chapter?: number) => void
+  onOpenManual: (chapter?: number, page?: number | null) => void
 }
 
 /**
@@ -42,7 +42,8 @@ export function HeroView({
     const missed = entries.filter((e) => !e.lastCorrect).length
     const officialRuns = progress.history.filter((h) => h.mode === 'official')
     const passedRuns = officialRuns.filter((h) => h.passed).length
-    return { mastered, missed, officialRuns: officialRuns.length, passedRuns }
+    const pagesRead = Object.keys(progress.readPages).length
+    return { mastered, missed, officialRuns: officialRuns.length, passedRuns, pagesRead }
   }, [progress])
 
   const activeChapter = TOPICS[chapterIndex]!
@@ -172,65 +173,81 @@ export function HeroView({
             </p>
           </div>
 
-          {/* Primary Actions */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {hasActiveExam ? (
-              <Button variant="filled" size="lg" onClick={onResumeExam}>
-                <Icon name="play_arrow" size={18} />
-                <span>Reanudar Simulacro</span>
+          {/* Primary Modes: 1) Practice Tests  2) Learn the Theory */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {hasActiveExam ? (
+                <Button variant="filled" size="lg" onClick={onResumeExam}>
+                  <Icon name="play_arrow" size={18} />
+                  <span>Reanudar Simulacro</span>
+                </Button>
+              ) : (
+                <Button
+                  variant="filled"
+                  size="lg"
+                  onClick={() =>
+                    onLaunchExam({
+                      mode: 'official',
+                      topic: 'all',
+                      filter: 'all',
+                      count: OFFICIAL_EXAM_QUESTIONS,
+                      title: 'Simulacro Oficial CONASET Clase B',
+                    })
+                  }
+                >
+                  <Icon name="play_arrow" size={18} />
+                  <span>Simulacro Oficial (35P)</span>
+                </Button>
+              )}
+
+              <Button variant="tonal" size="lg" onClick={() => onOpenManual(1)}>
+                <Icon name="menu_book" size={18} />
+                <span>
+                  Aprender la Teoría{stats.pagesRead > 0 ? ` (${stats.pagesRead}/156)` : ''}
+                </span>
               </Button>
-            ) : (
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
               <Button
-                variant="filled"
-                size="lg"
+                variant="surface"
+                size="sm"
                 onClick={() =>
                   onLaunchExam({
-                    mode: 'official',
+                    mode: 'practice',
                     topic: 'all',
-                    filter: 'all',
-                    count: OFFICIAL_EXAM_QUESTIONS,
-                    title: 'Simulacro Oficial CONASET Clase B',
+                    filter: 'double-points',
+                    count: 20,
+                    title: 'Drill Doble Puntaje (×2)',
                   })
                 }
               >
-                <Icon name="play_arrow" size={18} />
-                <span>Simulacro Oficial (35P)</span>
+                <Icon name="bolt" size={15} />
+                <span>Doble Puntaje ({DOUBLE_POINT_COUNT})</span>
               </Button>
-            )}
 
-            <Button
-              variant="surface"
-              size="lg"
-              onClick={() =>
-                onLaunchExam({
-                  mode: 'practice',
-                  topic: 'all',
-                  filter: 'double-points',
-                  count: 20,
-                  title: 'Drill Doble Puntaje (×2)',
-                })
-              }
-            >
-              <Icon name="bolt" size={17} />
-              <span>Doble Puntaje ({DOUBLE_POINT_COUNT})</span>
-            </Button>
+              <Button
+                variant="outlined"
+                size="sm"
+                onClick={() =>
+                  onLaunchExam({
+                    mode: 'practice',
+                    topic: 'all',
+                    filter: 'images',
+                    count: 20,
+                    title: 'Drill Señales e Imágenes',
+                  })
+                }
+              >
+                <Icon name="traffic" size={15} />
+                <span>Señales ({IMAGE_QUESTION_COUNT})</span>
+              </Button>
 
-            <Button
-              variant="outlined"
-              size="lg"
-              onClick={() =>
-                onLaunchExam({
-                  mode: 'practice',
-                  topic: 'all',
-                  filter: 'images',
-                  count: 20,
-                  title: 'Drill Señales e Imágenes',
-                })
-              }
-            >
-              <Icon name="traffic" size={17} />
-              <span>Señales ({IMAGE_QUESTION_COUNT})</span>
-            </Button>
+              <Button variant="ghost" size="sm" onClick={() => onOpenBank('all')}>
+                <Icon name="library_books" size={15} />
+                <span>Banco ({QUESTIONS.length})</span>
+              </Button>
+            </div>
           </div>
 
           {/* Compact Telemetry Row */}
@@ -240,6 +257,10 @@ export function HeroView({
               <span className="font-semibold text-on-surface">
                 {stats.mastered}/{QUESTIONS.length}
               </span>
+            </div>
+            <div>
+              <span className="text-on-surface-muted">MANUAL </span>
+              <span className="font-semibold text-on-surface">{stats.pagesRead}/156 págs</span>
             </div>
             <div>
               <span className="text-on-surface-muted">APROBADOS </span>
