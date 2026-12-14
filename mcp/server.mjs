@@ -173,6 +173,7 @@ function formatQuestionRow(row, includeAnswers) {
     base.correctIndices = correctIndices
     base.correctAnswers = correctIndices.map((i) => options[i])
     base.explanation = row.explanation
+    base.optionExplanations = row.option_explanations_json ? JSON.parse(row.option_explanations_json) : null
     base.manualPage = row.manual_page
     base.manualExcerpt = row.manual_excerpt
   }

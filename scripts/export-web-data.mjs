@@ -30,6 +30,7 @@ const questions = questionRows.map((r) => ({
   doublePoints: Boolean(r.double_points),
   image: r.image_path,
   explanation: r.explanation,
+  optionExplanations: r.option_explanations_json ? JSON.parse(r.option_explanations_json) : null,
   manualPage: r.manual_page,
   manualExcerpt: r.manual_excerpt,
 }))

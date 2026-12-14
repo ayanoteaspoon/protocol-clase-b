@@ -35,7 +35,7 @@ export interface ExamViewProps {
   progress: UserProgress
   onLaunchExam: (config: ExamConfig) => void
   onToggleBookmark: (questionId: string) => void
-  onOpenManual: (chapter: number) => void
+  onOpenManual: (chapter: number, page?: number | null) => void
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -452,7 +452,7 @@ export function ExamView({
                               <div
                                 key={idx}
                                 className={cn(
-                                  'flex items-start gap-2.5 rounded-xl px-3 py-2 text-[13px]',
+                                  'flex flex-col gap-1 rounded-xl px-3 py-2 text-[13px]',
                                   isCorrect
                                     ? 'bg-tertiary-container/60 text-on-tertiary-container ring-1 ring-tertiary/40'
                                     : isSelected
@@ -460,10 +460,17 @@ export function ExamView({
                                       : 'bg-surface-container text-on-surface-variant'
                                 )}
                               >
-                                <span className="font-mono text-xs font-semibold">{OPTION_LETTERS[idx]}.</span>
-                                <span className="flex-1">{opt}</span>
-                                {isCorrect && <Icon name="check_circle" size={16} className="shrink-0" />}
-                                {!isCorrect && isSelected && <Icon name="cancel" size={16} className="shrink-0" />}
+                                <div className="flex items-start gap-2.5">
+                                  <span className="font-mono text-xs font-semibold">{OPTION_LETTERS[idx]}.</span>
+                                  <span className="flex-1">{opt}</span>
+                                  {isCorrect && <Icon name="check_circle" size={16} className="shrink-0" />}
+                                  {!isCorrect && isSelected && <Icon name="cancel" size={16} className="shrink-0" />}
+                                </div>
+                                {q.optionExplanations?.[idx] && (
+                                  <p className="pl-6 text-[12px] leading-snug opacity-85">
+                                    {q.optionExplanations[idx]}
+                                  </p>
+                                )}
                               </div>
                             )
                           })}
@@ -485,10 +492,10 @@ export function ExamView({
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  onClick={() => onOpenManual(q.chapter)}
+                                  onClick={() => onOpenManual(q.chapter, q.manualPage)}
                                 >
                                   <Icon name="menu_book" size={14} />
-                                  <span>Abrir Cap. {q.chapter}</span>
+                                  <span>Ver pág. {q.manualPage ?? q.chapter}</span>
                                 </Button>
                               </div>
                             )}
@@ -638,7 +645,14 @@ export function ExamView({
                           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-container-highest font-mono text-xs font-semibold text-on-surface">
                             {OPTION_LETTERS[idx]}
                           </span>
-                          <span className="flex-1 pt-0.5">{opt}</span>
+                          <span className="flex-1 pt-0.5">
+                            <span className="block">{opt}</span>
+                            {showFeedback && q.optionExplanations?.[idx] && (
+                              <span className="mt-1 block text-[12px] leading-snug opacity-85">
+                                {q.optionExplanations[idx]}
+                              </span>
+                            )}
+                          </span>
                           {showFeedback && isCorrect && (
                             <Icon name="check_circle" size={18} className="mt-0.5 shrink-0" />
                           )}
@@ -668,9 +682,19 @@ export function ExamView({
                     >
                       {q.explanation && <p className="mb-1.5">{q.explanation}</p>}
                       {q.manualExcerpt && (
-                        <p className="text-[12px] opacity-90">
-                          <strong>Manual CONASET 2024 (p. {q.manualPage}):</strong> {q.manualExcerpt}
-                        </p>
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <p className="flex-1 text-[12px] opacity-90">
+                            <strong>Manual CONASET 2024 (p. {q.manualPage}):</strong> {q.manualExcerpt}
+                          </p>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onOpenManual(q.chapter, q.manualPage)}
+                          >
+                            <Icon name="menu_book" size={14} />
+                            <span>Ver pág. {q.manualPage}</span>
+                          </Button>
+                        </div>
                       )}
                     </Alert>
                   )}

@@ -84,6 +84,7 @@ function DrivingWorkbench() {
   const [sidebarMenu, setSidebarMenu] = useState<NavSection | null>(null)
   const [bankTopic, setBankTopic] = useState<TopicSlug | 'all'>('all')
   const [manualChapter, setManualChapter] = useState<number>(1)
+  const [manualTargetPage, setManualTargetPage] = useState<number | null>(null)
 
   const { progress, recordExamCompletion, toggleBookmark, resetProgress } = useExamProgress()
   const [exam, dispatchExam] = useReducer(examReducer, { phase: 'idle' })
@@ -182,11 +183,12 @@ function DrivingWorkbench() {
   )
 
   const selectManualChapter = useCallback(
-    (chapter: number) => {
+    (chapter: number, page?: number | null) => {
       cancelPendingNav()
       setNavSection('manual')
       setActiveSection('manual')
       setManualChapter(chapter)
+      setManualTargetPage(page ?? null)
       closeDrawer()
     },
     [cancelPendingNav, closeDrawer]
@@ -460,7 +462,11 @@ function DrivingWorkbench() {
               {activeSection === 'manual' && (
                 <ManualView
                   chapter={manualChapter}
-                  onChapterChange={setManualChapter}
+                  targetPage={manualTargetPage}
+                  onChapterChange={(ch) => {
+                    setManualChapter(ch)
+                    setManualTargetPage(null)
+                  }}
                   onLaunchExam={launchExam}
                 />
               )}

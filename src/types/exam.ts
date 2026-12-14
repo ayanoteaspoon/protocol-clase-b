@@ -23,6 +23,7 @@ export interface Question {
   doublePoints: boolean
   image: string | null
   explanation: string | null
+  optionExplanations?: string[] | null
   manualPage: number | null
   manualExcerpt: string | null
 }

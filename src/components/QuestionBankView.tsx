@@ -20,7 +20,7 @@ export interface QuestionBankViewProps {
   progress: UserProgress
   onToggleBookmark: (questionId: string) => void
   onLaunchExam: (config: ExamConfig) => void
-  onOpenManual: (chapter: number) => void
+  onOpenManual: (chapter: number, page?: number | null) => void
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -238,16 +238,23 @@ export function QuestionBankView({
                               <div
                                 key={idx}
                                 className={cn(
-                                  'flex items-start gap-2.5 rounded-xl px-3 py-2 text-[13px]',
+                                  'flex flex-col gap-1 rounded-xl px-3 py-2 text-[13px]',
                                   showAnswer && isCorrect
                                     ? 'bg-tertiary-container/70 text-on-tertiary-container ring-1 ring-tertiary/40'
                                     : 'bg-surface-container-high/50 text-on-surface-variant'
                                 )}
                               >
-                                <span className="font-mono text-xs font-semibold">{OPTION_LETTERS[idx]}.</span>
-                                <span className="flex-1">{opt}</span>
-                                {showAnswer && isCorrect && (
-                                  <Icon name="check_circle" size={16} className="shrink-0" />
+                                <div className="flex items-start gap-2.5">
+                                  <span className="font-mono text-xs font-semibold">{OPTION_LETTERS[idx]}.</span>
+                                  <span className="flex-1">{opt}</span>
+                                  {showAnswer && isCorrect && (
+                                    <Icon name="check_circle" size={16} className="shrink-0" />
+                                  )}
+                                </div>
+                                {showAnswer && q.optionExplanations?.[idx] && (
+                                  <p className="pl-6 text-[12px] leading-snug opacity-85">
+                                    {q.optionExplanations[idx]}
+                                  </p>
                                 )}
                               </div>
                             )
@@ -267,9 +274,9 @@ export function QuestionBankView({
                                 </p>
                               )}
                             </div>
-                            <Button variant="ghost" size="sm" onClick={() => onOpenManual(q.chapter)}>
+                            <Button variant="ghost" size="sm" onClick={() => onOpenManual(q.chapter, q.manualPage)}>
                               <Icon name="menu_book" size={14} />
-                              <span>Cap. {q.chapter}</span>
+                              <span>Ver pág. {q.manualPage ?? q.chapter}</span>
                             </Button>
                           </div>
                         )}

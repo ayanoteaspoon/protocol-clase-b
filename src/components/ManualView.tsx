@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import rawManual from '@/data/manual.json'
 import { Page } from '@/components/patterns/page'
 import { SidebarTrigger } from '@/components/patterns/sidebar'
@@ -16,6 +16,7 @@ const MANUAL_CHAPTERS = rawManual as ManualChapter[]
 
 export interface ManualViewProps {
   chapter: number
+  targetPage?: number | null
   onChapterChange: (chapter: number) => void
   onLaunchExam: (config: ExamConfig) => void
 }
@@ -147,9 +148,19 @@ function MarkdownBlocks({ content, highlight }: { content: string; highlight?: s
   return <div className="space-y-3">{nodes}</div>
 }
 
-export function ManualView({ chapter, onChapterChange, onLaunchExam }: ManualViewProps) {
+export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam }: ManualViewProps) {
   const [search, setSearch] = useState('')
   const current = MANUAL_CHAPTERS.find((c) => c.chapter === chapter) ?? MANUAL_CHAPTERS[0]!
+
+  useEffect(() => {
+    if (!targetPage) return
+    setSearch('')
+    const id = window.setTimeout(() => {
+      const el = document.getElementById(`manual-page-${targetPage}`)
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 60)
+    return () => window.clearTimeout(id)
+  }, [chapter, targetPage])
 
   const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -297,7 +308,12 @@ export function ManualView({ chapter, onChapterChange, onLaunchExam }: ManualVie
                 </Card>
 
                 {current.sections.map((sec) => (
-                  <Card key={sec.page} variant="tonal">
+                  <Card
+                    key={sec.page}
+                    id={`manual-page-${sec.page}`}
+                    variant="tonal"
+                    className={targetPage === sec.page ? 'ring-2 ring-primary-ink' : undefined}
+                  >
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between gap-2">
                         <CardTitle className="text-[14.5px]">{sec.heading}</CardTitle>
