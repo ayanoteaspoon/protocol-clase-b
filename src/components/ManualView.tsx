@@ -59,19 +59,19 @@ function highlightText(text: string, query?: string): React.ReactNode {
   )
 }
 
-function renderInline(text: string, highlight?: string): React.ReactNode {
+function renderInline(text: string, highlight?: string, inheritColor = false): React.ReactNode {
   const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g)
   return tokens.map((tok, i) => {
     if (tok.startsWith('**') && tok.endsWith('**')) {
       return (
-        <strong key={i} className="font-semibold text-on-surface">
+        <strong key={i} className={inheritColor ? 'font-bold' : 'font-semibold text-on-surface'}>
           {highlightText(tok.slice(2, -2), highlight)}
         </strong>
       )
     }
     if (tok.startsWith('*') && tok.endsWith('*')) {
       return (
-        <em key={i} className="italic text-on-surface">
+        <em key={i} className={inheritColor ? 'italic' : 'italic text-on-surface'}>
           {highlightText(tok.slice(1, -1), highlight)}
         </em>
       )
@@ -80,7 +80,11 @@ function renderInline(text: string, highlight?: string): React.ReactNode {
       return (
         <code
           key={i}
-          className="rounded-md bg-surface-container-highest px-1.5 py-0.5 font-mono text-[12px] text-on-surface"
+          className={
+            inheritColor
+              ? 'rounded-md bg-black/15 px-1.5 py-0.5 font-mono text-[12px]'
+              : 'rounded-md bg-surface-container-highest px-1.5 py-0.5 font-mono text-[12px] text-on-surface'
+          }
         >
           {highlightText(tok.slice(1, -1), highlight)}
         </code>
@@ -207,7 +211,7 @@ function NotionMarkdown({ content, highlight }: { content: string; highlight?: s
                 size={18}
                 className="mt-0.5 shrink-0"
               />
-              <div className="min-w-0 flex-1">{renderInline(text, highlight)}</div>
+              <div className="min-w-0 flex-1">{renderInline(text, highlight, isExamKey || isWarning)}</div>
             </div>
           )
         }
