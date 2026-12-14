@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
-import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Switch } from '@/components/ui/switch'
 import { AI_GENERATED_COUNT, QUESTIONS } from '@/data/question-bank'
 import { TOPIC_MAP } from '@/data/topics'
@@ -124,21 +123,36 @@ export function QuestionBankView({
               )}
             </div>
 
-            <SegmentedControl
-              value={filter}
-              onChange={(next) => {
-                setFilter(next)
-                setVisibleCount(PAGE_SIZE)
-              }}
-              options={[
-                { value: 'all', label: 'Todas' },
-                { value: 'double-points', label: 'Doble Puntaje ×2' },
-                { value: 'images', label: 'Con Imagen' },
-                { value: 'ai-generated', label: `IA Generadas (${AI_GENERATED_COUNT})` },
-                { value: 'missed', label: 'Falladas' },
-                { value: 'bookmarked', label: 'Guardadas' },
-              ]}
-            />
+            <div role="radiogroup" aria-label="Filtrar banco de preguntas" className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  ['all', 'Todas'],
+                  ['double-points', 'Doble Puntaje ×2'],
+                  ['images', 'Con Imagen'],
+                  ['ai-generated', `IA Generadas (${AI_GENERATED_COUNT})`],
+                  ['missed', 'Falladas'],
+                  ['bookmarked', 'Guardadas'],
+                ] as const
+              ).map(([value, label]) => {
+                const active = filter === value
+                return (
+                  <Button
+                    key={value}
+                    role="radio"
+                    aria-checked={active}
+                    variant={active ? 'tonal' : 'surface'}
+                    size="sm"
+                    onClick={() => {
+                      setFilter(value)
+                      setVisibleCount(PAGE_SIZE)
+                    }}
+                  >
+                    {active && <Icon name="check" size={14} />}
+                    <span>{label}</span>
+                  </Button>
+                )
+              })}
+            </div>
 
             {shown.length === 0 ? (
               <EmptyState

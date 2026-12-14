@@ -216,18 +216,34 @@ export function ExamView({
                   <CardContent className="space-y-4">
                     <div className="space-y-1.5">
                       <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">Filtro</div>
-                      <SegmentedControl
-                        value={customFilter}
-                        onChange={setCustomFilter}
-                        options={[
-                          { value: 'all', label: 'Todas' },
-                          { value: 'double-points', label: `×2 (${DOUBLE_POINT_COUNT})` },
-                          { value: 'images', label: `Señales (${IMAGE_QUESTION_COUNT})` },
-                          { value: 'ai-generated', label: `IA (${AI_GENERATED_COUNT})` },
-                          { value: 'missed', label: `Falladas (${missedCount})` },
-                          { value: 'bookmarked', label: `Guardadas (${bookmarkedCount})` },
-                        ]}
-                      />
+                      <div role="radiogroup" aria-label="Filtro de preguntas" className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                        {(
+                          [
+                            ['all', 'Todas'],
+                            ['double-points', `×2 (${DOUBLE_POINT_COUNT})`],
+                            ['images', `Señales (${IMAGE_QUESTION_COUNT})`],
+                            ['ai-generated', `IA (${AI_GENERATED_COUNT})`],
+                            ['missed', `Falladas (${missedCount})`],
+                            ['bookmarked', `Guardadas (${bookmarkedCount})`],
+                          ] as const
+                        ).map(([value, label]) => {
+                          const active = customFilter === value
+                          return (
+                            <Button
+                              key={value}
+                              role="radio"
+                              aria-checked={active}
+                              variant={active ? 'tonal' : 'surface'}
+                              size="sm"
+                              onClick={() => setCustomFilter(value)}
+                              className="justify-center"
+                            >
+                              {active && <Icon name="check" size={14} />}
+                              <span className="truncate">{label}</span>
+                            </Button>
+                          )
+                        })}
+                      </div>
                     </div>
 
                     <div className="space-y-1.5">
