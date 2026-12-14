@@ -294,9 +294,11 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     let height = container.clientHeight || 480
 
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40)
-    camera.position.set(0, 1.55, 7.1)
-    camera.lookAt(0, 0.36, 0)
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50)
+    const getLayoutOffset = (w: number) => (w >= 1024 ? { x: 1.25, y: 0.35, z: 6.4 } : { x: 0, y: 0.1, z: 7.4 })
+    let layout = getLayoutOffset(width)
+    camera.position.set(layout.x, 1.45, layout.z)
+    camera.lookAt(layout.x, layout.y, 0)
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -340,7 +342,7 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     let lastY = 0
     let targetRotY = -0.68
     let targetRotX = 0.12
-    let targetZ = 7.1
+    let targetZ = layout.z
     let velY = 0
 
     const onPointerDown = (e: PointerEvent) => {
@@ -388,7 +390,10 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
       if (!entry) return
       width = Math.max(1, entry.contentRect.width)
       height = Math.max(1, entry.contentRect.height)
+      layout = getLayoutOffset(width)
       camera.aspect = width / height
+      camera.position.x = layout.x
+      camera.lookAt(layout.x, layout.y, 0)
       camera.updateProjectionMatrix()
       renderer.setSize(width, height)
     })

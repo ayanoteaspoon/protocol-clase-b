@@ -21,9 +21,9 @@ export interface HeroViewProps {
 }
 
 /**
- * Arknights: Endfield (OMV Dijiang) inspired full-bleed hero landing:
- * Left: Interactive Three.js point-cloud car inside a circular tactical reticle.
- * Right: Clean display title, primary study actions, and a 1/9 chapter pager.
+ * Full-screen Three.js point-cloud car hero (Arknights: Endfield OMV Dijiang style):
+ * The entire viewport is the interactive 3D canvas; tactical reticle & UI panel float over it
+ * with pointer-events passthrough so you can drag-rotate from anywhere on the screen.
  */
 export function HeroView({
   isDark,
@@ -53,108 +53,107 @@ export function HeroView({
   const nextChapter = () => setChapterIndex((i) => (i + 1) % TOPICS.length)
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-surface-dim">
-      {/* Hairline tactical grid lines (Endfield style) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-x-0 top-[22%] h-px bg-outline-variant/45" />
-        <div className="absolute inset-x-0 bottom-[16%] h-px bg-outline-variant/35" />
-        <div className="absolute inset-y-0 left-[14%] hidden w-px bg-outline-variant/35 lg:block" />
-        <div className="absolute inset-y-0 right-[6%] hidden w-px bg-outline-variant/35 lg:block" />
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface-dim">
+      {/* FULL-SCREEN Interactive Three.js Point-Cloud Canvas */}
+      <div className="absolute inset-0 z-10">
+        <Suspense
+          fallback={
+            <div className="flex h-full w-full items-center justify-center font-mono text-xs uppercase tracking-widest text-on-surface-muted">
+              Cargando modelo 3D…
+            </div>
+          }
+        >
+          <PointCloudCar isDark={isDark} className="h-full w-full" />
+        </Suspense>
       </div>
 
-      {/* Main Split Hero */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-1 items-center gap-6 px-5 py-6 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10 lg:px-10">
-        {/* LEFT: Interactive Three.js Point-Cloud Car + Circular Tactical Reticle */}
-        <div className="relative flex h-[340px] w-full items-center justify-center sm:h-[420px] lg:h-[560px]">
-          {/* Top-left Endfield micro badge */}
-          <div className="pointer-events-none absolute left-1 top-1 z-20 flex items-center gap-2.5">
-            <div className="flex flex-col gap-0.5">
-              <div className="flex gap-0.5">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <span key={i} className="h-1 w-1 bg-on-surface-muted/70" />
-                ))}
-              </div>
-              <div className="flex gap-0.5">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <span key={i} className="h-1 w-1 bg-on-surface-muted/40" />
-                ))}
-              </div>
-            </div>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-on-surface-muted">
-              UNIT // CLASE-B · CONASET 2024
-            </span>
+      {/* Hairline Tactical Grid + Circular Reticle (pure overlay, never intercepts drag) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+        <div className="absolute inset-x-0 top-[21%] h-px bg-outline-variant/45" />
+        <div className="absolute inset-x-0 bottom-[14%] h-px bg-outline-variant/35" />
+        <div className="absolute inset-y-0 left-[12%] hidden w-px bg-outline-variant/35 lg:block" />
+        <div className="absolute inset-y-0 right-[4%] hidden w-px bg-outline-variant/35 lg:block" />
+
+        {/* Endfield Circular Reticle aligned to the car's focal point */}
+        <svg
+          viewBox="0 0 500 500"
+          className="absolute left-1/2 top-[34%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 text-on-surface-muted/35 sm:h-[440px] sm:w-[440px] lg:left-[34%] lg:top-1/2 lg:h-[600px] lg:w-[600px]"
+          fill="none"
+        >
+          <circle cx="250" cy="250" r="196" stroke="currentColor" strokeWidth="1" />
+          <path
+            d="M 250 28 A 222 222 0 0 1 452 158"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeLinecap="butt"
+            opacity="0.65"
+          />
+          <path
+            d="M 412 402 A 222 222 0 0 1 138 442"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="butt"
+            opacity="0.7"
+          />
+          {Array.from({ length: 60 }).map((_, i) => {
+            const deg = i * 6
+            const major = i % 5 === 0
+            const r1 = major ? 210 : 215
+            const r2 = 224
+            const rad = (deg * Math.PI) / 180
+            const x1 = 250 + Math.cos(rad) * r1
+            const y1 = 250 + Math.sin(rad) * r1
+            const x2 = 250 + Math.cos(rad) * r2
+            const y2 = 250 + Math.sin(rad) * r2
+            return (
+              <line
+                key={i}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke="currentColor"
+                strokeWidth={major ? 1.6 : 1}
+                opacity={major ? 0.75 : 0.35}
+              />
+            )
+          })}
+        </svg>
+
+        {/* Subtle right-side readability scrim on desktop */}
+        <div className="absolute inset-y-0 right-0 hidden w-[52%] bg-gradient-to-l from-surface-dim/90 via-surface-dim/55 to-transparent lg:block" />
+        {/* Bottom readability scrim on mobile */}
+        <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-surface-dim/95 via-surface-dim/75 to-transparent lg:hidden" />
+      </div>
+
+      {/* Top-left Endfield Micro Badge */}
+      <div className="pointer-events-none absolute left-5 top-5 z-30 flex items-center gap-2.5 sm:left-8">
+        <div className="flex flex-col gap-0.5">
+          <div className="flex gap-0.5">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} className="h-1 w-1 bg-on-surface-muted/70" />
+            ))}
           </div>
-
-          {/* Circular Tactical Reticle SVG */}
-          <svg
-            viewBox="0 0 500 500"
-            aria-hidden="true"
-            className="pointer-events-none absolute h-[92%] max-h-[520px] w-[92%] max-w-[520px] text-on-surface-muted/35"
-            fill="none"
-          >
-            {/* Thin inner ring */}
-            <circle cx="250" cy="250" r="196" stroke="currentColor" strokeWidth="1" />
-            {/* Partial heavy outer arcs */}
-            <path
-              d="M 250 28 A 222 222 0 0 1 452 158"
-              stroke="currentColor"
-              strokeWidth="4"
-              strokeLinecap="butt"
-              opacity="0.65"
-            />
-            <path
-              d="M 412 402 A 222 222 0 0 1 138 442"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeLinecap="butt"
-              opacity="0.7"
-            />
-            {/* Radial tick marks around perimeter */}
-            {Array.from({ length: 60 }).map((_, i) => {
-              const deg = i * 6
-              const major = i % 5 === 0
-              const r1 = major ? 210 : 215
-              const r2 = 224
-              const rad = (deg * Math.PI) / 180
-              const x1 = 250 + Math.cos(rad) * r1
-              const y1 = 250 + Math.sin(rad) * r1
-              const x2 = 250 + Math.cos(rad) * r2
-              const y2 = 250 + Math.sin(rad) * r2
-              return (
-                <line
-                  key={i}
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  stroke="currentColor"
-                  strokeWidth={major ? 1.6 : 1}
-                  opacity={major ? 0.75 : 0.35}
-                />
-              )
-            })}
-          </svg>
-
-          {/* Three.js Point Cloud Canvas */}
-          <Suspense
-            fallback={
-              <div className="font-mono text-xs uppercase tracking-widest text-on-surface-muted">
-                Cargando modelo 3D…
-              </div>
-            }
-          >
-            <PointCloudCar isDark={isDark} className="relative z-10 h-full w-full" />
-          </Suspense>
-
-          {/* Bottom drag hint */}
-          <div className="pointer-events-none absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-surface-container/75 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm">
-            <Icon name="360" size={14} />
-            <span>Arrastra para rotar · Scroll zoom</span>
+          <div className="flex gap-0.5">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} className="h-1 w-1 bg-on-surface-muted/40" />
+            ))}
           </div>
         </div>
+        <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-on-surface-muted">
+          UNIT // CLASE-B · CONASET 2024
+        </span>
+      </div>
 
-        {/* RIGHT: Endfield Lore / Action Panel */}
-        <div className="flex flex-col justify-center space-y-6 lg:pl-2">
+      {/* Bottom-left Drag Hint */}
+      <div className="pointer-events-none absolute bottom-5 left-5 z-30 hidden items-center gap-1.5 rounded-full bg-surface-container/70 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm lg:flex sm:left-8">
+        <Icon name="360" size={14} />
+        <span>Arrastra en cualquier parte para rotar · Scroll zoom</span>
+      </div>
+
+      {/* Floating Right-Hand Lore / Action Panel (pointer-events-none wrapper, auto on content) */}
+      <div className="pointer-events-none relative z-30 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-5 pb-6 pt-16 sm:px-8 lg:flex-row lg:items-center lg:justify-end lg:py-8 lg:pr-14">
+        <div className="pointer-events-auto w-full max-w-[490px] space-y-5">
           <div className="space-y-3">
             <div className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.2em] text-on-surface-variant">
               <span className="inline-block h-2 w-2 bg-primary" />
@@ -165,7 +164,7 @@ export function HeroView({
               CLASE B
             </h1>
 
-            <p className="max-w-md text-[14px] leading-relaxed text-on-surface-variant">
+            <p className="text-[14px] leading-relaxed text-on-surface-variant">
               Prepárate gratis para el examen teórico municipal CONASET. {OFFICIAL_EXAM_QUESTIONS} preguntas reales (3
               de doble puntaje), apruebas con {OFFICIAL_PASS_SCORE}/{OFFICIAL_MAX_SCORE} en 45 minutos. Incluye{' '}
               <strong className="font-medium text-on-surface">{QUESTIONS.length} preguntas</strong> explicadas y el{' '}
@@ -287,7 +286,7 @@ export function HeroView({
             )}
           </div>
 
-          {/* Endfield-style 1/9 Chapter Switcher (mirrors Dijiang 1 / 6 pager!) */}
+          {/* Endfield-style 1/9 Chapter Switcher */}
           <div className="space-y-3 pt-1">
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0 flex-1 space-y-2">
@@ -350,7 +349,9 @@ export function HeroView({
                 }
               >
                 <Icon name={activeChapter.icon} size={15} />
-                <span>Practicar Cap. {activeChapter.chapter} ({chapterCount})</span>
+                <span>
+                  Practicar Cap. {activeChapter.chapter} ({chapterCount})
+                </span>
               </Button>
               <Button variant="ghost" size="sm" onClick={() => onOpenBank(activeChapter.slug)}>
                 <Icon name="library_books" size={15} />
