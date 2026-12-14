@@ -1,0 +1,122 @@
+export type TopicSlug =
+  | 'siniestros-transito'
+  | 'principios-conduccion'
+  | 'convivencia-vial'
+  | 'persona-transito'
+  | 'usuarios-vulnerables'
+  | 'normas-circulacion'
+  | 'circunstancias-especiales'
+  | 'conduccion-eficiente'
+  | 'informaciones-importantes'
+
+export type NavSection = 'dashboard' | 'exam' | 'bank' | 'manual'
+
+export interface Question {
+  id: string
+  source: 'conaset-2024' | 'conaset-classic' | 'generated'
+  topic: TopicSlug
+  chapter: number
+  prompt: string
+  options: string[]
+  correctIndices: number[]
+  multiSelect: boolean
+  doublePoints: boolean
+  image: string | null
+  explanation: string | null
+  manualPage: number | null
+  manualExcerpt: string | null
+}
+
+export interface ManualSection {
+  page: number
+  heading: string
+  content: string
+}
+
+export interface ManualChapter {
+  chapter: number
+  topic: TopicSlug
+  slug: string
+  title: string
+  pages: string
+  wordCount: number
+  sections: ManualSection[]
+}
+
+export type ExamMode = 'official' | 'practice'
+
+export type PracticeFilter = 'all' | 'double-points' | 'images' | 'missed' | 'bookmarked'
+
+export interface ExamConfig {
+  mode: ExamMode
+  topic: TopicSlug | 'all'
+  filter: PracticeFilter
+  count: number
+  title: string
+}
+
+export interface AnswerRecord {
+  selected: number[]
+  submitted: boolean
+  correct: boolean
+}
+
+export interface ActiveExamSession {
+  phase: 'active'
+  id: string
+  config: ExamConfig
+  questions: Question[]
+  currentIndex: number
+  answers: Record<string, AnswerRecord>
+  flagged: Record<string, boolean>
+  startedAt: number
+  /** Duration in seconds (2700s = 45 min for official CONASET exam, null for untimed practice). */
+  timeLimitSec: number | null
+}
+
+export interface ReviewExamSession {
+  phase: 'review'
+  id: string
+  config: ExamConfig
+  questions: Question[]
+  answers: Record<string, AnswerRecord>
+  flagged: Record<string, boolean>
+  startedAt: number
+  finishedAt: number
+  score: number
+  maxScore: number
+  passThreshold: number
+  passed: boolean
+}
+
+export type ExamState =
+  | { phase: 'idle' }
+  | ActiveExamSession
+  | ReviewExamSession
+
+export interface QuestionProgress {
+  attempts: number
+  correct: number
+  lastCorrect: boolean
+  lastAnsweredAt: number
+}
+
+export interface ExamHistoryEntry {
+  id: string
+  mode: ExamMode
+  title: string
+  score: number
+  maxScore: number
+  passed: boolean
+  questionCount: number
+  durationSec: number
+  finishedAt: number
+}
+
+export interface UserProgress {
+  questions: Record<string, QuestionProgress>
+  bookmarks: Record<string, boolean>
+  history: ExamHistoryEntry[]
+  streak: number
+  bestStreak: number
+}
