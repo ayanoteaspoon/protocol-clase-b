@@ -45,7 +45,7 @@ export interface ManualChapter {
 
 export type ExamMode = 'official' | 'practice'
 
-export type PracticeFilter = 'all' | 'double-points' | 'images' | 'missed' | 'bookmarked'
+export type PracticeFilter = 'all' | 'double-points' | 'images' | 'ai-generated' | 'missed' | 'bookmarked'
 
 export interface ExamConfig {
   mode: ExamMode

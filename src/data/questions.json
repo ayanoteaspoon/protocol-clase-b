@@ -17145,5 +17145,1985 @@
     "explanation": null,
     "manualPage": 88,
     "manualExcerpt": "Otra regla aplicable en carreteras que te permite saber si marchas a una distancia adecuada del vehículo que va delante, es la denominada “Regla de los Tres Segundos”: Para usarla, fija tu mirada en un punto, por ejemplo, un árbol. Tan pronto el vehículo que circula…"
+  },
+  {
+    "id": "cl-b-ai-c1-001",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "En Chile, ¿qué lugar ocupan los siniestros de tránsito entre las causas de muerte de la población joven de entre 15 y 29 años?",
+    "options": [
+      "La primera causa de muerte, por sobre cualquier otra",
+      "La segunda causa de muerte, después de los suicidios",
+      "La tercera causa de muerte, después de enfermedades cardiovasculares y cáncer",
+      "La cuarta causa de muerte, con incidencia menor al 5%"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Según el manual, en Chile los siniestros de tránsito son la primera causa de muerte en la población infantil (1 a 14 años) y la segunda causa de muerte en la población joven (15 a 29 años), después de los suicidios.",
+    "manualPage": 6,
+    "manualExcerpt": "En la población infantil, entre 1 a 14 años, representa la primera causa de muerte y en la población joven, entre 15 y 29 años, la segunda causa de muerte después de los suicidios."
+  },
+  {
+    "id": "cl-b-ai-c1-002",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿Cómo califica la Organización Mundial de la Salud (OMS) la situación de las personas involucradas en siniestros de tránsito en todo el mundo?",
+    "options": [
+      "Como un problema prioritario de salud pública",
+      "Como un fenómeno meramente estadístico propio del crecimiento urbano",
+      "Como una situación secundaria frente a las enfermedades respiratorias",
+      "Como un asunto exclusivamente de infraestructura vial"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Debido a que más de 3.000 personas mueren cada día en el mundo y son la primera causa de muerte en jóvenes a nivel global, la OMS califica los siniestros de tránsito como un problema prioritario de salud pública.",
+    "manualPage": 6,
+    "manualExcerpt": "organizaciones internacionales, como la Organización Mundial de la Salud (OMS), califican la situación de las personas involucradas en siniestros de tránsito como un problema prioritario de salud pública en todo el mundo."
+  },
+  {
+    "id": "cl-b-ai-c1-003",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según los estudios citados en el manual, ¿cuántas personas cercanas (familiares, amigos, etc.) sufren dolor en promedio por cada persona fallecida en un siniestro de tránsito?",
+    "options": [
+      "Alrededor de 10 personas cercanas",
+      "Alrededor de 25 personas cercanas",
+      "Unas 100 personas cercanas",
+      "Más de 500 personas cercanas"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual señala que, además de la pérdida de la vida, existen estudios que indican que en promedio unas 100 personas cercanas a cada fallecido sufren dolor por el siniestro.",
+    "manualPage": 7,
+    "manualExcerpt": "sí existen estudios que indican que, en promedio, por cada persona fallecida, unas 100 cercanas a ellas sufren dolor (familiares, amigos, etc.)."
+  },
+  {
+    "id": "cl-b-ai-c1-004",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según la clasificación de los costos de los siniestros de tránsito del manual, ¿a qué categoría pertenecen la labor de policía y bomberos, la gestión de seguros y los gastos legales?",
+    "options": [
+      "Costos materiales",
+      "Costos de salud",
+      "Costos humanos",
+      "Costos administrativos"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En el cuadro de costos de los siniestros de tránsito, la intervención de policía y bomberos, la gestión de seguros y los gastos legales (jueces, abogados, etc.) se clasifican dentro de los costos administrativos.",
+    "manualPage": 7,
+    "manualExcerpt": "Costos administrativos ... Policía y bomberos. Gestión de seguros. Legales: Jueces, abogados, etc."
+  },
+  {
+    "id": "cl-b-ai-c1-005",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "De acuerdo con las estadísticas del manual para Chile, ¿cuántas personas mueren diariamente en promedio en las vías públicas por siniestros de tránsito?",
+    "options": [
+      "Entre 4 y 5 personas al día",
+      "Entre 1 y 2 personas al día",
+      "Entre 10 y 12 personas al día",
+      "Más de 20 personas al día"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En Chile fallecen aproximadamente 1.600 personas al año a causa de siniestros de tránsito, lo que equivale a entre 4 y 5 personas fallecidas cada día en las vías públicas.",
+    "manualPage": 8,
+    "manualExcerpt": "Anualmente en Chile se registran más de 82.000 siniestros. Como consecuencia de éstos fallecen aproximadamente 1.600 personas, lo que significa que diariamente mueren entre 4 y 5 personas en las vías públicas."
+  },
+  {
+    "id": "cl-b-ai-c1-006",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Aunque la mayor cantidad de siniestros ocurre en zonas urbanas, ¿dónde se registra la mayor parte de las personas fallecidas por siniestros de tránsito en Chile?",
+    "options": [
+      "En calles residenciales con velocidad reducida",
+      "En vías interurbanas o no urbanas (carreteras y autopistas fuera de áreas urbanas)",
+      "En estacionamientos y vías de acceso a centros comerciales",
+      "En intersecciones urbanas reguladas por semáforo"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Aunque cerca del 80% de los siniestros ocurre en áreas urbanas, la mayor parte de las personas fallecidas (63%) se registra en vías interurbanas o no urbanas, donde las velocidades de circulación son mayores.",
+    "manualPage": 8,
+    "manualExcerpt": "Si bien la mayor cantidad de personas fallecidas en siniestros se registra en carreteras y autopistas fuera de áreas urbanas, la mayor cantidad de siniestros, aproximadamente un 80%, se produce en vías o áreas urbanas"
+  },
+  {
+    "id": "cl-b-ai-c1-007",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Dentro de las vías o áreas urbanas en Chile, ¿en qué lugar se concentra la mayoría de los siniestros de tránsito?",
+    "options": [
+      "En los estacionamientos subterráneos",
+      "En las salidas de autopistas concesionadas",
+      "En los cruces de calles o intersecciones",
+      "En los tramos rectos con escasa señalización"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual indica que aproximadamente el 80% de los siniestros ocurre en vías o áreas urbanas, y de estos, la mayoría se registra en los cruces de calles o intersecciones.",
+    "manualPage": 8,
+    "manualExcerpt": "la mayor cantidad de siniestros, aproximadamente un 80%, se produce en vías o áreas urbanas; de éstos, la mayoría se registra en los cruces de calles o intersecciones."
+  },
+  {
+    "id": "cl-b-ai-c1-008",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según el manual, ¿en cuánto aumenta la probabilidad de que un peatón muera atropellado cuando la velocidad del vehículo sube de 30 a 50 km/h?",
+    "options": [
+      "Se duplica",
+      "Se triplica",
+      "Se multiplica por cinco",
+      "Se multiplica por ocho"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El riesgo de muerte para un peatón crece drásticamente con la velocidad: la probabilidad de fallecer atropellado se multiplica por ocho cuando la velocidad aumenta de 30 a 50 km/h.",
+    "manualPage": 8,
+    "manualExcerpt": "La probabilidad de que un peatón muera atropellado se multiplica por ocho cuando la velocidad del vehículo sube de 30 a 50 km/h."
+  },
+  {
+    "id": "cl-b-ai-c1-009",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "De acuerdo con las estadísticas del manual, ¿qué porcentaje aproximado del total de personas conductoras fallecidas en siniestros de tránsito corresponde a jóvenes de entre 18 y 29 años?",
+    "options": [
+      "Aproximadamente el 10%",
+      "Aproximadamente el 29%",
+      "Aproximadamente el 55%",
+      "Aproximadamente el 79%"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Las estadísticas muestran que la falla humana involucra mayormente a jóvenes de entre 18 y 29 años, quienes representan aproximadamente el 29% del total de personas conductoras fallecidas en siniestros de tránsito.",
+    "manualPage": 8,
+    "manualExcerpt": "involucrando mayormente a jóvenes, entre 18 y 29 años. Éstos representan aproximadamente el 29% del total de las personas conductoras fallecidas en siniestros de tránsito en los últimos años."
+  },
+  {
+    "id": "cl-b-ai-c1-010",
+    "source": "generated",
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según los principios fundamentales del enfoque de Sistema Seguro, ¿qué debe suceder si uno de los componentes del sistema de tránsito falla?",
+    "options": [
+      "Las otras partes del sistema deben estar fortalecidas para continuar protegiendo a las personas involucradas",
+      "La persona conductora asume de forma exclusiva todas las consecuencias del impacto",
+      "Se debe suspender la circulación en la vía hasta rediseñar el trazado completo",
+      "Solo los vehículos con sistemas electrónicos avanzados pueden evitar lesiones graves"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Uno de los principios no transables del Sistema Seguro establece que todos los componentes del sistema deben estar fortalecidos para que, si uno falla, las otras partes sigan protegiendo a las personas.",
+    "manualPage": 9,
+    "manualExcerpt": "Todos los componentes del sistema deben estar fortalecidos y si uno falla, las otras partes continúan protegiendo a las personas involucradas."
+  },
+  {
+    "id": "cl-b-ai-c2-011",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "En el panel de instrumentos de un vehículo, ¿qué información entrega el odómetro?",
+    "options": [
+      "La velocidad instantánea del vehículo en kilómetros por hora",
+      "La velocidad del motor en revoluciones por minuto",
+      "La distancia total o parcial recorrida por el vehículo",
+      "La temperatura del líquido refrigerante del motor"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El odómetro indica la distancia total o parcial recorrida por el vehículo, a diferencia del velocímetro (rapidez instantánea) y del tacómetro (revoluciones del motor por minuto).",
+    "manualPage": 11,
+    "manualExcerpt": "Odómetro: Indica la distancia total o parcial recorrida por el vehículo."
+  },
+  {
+    "id": "cl-b-ai-c2-012",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Si al accionar los intermitentes observas que su luz de control en el panel de instrumentos destella más rápido de lo habitual, ¿qué indica probablemente?",
+    "options": [
+      "Que la batería tiene exceso de carga eléctrica",
+      "Que una ampolleta de los intermitentes se ha quemado",
+      "Que el alternador está girando a demasiadas revoluciones",
+      "Que las luces de estacionamiento están encendidas al mismo tiempo"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual advierte que si una luz no enciende o si el indicador de los intermitentes parpadea más rápido de lo normal, es probable que una ampolleta se haya quemado.",
+    "manualPage": 12,
+    "manualExcerpt": "En el caso de las ampolletas, si alguna no enciende o si la luz de control de los intermitentes destella en forma más rápida que lo habitual, es probable que una ampolleta se haya quemado."
+  },
+  {
+    "id": "cl-b-ai-c2-013",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Cuáles son los primeros síntomas de intoxicación por monóxido de carbono dentro del vehículo y qué acción inmediata debes tomar?",
+    "options": [
+      "Fiebre alta y tos seca; encender el aire acondicionado al máximo",
+      "Visión borrosa y calambres; aumentar la velocidad para ventilar el motor",
+      "Zumbido en los oídos y sed intensa; continuar conduciendo con las ventanas cerradas",
+      "Dolor de cabeza y vómitos; salir del vehículo y respirar aire fresco"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El monóxido de carbono es venenoso, incoloro e inoloro; sus primeros síntomas de intoxicación son dolor de cabeza y vómitos, ante los cuales se debe salir de inmediato del vehículo y respirar aire fresco.",
+    "manualPage": 14,
+    "manualExcerpt": "Los primeros síntomas de intoxicación con monóxido de carbono, son el dolor de cabeza y los vómitos. A la menor señal de intoxicación, sal del vehículo y respira aire fresco."
+  },
+  {
+    "id": "cl-b-ai-c2-014",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿En qué condición funciona el sistema de servofrenos que aumenta considerablemente la fuerza de frenado del vehículo?",
+    "options": [
+      "Solo con el motor en marcha",
+      "Tanto con el motor encendido como apagado, mientras la batería tenga carga",
+      "Únicamente cuando se circula a más de 50 km/h",
+      "Solo cuando está activado el freno de estacionamiento"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El sistema de servofrenos funciona únicamente con el motor en marcha, por lo que se debe extremar el cuidado al ser remolcado o si el motor se detiene en una bajada.",
+    "manualPage": 16,
+    "manualExcerpt": "Muchos automóviles poseen un sistema de servofrenos, que aumenta considerablemente la fuerza de frenado. Esta tecnología funciona sólo con el motor en marcha."
+  },
+  {
+    "id": "cl-b-ai-c2-015",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Al revisar el nivel del líquido de frenos de tu vehículo notas que ha disminuido. ¿Qué indica esta situación según el manual?",
+    "options": [
+      "Es un desgaste normal por el uso diario y basta con rellenarlo sin revisar nada más",
+      "Significa únicamente que las luces de freno están desconectadas",
+      "Indica que existe algún defecto mecánico, ya que el líquido de frenos no se consume",
+      "Ocurre normalmente cada vez que se lava el vehículo o se circula bajo lluvia"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El líquido de frenos no se consume con el funcionamiento normal del vehículo; por lo tanto, si su nivel baja es señal de algún defecto mecánico o fuga que puede provocar un siniestro.",
+    "manualPage": 17,
+    "manualExcerpt": "El nivel del líquido de frenos periódicamente, según las indicaciones del fabricante. Este no se consume, por lo tanto, si disminuye es porque hay algún defecto mecánico."
+  },
+  {
+    "id": "cl-b-ai-c2-016",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Qué indica un desgaste notorio en la zona central de la banda de rodamiento de los neumáticos?",
+    "options": [
+      "Que los neumáticos se han utilizado con una presión de aire inferior a la recomendada",
+      "Que los neumáticos se han utilizado con exceso de presión de aire",
+      "Que el vehículo ha circulado principalmente por caminos de ripio",
+      "Que las pastillas de freno están desgastadas de forma pareja"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El desgaste notorio en el centro de la banda de rodamiento indica exceso de aire, mientras que el desgaste solo en los extremos señala una presión inferior a la recomendada por el fabricante.",
+    "manualPage": 19,
+    "manualExcerpt": "Un desgaste notorio en la zona central de la banda de rodamiento significa que los neumáticos se han usado con exceso de aire, mientras que un desgaste sólo en los extremos de la banda indica que se han usado con menor presión..."
+  },
+  {
+    "id": "cl-b-ai-c2-017",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Si mientras conduces se revienta un neumático trasero, ¿cómo debes actuar con el volante según el manual?",
+    "options": [
+      "Girar el volante hacia el lado opuesto al que se desvía la cola del vehículo y frenar a fondo",
+      "Soltar el volante para que el vehículo recupere su trayectoria solo",
+      "Acelerar bruscamente manteniendo el volante completamente recto",
+      "Girar el volante hacia el lado en que se desvía la cola del vehículo y detenerse lentamente al costado de la vía"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Ante el reventón de un neumático trasero debes girar el volante hacia el mismo lado hacia el que se desvía la cola del vehículo y detenerte lentamente al costado de la vía.",
+    "manualPage": 19,
+    "manualExcerpt": "Si al ir conduciendo se revienta un neumático trasero, debes girar el volante hacia el lado en que se desvía la cola del vehículo. ... En ambos casos, debes detenerte lentamente al costado de la vía."
+  },
+  {
+    "id": "cl-b-ai-c2-018",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Dónde debe colocarse correctamente la banda abdominal del cinturón de seguridad, incluso en el caso de una persona embarazada?",
+    "options": [
+      "Sobre los huesos de la cadera, siempre por debajo del abdomen",
+      "Directamente sobre la zona media del abdomen para mayor sujeción",
+      "A la altura de la cintura, por encima del ombligo",
+      "Holgada sobre los muslos sin ceñirla al cuerpo"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "La banda abdominal debe apoyarse sobre los huesos de la cadera y siempre por debajo del abdomen —también durante el embarazo—, pues colocarla sobre el abdomen puede causar graves lesiones internas.",
+    "manualPage": 27,
+    "manualExcerpt": "La banda abdominal debe colocarse sobre los huesos de la cadera, siempre por debajo del abdomen, incluso en el caso de una persona embarazada. Si se coloca sobre el abdomen, puede provocar graves lesiones internas durante el siniestro."
+  },
+  {
+    "id": "cl-b-ai-c2-019",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Qué es el «efecto submarino» y qué práctica ayuda a prevenirlo al conducir?",
+    "options": [
+      "Es la pérdida de agarre de los neumáticos sobre agua; se previene reduciendo la presión de aire",
+      "Es el deslizamiento de la persona por debajo de la banda abdominal durante un siniestro; se previene con postura adecuada, sin almohadones ni toallas y con el cinturón bien tensado y ubicado",
+      "Es el bloqueo de las ruedas al frenar bruscamente; se previene usando únicamente el freno de estacionamiento",
+      "Es el golpe violento del cuello hacia atrás en un choque por alcance; se previene reclinando el asiento al máximo"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "El efecto submarino ocurre cuando el ocupante se desliza por debajo de la banda abdominal en un siniestro; se evita no reclinando en exceso el asiento, sin poner toallas o almohadones y manteniendo el cinturón bien tensado y colocado.",
+    "manualPage": 28,
+    "manualExcerpt": "El uso adecuado del cinturón de seguridad evita el llamado efecto submarino, el cual se produce cuando la persona, durante el siniestro, se desliza por debajo de la banda abdominal."
+  },
+  {
+    "id": "cl-b-ai-c2-020",
+    "source": "generated",
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Para prevenir eficazmente el efecto latigazo y lesiones cervicales, ¿a qué altura y distancia máxima respecto de la cabeza debe regularse el apoya cabezas?",
+    "options": [
+      "A la altura de la nuca, con una separación de entre 8 y 10 cm",
+      "Por debajo de las orejas, sin importar la distancia a la cabeza",
+      "Con su borde superior entre el límite superior de la cabeza y la altura de los ojos, y a una separación nunca superior a 4 cm",
+      "Al menos 10 cm por encima de la cabeza y separado a 6 cm"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El apoya cabezas debe quedar detrás de la cabeza, con su borde superior situado entre el límite superior de la cabeza y la altura de los ojos, y con la mínima separación posible, nunca superior a 4 cm.",
+    "manualPage": 31,
+    "manualExcerpt": "El borde superior del apoya cabezas debe quedar situado entre el límite superior de la cabeza y la altura de los ojos. ... La separación entre la cabeza y el apoya cabezas debe ser la mínima posible y nunca superior a 4 cm."
+  },
+  {
+    "id": "cl-b-ai-c3-021",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el capítulo de Convivencia Vial, ¿cuáles son los tres pilares que conforman la Educación Vial para contribuir a la Seguridad Vial?",
+    "options": [
+      "Velocidad, potencia y destreza al volante",
+      "Valores, normas y señales",
+      "Fiscalización, multas y seguros",
+      "Mecánica, mantención y ahorro de combustible"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual establece que la Educación Vial integra tres pilares —valores positivos de convivencia, normas de comportamiento (Ley de Tránsito) y conocimiento de las señales— con el fin de contribuir a la Seguridad Vial.",
+    "manualPage": 33,
+    "manualExcerpt": "La Educación Vial es la adquisición de valores imprescindibles para la conducción ... Además, es la incorporación de normas de comportamiento (Ley de Tránsito) y el conocimiento de un catálogo de señales que afectan al tránsito."
+  },
+  {
+    "id": "cl-b-ai-c3-022",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "De acuerdo con el capítulo de Convivencia Vial, ¿qué fenómeno ocurrido en Chile en los últimos años ha acompañado el aumento del número de siniestros de tránsito?",
+    "options": [
+      "La disminución del número de peatones en zonas urbanas",
+      "La reducción de la red de carreteras interurbanas",
+      "El crecimiento incesante del parque automotriz del país",
+      "La eliminación de las licencias de conducir profesionales"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual explica que el parque automotriz del país ha crecido incesantemente en los últimos años, por lo que también ha aumentado el número de siniestros y todas las personas deben colaborar para combatirlo.",
+    "manualPage": 33,
+    "manualExcerpt": "El parque automotriz del país ha crecido incesantemente en los últimos años, por lo que también ha aumentado el número de siniestros que se producen."
+  },
+  {
+    "id": "cl-b-ai-c3-023",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Dado que la mayoría de los siniestros de tránsito son evitables y tienen poco de accidentales, ¿qué tipo de percepción del riesgo debe adquirir una persona conductora?",
+    "options": [
+      "Una percepción del riesgo objetiva",
+      "Una percepción del riesgo intuitiva basada únicamente en la confianza personal",
+      "Una percepción del riesgo mínima para evitar el nerviosismo al conducir",
+      "Una percepción del riesgo reservada solo para viajes largos por carretera"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "A diferencia de la percepción subjetiva y poco realista habitual, el manual señala que es necesario ser conscientes y adquirir una percepción del riesgo objetiva, pues la mayoría de los siniestros son evitables.",
+    "manualPage": 33,
+    "manualExcerpt": "Los siniestros tienen en su mayoría poco de accidentales. Hay que ser conscientes y adquirir una percepción del riesgo objetiva, pues la mayoría de los siniestros son evitables."
+  },
+  {
+    "id": "cl-b-ai-c3-024",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según los principales factores de riesgo señalados en el capítulo de Convivencia Vial, ¿qué efecto producen el alcohol y las drogas al conducir?",
+    "options": [
+      "Solo afectan el desempeño cuando se conduce de noche o con lluvia",
+      "Aumentan la concentración inicial antes de provocar cansancio",
+      "Únicamente reducen la visibilidad lateral sin alterar el control del vehículo",
+      "Disminuyen las facultades para conducir y pueden generar la pérdida de control del vehículo"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "El manual identifica el alcohol y las drogas entre los principales factores de riesgo porque disminuyen las facultades para conducir y, al igual que los demás factores de riesgo, pueden provocar la pérdida de control del vehículo.",
+    "manualPage": 34,
+    "manualExcerpt": "Alcohol y drogas, que disminuyen las facultades para conducir. ... Todos estos factores de riesgo pueden generar la pérdida de control del vehículo."
+  },
+  {
+    "id": "cl-b-ai-c3-025",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Por qué advierte el manual que las infracciones e imprudencias al conducir no quedan impunes, aun cuando Carabineros o personal de fiscalización no siempre te sancionen?",
+    "options": [
+      "Porque las cámaras de tránsito registran automáticamente todas las calles del país",
+      "Porque esas imprudencias pueden desencadenar un siniestro de tránsito donde tú y otras personas resulten afectadas",
+      "Porque las aseguradoras cancelan de inmediato el permiso de circulación",
+      "Porque los demás conductores están autorizados a retener el vehículo"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Aunque no siempre exista fiscalización ni sanción inmediata, el manual recuerda que las imprudencias nunca quedan realmente impunes porque pueden provocar un siniestro que afecte a quien conduce y a otras personas.",
+    "manualPage": 34,
+    "manualExcerpt": "estas acciones o infracciones no quedan impunes, a pesar de que no siempre te fiscalizarán y sancionarán, estas imprudencias pueden desencadenar un siniestro de tránsito donde tú y otras personas resulten afectadas."
+  },
+  {
+    "id": "cl-b-ai-c3-026",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el capítulo de Convivencia Vial, ¿por qué la Educación Vial es indispensable en la educación social e individual de todas las personas y no solo de quienes conducen automóviles?",
+    "options": [
+      "Porque todas las personas serán peatones, ciclistas, usuarios de vehículos o conductores en distintos momentos de sus vidas",
+      "Porque la ley exige rendir un examen de tránsito a toda persona mayor de 14 años",
+      "Porque permite reemplazar las señales de tránsito por acuerdos informales en las calles",
+      "Porque es un requisito exclusivo para adquirir un vehículo particular"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Educación Vial es indispensable para toda la población porque todas las personas cumplen distintos roles en la vía —peatones, ciclistas, pasajeros o conductores— a lo largo de su vida y la necesitan para convivir ordenadamente.",
+    "manualPage": 34,
+    "manualExcerpt": "La Educación Vial es indispensable en la educación social e individual de las personas, pues todas y todos seremos peatones, ciclistas, usuarios de vehículos o conductores en distintos momentos de nuestras vidas."
+  },
+  {
+    "id": "cl-b-ai-c3-027",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "De acuerdo con el apartado «Sobre el Entorno Vial» del manual, ¿quiénes constituyen en realidad «el tránsito»?",
+    "options": [
+      "Únicamente los vehículos motorizados que circulan por avenidas y autopistas",
+      "El conjunto de semáforos, señaléticas y demarcaciones de la calzada",
+      "Todas las personas que conducen vehículos y utilizan las calles y carreteras",
+      "Exclusivamente los conductores profesionales y el transporte público"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual destaca que los vehículos son conducidos por personas y las calles y carreteras son utilizadas por personas, por lo que todas esas personas son en realidad el tránsito.",
+    "manualPage": 34,
+    "manualExcerpt": "Los vehículos son conducidos por personas, las calles y las carreteras las utilizan personas, y todas estas personas son en realidad el tránsito."
+  },
+  {
+    "id": "cl-b-ai-c3-028",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según las claves para la Convivencia Vial, ¿qué caracteriza a conducir a una «velocidad adecuada y segura»?",
+    "options": [
+      "Circular siempre al límite máximo señalado en la vía para evitar retrasos",
+      "Mantener una velocidad que permita conservar el control del vehículo y reaccionar a tiempo ante cualquier imprevisto",
+      "Adaptar la velocidad únicamente al ritmo del vehículo que circula delante",
+      "Acelerar en los tramos con poco tráfico para compensar el tiempo perdido"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Una velocidad adecuada y segura es aquella que te permite mantener el control del vehículo y reaccionar a tiempo frente a cualquier situación imprevista, sin dejar que la prisa ponga en riesgo vidas.",
+    "manualPage": 35,
+    "manualExcerpt": "Debes conducir siempre a una velocidad adecuada y segura, la que te permite mantener el control del vehículo y reaccionar a tiempo ante cualquier situación imprevista."
+  },
+  {
+    "id": "cl-b-ai-c3-029",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "De acuerdo con las claves para la Convivencia Vial, ¿a qué tres tipos de condiciones debes adaptar siempre tu conducción?",
+    "options": [
+      "A las condiciones del tráfico comercial, del horario laboral y de la distancia del viaje",
+      "A las condiciones de la música del vehículo, del equipaje y del número de pasajeros",
+      "A las condiciones climáticas, ambientales y del pavimento",
+      "A las condiciones del combustible, de la pintura y de la antigüedad del automóvil"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Entre las claves para la Convivencia Vial, el manual indica explícitamente que debes adaptar tu conducción a las condiciones climáticas, ambientales y del pavimento.",
+    "manualPage": 35,
+    "manualExcerpt": "Adapta tu conducción a las condiciones climáticas, ambientales y del pavimento."
+  },
+  {
+    "id": "cl-b-ai-c3-030",
+    "source": "generated",
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según las claves para la Convivencia Vial, ¿en qué condiciones personales debes ponerte al volante de un vehículo?",
+    "options": [
+      "En cualquier condición, siempre que el trayecto sea corto y conocido",
+      "Aun sintiendo angustia o cansancio, siempre que conduzcas por la pista derecha",
+      "Con apoyo de bebidas estimulantes si no te encuentras descansado",
+      "Solo si te encuentras en las mejores condiciones físicas y mentales, evitando transformar la conducción en un momento de molestia o angustia"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Las claves para la Convivencia Vial indican conducir solo si te encuentras en las mejores condiciones físicas y mentales, y no hacerlo transformando la ocasión en un momento de molestia o angustia.",
+    "manualPage": 35,
+    "manualExcerpt": "Cuando debas conducir, no lo hagas transformando la ocasión en un momento de molestia o angustia. ... Conduce sólo si te encuentras en las mejores condiciones físicas y mentales."
+  },
+  {
+    "id": "cl-b-ai-c4-031",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿En qué consiste el efecto visual denominado «sobrecubrimiento» durante la conducción?",
+    "options": [
+      "Un objeto que cubre a otro parece encontrarse más cerca del ojo",
+      "Las líneas convergentes parecen juntarse más lejos de lo real",
+      "Los objetos más numerosos en la vía se perciben a mayor distancia",
+      "Dos objetos de igual tamaño parecen distintos según la iluminación"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual define el sobrecubrimiento como el efecto visual por el cual un objeto que tapa o cubre a otro parece hallarse más cerca del ojo.",
+    "manualPage": 37,
+    "manualExcerpt": "Sobrecubrimiento: un objeto que cubre a otro parece hallarse más cerca del ojo."
+  },
+  {
+    "id": "cl-b-ai-c4-032",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Al conducir de noche y cruzarse con otro vehículo que circula con luces bajas, ¿cuál es aproximadamente la distancia máxima de visibilidad?",
+    "options": [
+      "Hasta unos 50 metros",
+      "No supera los 15 o 20 metros",
+      "Hasta unos 70 metros",
+      "Entre 35 y 45 metros"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En un cruce nocturno con otro vehículo que lleva luces bajas, la visibilidad no supera los 15 o 20 metros; solo sin cruce se distinguen demarcaciones hasta unos 70 metros.",
+    "manualPage": 40,
+    "manualExcerpt": "la distancia de visibilidad en un cruce de vehículos que van con luces bajas no supera los 15 o 20 metros; cuando no hay tal cruce es posible ver las demarcaciones de la calzada hasta unos 70 metros."
+  },
+  {
+    "id": "cl-b-ai-c4-033",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Durante la conducción, ¿de qué manera se complementan la visión periférica y la visión directa?",
+    "options": [
+      "Se descubren los objetos con la visión directa y se siguen con la periférica",
+      "Ambas permiten la misma nitidez visual dentro de un ángulo de 180 grados",
+      "Se descubren los objetos con la visión periférica y se reconocen con la visión directa",
+      "La visión periférica solo actúa de noche y la directa únicamente de día"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En el tránsito existe una compenetración entre ambas: la visión periférica detecta o descubre la presencia de un objeto y luego se dirige la vista para reconocerlo con la visión directa.",
+    "manualPage": 43,
+    "manualExcerpt": "Lo principal, es el efecto de compenetración entre la visión directa y la visión periférica. Se descubren las cosas con la visión periférica y se reconocen con la visión directa."
+  },
+  {
+    "id": "cl-b-ai-c4-034",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Entre las conductas que implican riesgos en la conducción, ¿cómo se manifiesta el mecanismo denominado «formación de reacción»?",
+    "options": [
+      "En culpar sistemáticamente a otras personas conductoras por los errores propios",
+      "En actuar sin pensar ni prever las consecuencias inmediatas de una maniobra",
+      "En reprimir la percepción del peligro cuando se tiene prisa por llegar a destino",
+      "En que una persona tímida o insegura adopte una conducta agresiva o atrevida por temor al ridículo"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La formación de reacción se manifiesta en personas tímidas o inseguras que, por temor a quedar en ridículo o deseo de sobresalir, reaccionan mostrándose agresivas o temerarias al volante.",
+    "manualPage": 49,
+    "manualExcerpt": "Este tiende a manifestarse en personas tímidas o que sienten temor a quedar en ridículo... el resultado sea que una persona insegura muestre un comportamiento agresivo."
+  },
+  {
+    "id": "cl-b-ai-c4-035",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Según la Ley Tolerancia Cero, ¿cuál es el tiempo de suspensión de la licencia de conducir por una primera infracción conduciendo bajo la influencia del alcohol (0,31 a 0,79 g/l) sin causar daños ni lesiones?",
+    "options": [
+      "3 meses",
+      "6 meses",
+      "1 año",
+      "2 años"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "De acuerdo con la tabla de sanciones de la Ley Tolerancia Cero, conducir bajo la influencia del alcohol (0,31 a 0,79 g/l) por primera vez sin daños ni lesiones conlleva 3 meses de suspensión de licencia.",
+    "manualPage": 50,
+    "manualExcerpt": "Bajo la influencia del alcohol: 0,31 - 0,79 gramos por mil de alcohol en la sangre. Sin daño ni lesiones, 1era vez: 3 meses de suspensión de licencia."
+  },
+  {
+    "id": "cl-b-ai-c4-036",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Después de ingerir alcohol, ¿cuándo alcanza en promedio su nivel máximo la tasa de alcoholemia en el organismo?",
+    "options": [
+      "A los 5 minutos de haber bebido",
+      "A la hora después de haber bebido",
+      "A las 3 horas después de haber bebido",
+      "A las 4 horas después de haber bebido"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Aunque el alcohol se detecta en la sangre a los 5 minutos de ingerido, su concentración aumenta rápido hasta alcanzar el nivel máximo, en promedio, a la hora después de haber bebido.",
+    "manualPage": 52,
+    "manualExcerpt": "En el organismo la tasa de alcoholemia aumenta muy rápido hasta llegar a su nivel máximo, el que se alcanza, en promedio, a la hora después de haber bebido."
+  },
+  {
+    "id": "cl-b-ai-c4-037",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿Qué efecto produce mezclar alcohol con bebidas carbonatadas (gaseosas) en el organismo?",
+    "options": [
+      "Reduce la cantidad de alcohol que pasa a la sangre",
+      "Acelera la metabolización del alcohol en el hígado",
+      "Aumenta la absorción del alcohol por el estómago",
+      "Neutraliza temporalmente los efectos sobre el sistema nervioso"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Mientras que el alimento reduce el paso del alcohol a la sangre, mezclarlo con bebidas carbonatadas aumenta su absorción por el estómago.",
+    "manualPage": 53,
+    "manualExcerpt": "El alimento reduce la cantidad de alcohol que pasa del estómago a la sangre. Debes saber que la mezcla de alcohol con bebidas carbonatadas aumenta la absorción por el estómago."
+  },
+  {
+    "id": "cl-b-ai-c4-038",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "¿Cuál de las siguientes manifestaciones visuales puede producir el consumo de éxtasis al conducir?",
+    "options": [
+      "Mejora temporal de la visión nocturna por dilatación pupilar",
+      "Pérdida completa de la visión central manteniendo intacta la periférica",
+      "Percepción más precisa de distancias a velocidades elevadas",
+      "Mayor sensibilidad a la luz, flashes periféricos y visión borrosa"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "El consumo de éxtasis provoca mayor sensibilidad a la luz con tendencia a deslumbramientos, ilusiones ópticas como flashes en la periferia del campo visual y episodios de visión borrosa.",
+    "manualPage": 54,
+    "manualExcerpt": "Períodos de mayor sensibilidad a la luz, por lo tanto mayor tendencia a los deslumbramientos. Ilusiones ópticas, como flashes en la periferia del campo visual... Episodios de visión borrosa."
+  },
+  {
+    "id": "cl-b-ai-c4-039",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Según la tabla de enfermedades que afectan la conducción del manual, ¿después de cuánto tiempo se aconseja volver a conducir tras haber sufrido un infarto?",
+    "options": [
+      "Luego de 3 meses después del evento",
+      "Luego de 1 mes después del evento",
+      "Luego de 6 meses después del evento",
+      "Luego de 1 año después del evento"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En el cuadro de enfermedades cardíacas que pueden afectar la conducción, el manual aconseja volver a conducir luego de 3 meses después de haber sufrido un infarto.",
+    "manualPage": 57,
+    "manualExcerpt": "Infarto: Se aconseja conducir luego de 3 meses después del evento."
+  },
+  {
+    "id": "cl-b-ai-c4-040",
+    "source": "generated",
+    "topic": "persona-transito",
+    "chapter": 4,
+    "prompt": "Incluso habiendo dormido lo suficiente, ¿qué horarios del día son especialmente favorables para la aparición de somnolencia al conducir?",
+    "options": [
+      "Entre las 0 y las 2 horas, y entre las 18 y las 20 horas",
+      "Entre las 3 y las 5 horas, y entre las 14 y las 16 horas",
+      "Entre las 6 y las 8 horas, y entre las 12 y las 14 horas",
+      "Entre las 22 y las 24 horas, y entre las 16 y las 18 horas"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La madrugada (especialmente entre las 3 y las 5 horas) y las primeras horas de la tarde (entre las 14 y las 16 horas) favorecen especialmente la aparición de somnolencia, aunque se haya dormido bien.",
+    "manualPage": 63,
+    "manualExcerpt": "La madrugada, especialmente entre las 3 y las 5 horas, y las primeras horas de la tarde, entre las 14 y las 16 horas, son especialmente favorables para la aparición de somnolencia, aunque hayas dormido lo suficiente."
+  },
+  {
+    "id": "cl-b-ai-c5-041",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "Según el manual, ¿qué proporción de las víctimas mortales por causa del tránsito en el mundo representan peatones, ciclistas y motociclistas junto con sus pasajeros?",
+    "options": [
+      "Aproximadamente una décima parte",
+      "Alrededor de un cuarto",
+      "Casi la mitad",
+      "Más de tres cuartas partes"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "De acuerdo con el informe mundial de seguridad vial de la OMS citado en el manual, peatones, ciclistas y motociclistas (con sus pasajeros) representan casi la mitad de las víctimas mortales del tránsito.",
+    "manualPage": 68,
+    "manualExcerpt": "Peatones, ciclistas y motociclistas, junto con sus pasajeros, representan casi la mitad de las víctimas mortales por causa del tránsito en el mundo."
+  },
+  {
+    "id": "cl-b-ai-c5-042",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "Al cruzar una calle de 16 metros de ancho, ¿cuánto tiempo adicional puede necesitar una persona mayor en comparación con una persona joven?",
+    "options": [
+      "1 segundo más",
+      "2 segundos más",
+      "8 segundos más",
+      "4 segundos más"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Debido a su menor movilidad y reacciones más lentas, una persona mayor puede necesitar 4 segundos más que una persona joven para cruzar una calle de 16 metros de ancho.",
+    "manualPage": 69,
+    "manualExcerpt": "Una persona mayor puede necesitar 4 segundos más que una persona joven para cruzar una calle de 16 metros de ancho."
+  },
+  {
+    "id": "cl-b-ai-c5-043",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "Respecto a las personas mayores que conducen un vehículo, ¿en qué tipo de situaciones presentan mayor riesgo de sufrir un siniestro?",
+    "options": [
+      "En situaciones de tránsito complejas que exigen una respuesta rápida",
+      "En viajes largos por autopistas rectas con poco flujo vehicular",
+      "En maniobras lentas donde disponen de tiempo suficiente para reaccionar",
+      "Exclusivamente al conducir de noche en vías urbanas iluminadas"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Las alteraciones psicomotoras y un mayor tiempo de reacción hacen que las personas mayores tengan más riesgo en situaciones complejas que exigen respuestas rápidas, pero no cuando tienen tiempo suficiente.",
+    "manualPage": 70,
+    "manualExcerpt": "Por esto, muchos adultos mayores tienen más riesgo de sufrir siniestros en situaciones de tránsito complejas que exigen una respuesta rápida."
+  },
+  {
+    "id": "cl-b-ai-c5-044",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "Según el manual, ¿hasta qué edad no se desarrolla completamente la vista de las niñas y niños?",
+    "options": [
+      "Hasta los 9 años de edad",
+      "Hasta los 15 años de edad",
+      "Hasta los 12 años de edad",
+      "Hasta los 6 años de edad"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La vista de niñas y niños no se desarrolla por completo hasta los 15 años de edad; además, tienen un campo visual limitado y ven solo una cosa a la vez.",
+    "manualPage": 70,
+    "manualExcerpt": "No tienen la vista completamente desarrollada: la vista no se desarrolla completamente hasta los 15 años de edad. Su campo visual es limitado y ven sólo una cosa a la vez."
+  },
+  {
+    "id": "cl-b-ai-c5-045",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿En cuánto reduce el uso del casco la probabilidad de que una persona ciclista sufra lesiones en la cabeza en caso de atropello?",
+    "options": [
+      "Hasta un 20%",
+      "Hasta dos veces",
+      "Hasta tres veces",
+      "Hasta cinco veces"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El casco es el elemento de seguridad principal de las personas ciclistas y reduce hasta tres veces la probabilidad de sufrir lesiones en la cabeza en caso de atropello.",
+    "manualPage": 71,
+    "manualExcerpt": "El elemento de seguridad principal de las y los ciclistas es el casco. Este reduce hasta tres veces la probabilidad de sufrir lesiones en la cabeza, las cuales son las de mayor importancia en caso de atropello."
+  },
+  {
+    "id": "cl-b-ai-c5-046",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿De qué forma debe señalizar con el brazo una persona ciclista que va a realizar un viraje a la derecha?",
+    "options": [
+      "Con el brazo izquierdo extendido horizontalmente hacia el costado",
+      "Con el brazo izquierdo extendido hacia abajo con la palma abierta",
+      "Con el brazo derecho en ángulo recto hacia abajo",
+      "Con el brazo izquierdo en ángulo recto hacia arriba o el brazo derecho extendido horizontalmente"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Para indicar un viraje a la derecha, las personas ciclistas pueden usar el brazo izquierdo en ángulo recto hacia arriba o extender horizontalmente el brazo derecho.",
+    "manualPage": 72,
+    "manualExcerpt": "Viraje a la derecha: Brazo izquierdo en ángulo recto hacia arriba o brazo derecho extendido horizontalmente."
+  },
+  {
+    "id": "cl-b-ai-c5-047",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "La obligación legal de trasladar a niñas y niños de hasta 8 años inclusive en un Sistema de Retención Infantil (SRI) rige para vehículos particulares. ¿Qué vehículos se exceptúan de esta obligación?",
+    "options": [
+      "El transporte público, el transporte escolar y vehículos de similares características",
+      "Los automóviles particulares en trayectos urbanos menores a 2 kilómetros",
+      "Las camionetas de doble cabina y vehículos familiares de más de cinco plazas",
+      "Los vehículos particulares fabricados antes del año 2006"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "La exigencia del uso de SRI para niñas y niños de hasta 8 años inclusive (o hasta 135 cm y 33 kg) aplica a vehículos particulares y exceptúa al transporte público, transporte escolar y similares.",
+    "manualPage": 73,
+    "manualExcerpt": "Lo anterior, es exigible a los vehículos particulares, exceptuándose de esta obligación al transporte público, transporte escolar y vehículos de similares características."
+  },
+  {
+    "id": "cl-b-ai-c5-048",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "Para que una niña o niño pueda usar directamente el cinturón de seguridad del automóvil sin Sistema de Retención Infantil, ¿dónde debe quedar ajustada la banda inferior del cinturón?",
+    "options": [
+      "Sobre la zona media del abdomen para sujetar mejor el torso",
+      "Sobre la parte superior de los muslos y nunca sobre el abdomen",
+      "Por debajo de las rodillas apoyada contra el borde del asiento",
+      "A la altura del ombligo dejando un espacio libre de dos dedos"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "La banda inferior debe ajustarse sobre la parte superior de los muslos y nunca sobre el abdomen, ya que un uso incorrecto puede causar lesiones graves en órganos abdominales como hígado, intestinos, vejiga y riñones.",
+    "manualPage": 74,
+    "manualExcerpt": "La banda inferior debe estar bien ajustada sobre la parte superior de los muslos y no debe quedar sobre el abdomen."
+  },
+  {
+    "id": "cl-b-ai-c5-049",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "Al instalar un Sistema de Retención Infantil (SRI), ¿se debe combinar el anclaje ISOFIX o LATCH con el cinturón de seguridad del vehículo?",
+    "options": [
+      "Sí, siempre es obligatorio usar dos sistemas de anclaje simultáneamente",
+      "Sí, pero únicamente cuando el SRI se instala mirando hacia adelante",
+      "No, cualquiera de los tres sistemas bien instalado es seguro por sí mismo, salvo indicación del fabricante",
+      "No, porque el cinturón de seguridad nunca debe usarse para anclar un SRI"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Los sistemas ISOFIX, LATCH y el cinturón de seguridad son seguros por sí mismos si están bien instalados, por lo que no se requiere usar dos sistemas a la vez a menos que el fabricante del SRI lo indique.",
+    "manualPage": 75,
+    "manualExcerpt": "Si están correctamente instalados, cualquiera de los tres es seguro por sí mismo, por lo que no se requiere utilizar dos sistemas al mismo tiempo, a menos que lo indique el fabricante del SRI."
+  },
+  {
+    "id": "cl-b-ai-c5-050",
+    "source": "generated",
+    "topic": "usuarios-vulnerables",
+    "chapter": 5,
+    "prompt": "¿Cómo es la etiqueta obligatoria que deben llevar pegada los Sistemas de Retención Infantil (SRI) certificados y acreditados en Chile por el 3CV?",
+    "options": [
+      "Blanca con borde rojo, de 12 cm de alto y 10 cm de ancho",
+      "Verde con letras blancas, de 8 cm de alto y 6 cm de ancho",
+      "Naranja reflectante con letras azules, sin medidas definidas",
+      "Amarilla con letras negras, de 9,5 cm de alto y 7,5 cm de ancho"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Las sillas infantiles certificadas y acreditadas en Chile por el 3CV deben llevar pegada una etiqueta amarilla con letras negras de 9,5 cm de alto por 7,5 cm de ancho.",
+    "manualPage": 75,
+    "manualExcerpt": "La etiqueta debe ir pegada a la silla, es de color amarillo con letras negras y mide 9,5 cm de alto y 7,5 cm de ancho."
+  },
+  {
+    "id": "cl-b-ai-c6-051",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "Cuando un Carabinero regula el tránsito y levanta el brazo en alto, ¿qué indica esta señal?",
+    "options": [
+      "Advertencia: quienes tienen vía libre deben detenerse y quienes están detenidos deben prepararse para avanzar cuando se ponga de costado",
+      "Autorización inmediata para que avancen todos los vehículos en la dirección del brazo",
+      "Detención obligatoria exclusivamente para los vehículos que vienen de frente al Carabinero",
+      "Preferencia de paso únicamente para vehículos de emergencia y locomoción colectiva"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El Carabinero con el brazo en alto indica advertencia: quienes venían con vía libre deben detenerse, mientras quienes están detenidos se preparan para avanzar una vez que se ponga de costado.",
+    "manualPage": 77,
+    "manualExcerpt": "Carabinero con el brazo en alto: indica advertencia. Quienes están detenidos deben prepararse para avanzar una vez que el carabinero se ponga de costado y quienes tengan vía libre deben detenerse."
+  },
+  {
+    "id": "cl-b-ai-c6-052",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿Qué indica una luz roja intermitente en un semáforo?",
+    "options": [
+      "Prohibición absoluta de cruzar hasta que cambie a luz verde fija",
+      "Ceda el paso: permite continuar tras verificar que no se aproximan vehículos por la otra vía que hagan riesgoso cruzar",
+      "Semáforo fuera de servicio donde tiene preferencia quien llega desde la izquierda",
+      "Detención obligatoria de al menos cinco segundos antes de virar a la derecha"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En Chile, una luz roja intermitente indica «ceda el paso»: se puede continuar una vez verificado que no se acercan vehículos por la otra vía que representen riesgo al cruzar.",
+    "manualPage": 78,
+    "manualExcerpt": "Luz roja intermitente: Indica ceda el paso. Los vehículos que enfrenten una luz roja intermitente podrán continuar una vez que verifiquen que no se aproximan vehículos por la otra vía que hagan riesgoso el cruzar."
+  },
+  {
+    "id": "cl-b-ai-c6-053",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "Cuando el eje de la calzada está demarcado con una línea longitudinal mixta (una línea continua y otra segmentada paralelas), ¿quiénes pueden traspasarla?",
+    "options": [
+      "Ningún vehículo, porque la presencia de una línea continua prohíbe todo adelantamiento",
+      "Todos los vehículos en ambos sentidos siempre que haya buena visibilidad",
+      "Solo los vehículos que circulan por el lado en que la línea es segmentada",
+      "Solo los vehículos que circulan por el lado en que la línea es continua"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Ante una demarcación longitudinal mixta, únicamente pueden traspasar el eje los vehículos que circulan por el costado donde la línea es segmentada.",
+    "manualPage": 82,
+    "manualExcerpt": "En ocasiones, las líneas longitudinales pueden presentarse en forma mixta, esto es, tanto en forma segmentada como continua. En estos casos, sólo puede ser traspasada por los vehículos que circulan por el lado en que esta es segmentada."
+  },
+  {
+    "id": "cl-b-ai-c6-054",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "En un paso de cebra donde la línea de detención no se encuentra pintada en la calzada, ¿dónde se ubica imaginariamente dicha línea?",
+    "options": [
+      "Exactamente sobre el primer borde blanco de las franjas del paso de cebra",
+      "A no menos de 3 metros antes del paso de cebra",
+      "A no menos de 5 metros antes del paso de cebra",
+      "A no menos de 1 metro antes del paso de cebra"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En pasos de cebra y pasos peatonales semaforizados sin línea pintada, la línea de detención existe igualmente y se ubica de forma imaginaria a no menos de un metro antes de estos.",
+    "manualPage": 83,
+    "manualExcerpt": "En los pasos cebra y en los pasos peatonales en cruces semaforizados no demarcados, siempre existe una línea de detención. Aunque esta no esté pintada, imaginariamente se ubica a no menos de un metro antes de éstos."
+  },
+  {
+    "id": "cl-b-ai-c6-055",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "La ley obliga a mantener una distancia suficiente respecto del vehículo que antecede para que otro pueda adelantarlo e ingresar sin peligro. ¿A qué vehículos exime la ley de esta disposición?",
+    "options": [
+      "Solo a los vehículos que marchan en caravana en un cortejo fúnebre",
+      "A todos los vehículos que circulan por autopistas urbanas en hora punta",
+      "A los buses de transporte público y vehículos de transporte escolar",
+      "A los vehículos que circulan en fila detrás de un camión en pendiente"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Ley de Tránsito exime de mantener ese espacio para facilitar el adelantamiento únicamente a los vehículos que marchan en caravana formando parte de un cortejo fúnebre.",
+    "manualPage": 89,
+    "manualExcerpt": "La misma ley exime de tal disposición sólo a los vehículos que marchan en caravana en un cortejo fúnebre."
+  },
+  {
+    "id": "cl-b-ai-c6-056",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "Si debes detenerte antes de una intersección mientras esperas espacio para virar a la izquierda, ¿cómo debes mantener orientadas las ruedas delanteras?",
+    "options": [
+      "Giradas hacia la izquierda para completar el viraje con mayor rapidez",
+      "Orientadas hacia adelante, para evitar ser lanzado a la pista contraria si te chocan por atrás",
+      "Ligeramente giradas hacia la derecha para proteger el costado del conductor",
+      "En posición oblicua cruzando parcialmente el eje central de la calzada"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Al esperar para virar a la izquierda, las ruedas delanteras deben permanecer derechas hacia adelante; si estuvieran giradas a la izquierda y recibieras un choque por atrás, el vehículo sería proyectado hacia el tránsito contrario.",
+    "manualPage": 92,
+    "manualExcerpt": "Si te ves en la obligación de detenerte, hazlo unos metros antes de la intersección con tus ruedas delanteras orientadas hacia adelante."
+  },
+  {
+    "id": "cl-b-ai-c6-057",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿A menos de qué distancia de una curva, cima, cruce ferroviario, puente, túnel o viaducto está prohibido efectuar un viraje en «U»?",
+    "options": [
+      "A menos de 50 metros",
+      "A menos de 100 metros",
+      "A menos de 200 metros",
+      "A menos de 300 metros"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual establece que no se debe virar en «U» en intersecciones, en pasos peatonales, donde la señalización lo prohíba ni a menos de 200 metros de curvas, cimas, cruces ferroviarios, puentes, túneles o viaductos.",
+    "manualPage": 94,
+    "manualExcerpt": "NO DEBES VIRAR EN “U”: En las intersecciones de calles y caminos. En los pasos para peatones. A menos de 200 m de una curva, cima o gradiente, cruce ferroviario, puente, túnel y viaducto."
+  },
+  {
+    "id": "cl-b-ai-c6-058",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "Cuando circulas dentro de una rotonda, ¿en qué momento debes señalizar hacia la derecha para abandonarla?",
+    "options": [
+      "Antes de ingresar a la rotonda, aunque vayas a tomar la tercera salida",
+      "Recién cuando ya hayas salido completamente de la rotonda",
+      "Solo si observas que otro vehículo pretende incorporarse a tu derecha",
+      "Tan pronto hayas pasado la salida inmediatamente anterior a la que utilizarás"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Dentro de una rotonda debes activar el señalizador derecho tan pronto superes la salida inmediatamente anterior a aquella por la que vas a salir.",
+    "manualPage": 94,
+    "manualExcerpt": "Cuando circules por la rotonda, señaliza a la derecha tan pronto hayas pasado la salida inmediatamente anterior a la que utilizarás."
+  },
+  {
+    "id": "cl-b-ai-c6-059",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "Según el manual, ¿qué significa conducir siempre a una velocidad «razonable y prudente»?",
+    "options": [
+      "No superar una velocidad que permita mantener el control del vehículo y detenerlo dentro del alcance de la vista ante cualquier imprevisto",
+      "Circular siempre al límite máximo legal permitido por la señalización para no entorpecer el flujo",
+      "Mantener una velocidad constante equivalente al promedio del resto de los vehículos de la vía",
+      "Circular siempre a la mitad del límite máximo establecido en zonas urbanas y rurales"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Una velocidad razonable y prudente es aquella nunca superior a la que permite mantener el control del vehículo y detenerlo dentro de una distancia al alcance de la vista ante cualquier obstáculo o imprevisto.",
+    "manualPage": 96,
+    "manualExcerpt": "Dicha velocidad debe ser siempre razonable y prudente, esto es, nunca superior a la que puedes mantener el control de tu vehículo y detenerlo dentro de una distancia que esté al alcance de tu vista, ante cualquier obstáculo o imprevisto."
+  },
+  {
+    "id": "cl-b-ai-c6-060",
+    "source": "generated",
+    "topic": "normas-circulacion",
+    "chapter": 6,
+    "prompt": "¿Bajo qué condición pueden las personas conductoras de ciclos, motocicletas o motonetas sobrepasar por la misma pista a otros vehículos para llegar a la línea de detención?",
+    "options": [
+      "A cualquier velocidad siempre que lo hagan exclusivamente por el costado izquierdo",
+      "A velocidad moderada y con precaución, siempre que los vehículos sobrepasados se encuentren detenidos",
+      "Mientras los vehículos circulen a menos de 30 km/h en vías urbanas de una sola pista",
+      "Nunca está permitido, ya que ningún vehículo puede sobrepasar dentro de la misma pista"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Ciclos, motocicletas y motonetas pueden sobrepasar por cualquiera de los costados dentro de la misma pista para alcanzar la línea de detención o línea de detención adelantada, a velocidad moderada y solo si los vehículos están detenidos.",
+    "manualPage": 103,
+    "manualExcerpt": "Esta maniobra deberá efectuarse a una velocidad moderada, tomando las precauciones necesarias, siempre que los vehículos sobrepasados se encuentren detenidos."
+  },
+  {
+    "id": "cl-b-ai-c7-061",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Al conducir de noche por una carretera, otro vehículo comienza a adelantarte. ¿Cómo debes manejar tus luces durante la maniobra?",
+    "options": [
+      "Mantener las luces altas tanto como sea posible y cambiar a luces bajas cuando el vehículo aparezca oblicuamente a tu izquierda",
+      "Apagar tus focos delanteros hasta que el vehículo termine de pasarte",
+      "Cambiar de inmediato a luces de estacionamiento para no encandilar a quien adelanta",
+      "Encender las luces de advertencia de peligro y mantener siempre luces bajas desde que el vehículo aparece por tu espejo"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual indica ayudar a quien te adelanta manteniendo las luces altas el mayor tiempo posible para iluminar la vía a ambos, y bajar las luces cuando el vehículo aparezca oblicuamente a tu izquierda para no encandilarlo.",
+    "manualPage": 112,
+    "manualExcerpt": "Cuando te adelanten, ayuda a quien lo está haciendo, conduciendo con luces altas tanto como sea posible, baja las luces cuando el vehículo aparezca oblicuamente a tu izquierda para evitar encandilar a la persona que lo conduce."
+  },
+  {
+    "id": "cl-b-ai-c7-062",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Al circular de noche, ¿qué indican las luces amarillas frontales ubicadas en ambos extremos de la parte superior de la carrocería de los vehículos de carga y de locomoción colectiva?",
+    "options": [
+      "Que el vehículo transporta carga peligrosa o inflamable",
+      "El ancho y la altura máxima del vehículo",
+      "Que el vehículo circula a velocidad reducida por desperfectos",
+      "Que el vehículo tiene prioridad de paso en intersecciones rurales"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Los vehículos de carga y locomoción colectiva llevan luces amarillas frontales en ambos extremos superiores de su carrocería para indicar su ancho y altura máxima en la oscuridad.",
+    "manualPage": 112,
+    "manualExcerpt": "Los vehículos de carga y de locomoción colectiva llevan, además, luces amarillas frontales en ambos extremos de la parte superior de la carrocería, que indican el ancho y altura máxima."
+  },
+  {
+    "id": "cl-b-ai-c7-063",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Con Licencia de Conducir Clase B, ¿qué condición de peso debe cumplirse al arrastrar un remolque ligero con tu automóvil?",
+    "options": [
+      "El remolque puede pesar hasta 2.000 kg sin importar el peso del conjunto",
+      "El peso total del conjunto puede llegar hasta los 4.500 kg si el remolque tiene frenos",
+      "Solo se permiten remolques de hasta 500 kg de peso bruto total",
+      "El peso del remolque no debe exceder la tara de la unidad motriz y el peso total del conjunto no debe superar los 3.500 kg"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Licencia Clase B autoriza conducir un automóvil con un remolque ligero cuyo peso no exceda la tara de la unidad motriz y siempre que el peso total no supere los 3.500 kilogramos.",
+    "manualPage": 114,
+    "manualExcerpt": "La Licencia de Conducir Clase B te permite conducir tu automóvil con un remolque ligero, cuyo peso no exceda la tara de unidad motriz, y siempre que el peso total no supere los 3.500 kilogramos."
+  },
+  {
+    "id": "cl-b-ai-c7-064",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "¿A partir de qué capacidad de carga es obligatorio que un remolque cuente con frenos propios?",
+    "options": [
+      "Cuando su capacidad de carga supera los 350 kilogramos",
+      "Cuando su capacidad de carga supera los 500 kilogramos",
+      "Cuando su capacidad de carga es superior a 750 kilogramos",
+      "Solo cuando su capacidad de carga supera los 1.500 kilogramos"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Los remolques con capacidad de carga superior a 750 kilogramos deben poseer frenos propios (como frenos de empuje o eléctricos), además de un freno de emergencia automático en caso de rotura del enganche.",
+    "manualPage": 115,
+    "manualExcerpt": "Cuando los remolques tienen capacidad de carga superior a 750 kilogramos, deben poseer frenos, siendo los frenos de empuje los más corrientes."
+  },
+  {
+    "id": "cl-b-ai-c7-065",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Al distribuir la carga en un remolque, ¿qué ocurre si la presión ejercida sobre la esfera (bola de arrastre) es demasiado grande?",
+    "options": [
+      "Se eleva la parte trasera del automóvil y se reduce el alcance de las luces",
+      "La parte trasera del automóvil baja, disminuye la presión en las ruedas delanteras y las luces bajas pueden cegar a quienes vienen en sentido contrario",
+      "El vehículo mejora su estabilidad en curvas y frena en menor distancia",
+      "Aumenta la presión de las ruedas delanteras y se mejora la visibilidad nocturna"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Un exceso de presión sobre la bola de arrastre hunde la parte trasera del auto, aligera el eje delantero y eleva el haz de las luces bajas, pudiendo encandilar al tránsito en sentido contrario.",
+    "manualPage": 115,
+    "manualExcerpt": "Si la presión sobre la esfera es demasiado grande, la parte trasera del automóvil se ve cargada hacia abajo. La presión de las ruedas delanteras disminuye y las luces bajas pueden cegar..."
+  },
+  {
+    "id": "cl-b-ai-c7-066",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Al circular por una autopista, ¿a qué distancias del inicio de una pista de desaceleración te avisan las balizas de acercamiento antes de una salida?",
+    "options": [
+      "A 500 m, 250 m y 50 m",
+      "A 400 m, 200 m y 50 m",
+      "A 300 m, 200 m y 100 m",
+      "A 150 m, 100 m y 50 m"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Las señales especiales denominadas balizas de acercamiento informan la distancia de 300 m, 200 m y 100 m hasta el inicio de la pista de desaceleración para abandonar una autopista.",
+    "manualPage": 118,
+    "manualExcerpt": "La distancia de 300 m, 200 m y 100 m al inicio de una pista de desaceleración para abandonar una autopista se informa con señales especiales."
+  },
+  {
+    "id": "cl-b-ai-c7-067",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Si se produce un atochamiento y tu vehículo queda detenido dentro de un túnel, ¿qué debes hacer además de encender las luces de emergencia y mantener distancia con el vehículo de adelante?",
+    "options": [
+      "Apagar el motor de tu vehículo",
+      "Encender las luces altas para que te vean desde atrás",
+      "Bajar todas las ventanas para renovar el aire del habitáculo",
+      "Descender del vehículo y caminar hacia la salida del túnel"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Ante un atochamiento en un túnel, debes encender de inmediato las luces de emergencia, mantener una distancia de seguridad y, si quedas detenido sin movimiento, apagar el motor.",
+    "manualPage": 119,
+    "manualExcerpt": "Enciende tus luces de emergencia inmediatamente y mantén una distancia de seguridad con el vehículo de adelante, aunque circules despacio o no estés en movimiento. En este último caso, recuerda apagar el motor de tu vehículo."
+  },
+  {
+    "id": "cl-b-ai-c7-068",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Si no tienes alternativa y debes atravesar una calzada anegada (tramo inundado), ¿cómo debes cruzar y qué debes hacer inmediatamente al salir del agua?",
+    "options": [
+      "Cruzar en marcha alta para pasar lo más rápido posible y luego acelerar a fondo para secar los neumáticos",
+      "Cruzar con el embrague presionado para evitar que el motor se apague y no tocar los frenos al salir",
+      "Circular lentamente en primera a velocidad constante y, al salir, comprobar y secar los frenos presionando suavemente el pedal",
+      "Detenerte a mitad del tramo inundado para verificar la profundidad antes de acelerar"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Un tramo inundado debe cruzarse lentamente en primera marcha y a velocidad constante; al salir, antes de retomar velocidad, hay que comprobar la eficacia de los frenos y secarlos presionando suavemente el pedal.",
+    "manualPage": 122,
+    "manualExcerpt": "Si no tienes alternativa y te ves en la obligación de pasar por un tramo inundado, circula lentamente en primera y a velocidad constante. Cuando salgas del agua... comprueba la eficacia de tus frenos presionando el pedal ligeramente."
+  },
+  {
+    "id": "cl-b-ai-c7-069",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "En días fríos y húmedos, ¿qué sectores de la vía tienden a congelarse primero y pueden ocultar hielo en la calzada?",
+    "options": [
+      "Los tramos rectos expuestos directamente al sol",
+      "Las zonas urbanas con alto flujo vehicular",
+      "Los cruces semaforizados y las pistas de aceleración",
+      "Los puentes y las zonas que reciben sombra de los árboles"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Las zonas cubiertas por sombra de árboles son las primeras en congelarse y las últimas en descongelarse, y la superficie de los puentes tiende a helarse mucho antes que el resto del camino.",
+    "manualPage": 124,
+    "manualExcerpt": "Las partes que reciben sombra son las primeras en congelarse y las últimas en descongelarse y secarse. Los puentes también pueden disimular partes heladas. Sus superficies tienden a congelarse mucho antes que el resto del camino."
+  },
+  {
+    "id": "cl-b-ai-c7-070",
+    "source": "generated",
+    "topic": "circunstancias-especiales",
+    "chapter": 7,
+    "prompt": "Al conducir con viento fuerte de costado, por ejemplo en un camino de montaña, ¿qué medida debes adoptar para mantener la estabilidad del vehículo?",
+    "options": [
+      "Aumentar la velocidad en una marcha alta para cruzar más rápido la zona de viento",
+      "Sujetar el volante suavemente y girar a favor de la dirección del viento para evitar resistencia",
+      "Pisar el embrague durante las ráfagas para que el vehículo no se desvíe",
+      "Reducir la velocidad utilizando una marcha más baja, sujetar el volante con firmeza y girarlo contra el viento"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Ante viento lateral fuerte se debe reducir la velocidad —usando una marcha más baja cuanto mayor sea el viento— y sujetar firmemente el volante girándolo contra el viento para corregir desviaciones.",
+    "manualPage": 125,
+    "manualExcerpt": "A mayor fuerza del viento, más baja debe ser la marcha. Así el peso del vehículo ayuda a que se afirme mejor. Corregir las desviaciones para corregir la trayectoria: Para ello, sujeta el volante con firmeza y gíralo contra el viento."
+  },
+  {
+    "id": "cl-b-ai-c8-071",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "Según el manual de conducción eficiente, ¿en cuánto puede incrementar el consumo de combustible en carretera llevar un portaequipajes o bultos en el techo debido a la resistencia aerodinámica?",
+    "options": [
+      "Alrededor de un 3%",
+      "Entre un 5% y un 8%",
+      "Por sobre un 20%",
+      "No afecta el consumo si se mantiene la velocidad constante"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Los portaequipajes y bultos en el techo aumentan la resistencia aerodinámica, especialmente a altas velocidades, pudiendo incrementar el consumo de combustible por sobre un 20% en carretera.",
+    "manualPage": 129,
+    "manualExcerpt": "Si tienes un portaequipajes o bulto en el techo, el consumo se puede incrementar por sobre un 20% en carretera."
+  },
+  {
+    "id": "cl-b-ai-c8-072",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "¿En cuánto se estima que puede aumentar el consumo de combustible cuando la presión de los neumáticos está 5 PSI por debajo del nivel óptimo?",
+    "options": [
+      "En un 0,5%",
+      "En un 3%",
+      "En un 10%",
+      "En un 15%"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Circular con neumáticos desinflados exige mayor esfuerzo para desplazar el vehículo; una reducción de 5 PSI bajo el nivel óptimo puede incrementar el consumo en un 3%.",
+    "manualPage": 129,
+    "manualExcerpt": "Se estima que una reducción en 5 PSI del nivel óptimo de aire en los neumáticos puede incrementar el consumo de combustible en un 3%."
+  },
+  {
+    "id": "cl-b-ai-c8-073",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "Además de antes de iniciar un viaje largo, ¿con qué frecuencia mínima se recomienda revisar la presión de aire de los neumáticos si no se sigue otra pauta del fabricante?",
+    "options": [
+      "Al menos cada dos semanas",
+      "Una vez cada dos meses",
+      "Una vez cada seis meses",
+      "Solo una vez al año antes de la revisión técnica"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual recomienda controlar la presión de los neumáticos según la frecuencia del fabricante o al menos cada dos semanas, además de hacerlo antes de viajes largos.",
+    "manualPage": 129,
+    "manualExcerpt": "Es necesario revisar la presión de tus neumáticos regularmente, en la frecuencia descrita por el fabricante en el manual del vehículo, o al menos cada dos semanas."
+  },
+  {
+    "id": "cl-b-ai-c8-074",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "¿Cómo afecta un filtro de aire sucio al rendimiento de combustible de tu vehículo?",
+    "options": [
+      "No influye en el consumo, solo aumenta el ruido del motor",
+      "Mejora el rendimiento al restringir el paso de aire frío al motor",
+      "Reduce el consumo en un 3% al disminuir las revoluciones del motor",
+      "Puede perjudicar el rendimiento en un 1,5%, al impedir aprovechar completamente el combustible en la combustión"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Un filtro de aire sucio impide lograr la proporción óptima de aire y combustible en la combustión, lo que puede perjudicar el rendimiento en un 1,5%.",
+    "manualPage": 130,
+    "manualExcerpt": "Un filtro de aire sucio puede llegar a perjudicar en un 1,5% el rendimiento, pues al no haber suficiente aire disponible, o bien al estar contaminado, el combustible no se logra utilizar en un 100%."
+  },
+  {
+    "id": "cl-b-ai-c8-075",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "Al encender el motor de un vehículo moderno para lograr una conducción eficiente, ¿qué debes hacer con el pedal del acelerador?",
+    "options": [
+      "No pisar el acelerador, ya que el sistema electrónico regula la partida y la inyección de combustible",
+      "Pisarlo suavemente hasta la mitad mientras giras la llave",
+      "Bombearlo dos o tres veces antes de dar arranque",
+      "Mantenerlo presionado a fondo durante los primeros segundos para calentar el motor"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Los vehículos modernos cuentan con un sistema electrónico que regula automáticamente la partida e inyección de combustible, por lo que pisar el acelerador al encender el motor solo aumenta el consumo.",
+    "manualPage": 130,
+    "manualExcerpt": "Cuando enciendas el motor, prefiere no pisar el acelerador, pues tal acción sólo provoca un incremento en el consumo. Los vehículos modernos están provistos de un sistema electrónico que permite regular la partida e inyección..."
+  },
+  {
+    "id": "cl-b-ai-c8-076",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "En un vehículo con caja de cambios manual que circula a 70 km/h en terreno plano, ¿qué marcha conviene preferir para obtener un mejor rendimiento de combustible?",
+    "options": [
+      "La marcha más baja posible (3ª), porque entrega mayor potencia",
+      "La marcha más alta adecuada (5ª en lugar de 4ª), porque el motor trabaja a menores revoluciones por minuto",
+      "Alternar constantemente entre 4ª y 5ª para refrigerar la transmisión",
+      "Pasar a neutro cada vez que se alcance esa velocidad"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Mantener marchas más altas permite que el motor trabaje en rangos más bajos de RPM; por ejemplo, a 70 km/h es preferible circular en 5ª en vez de 4ª para lograr mayor rendimiento.",
+    "manualPage": 131,
+    "manualExcerpt": "Por ejemplo, para andar a 70 km/h, aunque puede hacerse en 4ª o en 5ª, prefiere la marcha más alta (en este caso, la 5ª), donde se alcanza el mayor rendimiento."
+  },
+  {
+    "id": "cl-b-ai-c8-077",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "En un vehículo con caja de cambios automática, ¿qué efecto produce presionar el acelerador a fondo de manera habitual?",
+    "options": [
+      "El vehículo selecciona marchas más altas para ahorrar combustible",
+      "No tiene efecto en el consumo porque la caja automática mantiene siempre las mismas revoluciones",
+      "El vehículo puede seleccionar marchas más bajas para incrementar la potencia, aumentando el consumo de combustible",
+      "El motor desconecta la transmisión para evitar exigir el sistema"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Si evitas acelerar a fondo, la caja automática selecciona por lo general la marcha más alta posible; en cambio, pisar el acelerador a fondo hace que baje de marcha para entregar más potencia, elevando el consumo.",
+    "manualPage": 131,
+    "manualExcerpt": "Por el contrario, si te acostumbras a presionar el acelerador a fondo, el vehículo puede seleccionar marchas más bajas para incrementar la potencia, lo que finalmente aumenta el consumo."
+  },
+  {
+    "id": "cl-b-ai-c8-078",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "Cuando te aproximas a un semáforo en rojo y reduces la velocidad soltando el acelerador pero manteniendo un cambio puesto (sin pisar el embrague ni pasar a neutro), ¿qué ocurre con el combustible?",
+    "options": [
+      "Aumenta el consumo porque el motor sigue conectado a las ruedas",
+      "El consumo es exactamente igual que al circular en neutro",
+      "Se inyecta combustible adicional para evitar que se detenga el motor",
+      "Se corta la inyección de combustible, reduciendo el consumo y aumentando la capacidad de frenado"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Desacelerar manteniendo un cambio puesto sin pisar el embrague ni pasar a neutro corta la inyección de combustible y además incrementa la capacidad de frenado del vehículo.",
+    "manualPage": 132,
+    "manualExcerpt": "El reducir la velocidad manteniendo un cambio puesto corta la inyección de combustible, por lo que tu consumo final en el viaje será menor si lo adoptas como práctica."
+  },
+  {
+    "id": "cl-b-ai-c8-079",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "Como regla general de conducción eficiente, ¿a partir de cuánto tiempo de detención prolongada resulta más económico apagar el motor del vehículo?",
+    "options": [
+      "A partir de 15 segundos de detención",
+      "En cualquier detención mayor a 1 minuto",
+      "Solo si la detención supera los 5 minutos",
+      "Nunca conviene apagar el motor porque volver a encenderlo siempre gasta más combustible"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En detenciones superiores a un minuto (como ante un banderero o un siniestro) es más económico apagar el motor; en cambio, en un semáforo en rojo —que suele durar menos de un minuto— no conviene apagarlo.",
+    "manualPage": 133,
+    "manualExcerpt": "Como regla general, en cualquier detención mayor a un minuto, es más económico apagar el motor y volverlo a encender después."
+  },
+  {
+    "id": "cl-b-ai-c8-080",
+    "source": "generated",
+    "topic": "conduccion-eficiente",
+    "chapter": 8,
+    "prompt": "Durante un adelantamiento o una situación de emergencia, ¿cómo debes aplicar los principios de la conducción eficiente?",
+    "options": [
+      "Debe primar la seguridad por sobre la economía, pudiendo obviarse algunos consejos de conducción eficiente para no arriesgar la seguridad",
+      "Priorizar siempre las marchas altas y no superar bajas revoluciones aunque la maniobra tarde más",
+      "Apagar el aire acondicionado y evitar acelerar con firmeza en toda circunstancia",
+      "Aplicar estrictamente todas las técnicas de ahorro sin excepciones"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En adelantamientos y emergencias la seguridad siempre está por encima del ahorro de combustible, por lo que pueden dejarse de lado consejos de conducción eficiente para evitar riesgos.",
+    "manualPage": 133,
+    "manualExcerpt": "En estas situaciones debe primar la seguridad por sobre la economía, es decir, se pueden obviar algunos consejos de Conducción Eficiente para evitar que se ponga en riesgo la seguridad en el viaje."
+  },
+  {
+    "id": "cl-b-ai-c9-081",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "Al prestar primeros auxilios a una persona lesionada en un siniestro de tránsito según el orden jerárquico XABCDE, ¿qué acción corresponde a la primera etapa (X)?",
+    "options": [
+      "Controlar las hemorragias graves mediante presión directa y firme con un paño limpio (o torniquete en extremidades si no cede)",
+      "Abrir la vía aérea mediante la maniobra frente-mentón",
+      "Evaluar el nivel de conciencia de la persona lesionada",
+      "Retirar la ropa de la víctima para buscar lesiones ocultas"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En el protocolo XABCDE, la letra X corresponde en primer lugar al control de hemorragias graves aplicando presión directa y firme sobre la herida (o un torniquete en extremidades si no se logra contener).",
+    "manualPage": 137,
+    "manualExcerpt": "X: Control de hemorragias graves En caso de observar que por alguna de las heridas de la persona sale gran cantidad de sangre, utilizando un material limpio, como un paño, realiza presión directa y firme sobre la herida."
+  },
+  {
+    "id": "cl-b-ai-c9-082",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "Si presencias un siniestro en el que está involucrado un camión que transporta cargas peligrosas, ¿dónde debes ubicarte respecto del viento?",
+    "options": [
+      "Lo más cerca posible del camión para identificar la carga, sin importar el viento",
+      "A favor del viento, recibiendo el aire que pasa desde el camión hacia ti",
+      "A una distancia prudente y en una ubicación tal que el viento no corra desde el camión hacia ti",
+      "Debajo de la carrocería o a un costado del camión para protegerte del tráfico"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Ante un siniestro con cargas peligrosas debes extremar la cautela, mantenerte a distancia prudente en un punto donde el viento no sople desde el camión hacia ti y evitar llamas o fumar.",
+    "manualPage": 138,
+    "manualExcerpt": "Mantente a una distancia prudente de él y en una ubicación tal que el viento no corra desde el vehículo involucrado hacia ti; no enciendas alguna llama ni fumes, ni permitas que las demás personas lo hagan y ayuda a advertir el peligro."
+  },
+  {
+    "id": "cl-b-ai-c9-083",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "¿Qué obligación establece la Ley Patente Cero Días respecto de todo vehículo motorizado nuevo que se comercialice en Chile?",
+    "options": [
+      "Permite circular sin placa patente hasta por 5 días hábiles usando solo la factura de compra",
+      "Obliga a los comercializadores a entregar el vehículo nuevo con sus Placas Patentes Únicas instaladas",
+      "Exime a los vehículos nuevos del pago de permiso de circulación durante el primer año",
+      "Obliga al comprador a fabricar una patente provisoria de papel antes de retirar el vehículo"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Ley Patente Cero Días (vigente desde febrero de 2023) exige que todo vehículo motorizado nuevo comercializado en el país sea entregado por el comercializador con sus Placas Patentes Únicas instaladas.",
+    "manualPage": 139,
+    "manualExcerpt": "La Ley Patente Cero Días, vigente desde febrero del año 2023, obliga que todo vehículo motorizado nuevo que se comercialice en el país deberá entregarse por parte de los comercializadores con sus Placas Patentes Únicas instaladas."
+  },
+  {
+    "id": "cl-b-ai-c9-084",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "En el caso de vehículos nuevos, ¿qué acredita el Certificado de Homologación Individual emitido por el Ministerio de Transportes y Telecomunicaciones (a través del 3CV)?",
+    "options": [
+      "Que el vehículo cuenta con cobertura del Seguro Obligatorio de Accidentes Personales (SOAP)",
+      "Que la persona conductora aprobó el curso en una Escuela de Conductores",
+      "Que el vehículo cumple con las normas de emisiones y seguridad vigentes en el país",
+      "Que el vehículo está inscrito libre de embargos en el Registro Civil"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El Certificado de Homologación Individual, emitido por el MTT a través del Centro de Control y Certificación Vehicular (3CV), acredita que un vehículo nuevo cumple las normas de emisiones y seguridad vigentes.",
+    "manualPage": 140,
+    "manualExcerpt": "En caso de vehículos nuevos, estos deben contar con su Certificado de Homologación Individual... en el que se acredita que el vehículo cumple con las normas de emisiones y seguridad vigentes en el país."
+  },
+  {
+    "id": "cl-b-ai-c9-085",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "Según la Ley No Chat, ¿está permitido manipular el teléfono celular con una mano mientras esperas detenido en una luz roja del semáforo o en un taco?",
+    "options": [
+      "Sí, siempre que el vehículo esté completamente detenido y con el freno pisado",
+      "Sí, pero solo para responder mensajes breves o cambiar la ruta del GPS",
+      "Sí, siempre que se sostenga el teléfono apoyado sobre las piernas o en la muñeca",
+      "No, está prohibido manipularlo con una o ambas manos incluso estando detenido en una luz roja, en un taco o en una señal PARE"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "La Ley No Chat prohíbe operar con una o ambas manos un celular o dispositivo digital no incorporado de fábrica incluso mientras se espera en una luz roja, en un taco o ante una señal PARE.",
+    "manualPage": 141,
+    "manualExcerpt": "No se puede manipular, esto es, operar con una o ambas manos, un celular o uno de los artefactos mencionados, incluso en los momentos en los que la persona que conduce está esperando en una luz roja, en un taco, en una señal “PARE”, etc."
+  },
+  {
+    "id": "cl-b-ai-c9-086",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "Sin considerar reincidencia ni siniestros con personas lesionadas o fallecidas, ¿cuál es el período de suspensión de la Licencia de Conducir por conducir bajo la influencia del alcohol?",
+    "options": [
+      "Entre 5 y 45 días",
+      "3 meses",
+      "6 meses",
+      "2 años"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Conducir bajo la influencia del alcohol conlleva una suspensión base de 3 meses de la Licencia de Conducir, plazo que aumenta en caso de reincidencia o siniestro con lesionados o fallecidos.",
+    "manualPage": 142,
+    "manualExcerpt": "Conducción bajo la influencia del alcohol. Suspensión de licencia: 3 meses*."
+  },
+  {
+    "id": "cl-b-ai-c9-087",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "De acuerdo con la Ley de Tránsito, ¿cómo se clasifica la infracción de exceder entre 20 y 60 kilómetros por hora el límite de velocidad máxima?",
+    "options": [
+      "Infracción leve",
+      "Infracción menos grave",
+      "Infracción grave",
+      "Infracción gravísima"
+    ],
+    "correctIndices": [
+      3
+    ],
+    "multiSelect": false,
+    "doublePoints": true,
+    "image": null,
+    "explanation": "Exceder el límite máximo de velocidad entre 20 y 60 km/h está tipificado en la Ley de Tránsito como una infracción o contravención gravísima.",
+    "manualPage": 143,
+    "manualExcerpt": "Son infracciones o contravenciones gravísimas, las siguientes: ... Exceder entre 20 y 60 kilómetros por hora el límite de velocidad máxima."
+  },
+  {
+    "id": "cl-b-ai-c9-088",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "Según la Ley de Tránsito, ¿cómo se clasifica conducir un vehículo sin la placa patente única grabada de forma permanente en sus vidrios y espejos laterales?",
+    "options": [
+      "Infracción leve",
+      "Infracción menos grave",
+      "Infracción grave",
+      "No constituye infracción si el vehículo porta sus placas metálicas"
+    ],
+    "correctIndices": [
+      2
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "El manual clasifica como infracción grave conducir un vehículo sin la placa patente única grabada de forma permanente en sus vidrios y espejos laterales.",
+    "manualPage": 144,
+    "manualExcerpt": "Conducir un vehículo sin la placa patente única grabada, de forma permanente, en sus vidrios y espejos laterales."
+  },
+  {
+    "id": "cl-b-ai-c9-089",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "Al realizar una frenada fuerte de emergencia en un vehículo que NO cuenta con sistema de frenos ABS, ¿qué debes hacer si las ruedas se bloquean?",
+    "options": [
+      "Reducir ligeramente la presión sobre el pedal hasta que las ruedas dejen de patinar y recuperen la adherencia",
+      "Mantener la máxima presión sobre el pedal hasta que el vehículo se detenga por completo",
+      "Soltar el volante y accionar de golpe el freno de mano",
+      "Pisar el acelerador brevemente para destrabar las ruedas"
+    ],
+    "correctIndices": [
+      0
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "En vehículos sin ABS debes pisar enérgicamente el freno reduciendo la fuerza de forma progresiva; si las ruedas se bloquean, reduce ligeramente la presión del pedal hasta recuperar la adherencia.",
+    "manualPage": 145,
+    "manualExcerpt": "Si las ruedas se bloquean, debes reducir ligeramente la presión sobre el pedal, hasta que las ruedas dejen de patinar y recuperes la adherencia de tus neumáticos al pavimento."
+  },
+  {
+    "id": "cl-b-ai-c9-090",
+    "source": "generated",
+    "topic": "informaciones-importantes",
+    "chapter": 9,
+    "prompt": "En el proceso de obtención de la Licencia de Conducir, si repruebas por primera vez el examen teórico o el práctico, ¿cuál es el plazo máximo para repetirlo dentro del mismo proceso?",
+    "options": [
+      "Un plazo no superior a 10 días hábiles desde la primera reprobación",
+      "Un plazo no superior a 25 días hábiles desde la primera reprobación",
+      "Un plazo de 30 días hábiles contados desde el inicio del trámite",
+      "Un plazo máximo de 6 meses desde la primera reprobación"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "multiSelect": false,
+    "doublePoints": false,
+    "image": null,
+    "explanation": "Cada proceso otorga dos oportunidades por examen teórico y práctico; en caso de reprobar la primera vez, puedes repetir el examen en un plazo no superior a 25 días hábiles desde la primera reprobación.",
+    "manualPage": 169,
+    "manualExcerpt": "Los plazos para repetir los exámenes son: Exámenes teóricos, en un plazo no superior a 25 días hábiles desde la primera reprobación. Exámenes prácticos, en un plazo no superior a 25 días hábiles desde la primera reprobación."
   }
 ]

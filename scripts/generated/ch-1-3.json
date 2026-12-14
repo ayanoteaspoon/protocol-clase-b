@@ -1,0 +1,512 @@
+[
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "En Chile, ¿qué lugar ocupan los siniestros de tránsito entre las causas de muerte de la población joven de entre 15 y 29 años?",
+    "options": [
+      "La primera causa de muerte, por sobre cualquier otra",
+      "La segunda causa de muerte, después de los suicidios",
+      "La tercera causa de muerte, después de enfermedades cardiovasculares y cáncer",
+      "La cuarta causa de muerte, con incidencia menor al 5%"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Según el manual, en Chile los siniestros de tránsito son la primera causa de muerte en la población infantil (1 a 14 años) y la segunda causa de muerte en la población joven (15 a 29 años), después de los suicidios.",
+    "manualPage": 6,
+    "manualExcerpt": "En la población infantil, entre 1 a 14 años, representa la primera causa de muerte y en la población joven, entre 15 y 29 años, la segunda causa de muerte después de los suicidios."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "¿Cómo califica la Organización Mundial de la Salud (OMS) la situación de las personas involucradas en siniestros de tránsito en todo el mundo?",
+    "options": [
+      "Como un problema prioritario de salud pública",
+      "Como un fenómeno meramente estadístico propio del crecimiento urbano",
+      "Como una situación secundaria frente a las enfermedades respiratorias",
+      "Como un asunto exclusivamente de infraestructura vial"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Debido a que más de 3.000 personas mueren cada día en el mundo y son la primera causa de muerte en jóvenes a nivel global, la OMS califica los siniestros de tránsito como un problema prioritario de salud pública.",
+    "manualPage": 6,
+    "manualExcerpt": "organizaciones internacionales, como la Organización Mundial de la Salud (OMS), califican la situación de las personas involucradas en siniestros de tránsito como un problema prioritario de salud pública en todo el mundo."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según los estudios citados en el manual, ¿cuántas personas cercanas (familiares, amigos, etc.) sufren dolor en promedio por cada persona fallecida en un siniestro de tránsito?",
+    "options": [
+      "Alrededor de 10 personas cercanas",
+      "Alrededor de 25 personas cercanas",
+      "Unas 100 personas cercanas",
+      "Más de 500 personas cercanas"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El manual señala que, además de la pérdida de la vida, existen estudios que indican que en promedio unas 100 personas cercanas a cada fallecido sufren dolor por el siniestro.",
+    "manualPage": 7,
+    "manualExcerpt": "sí existen estudios que indican que, en promedio, por cada persona fallecida, unas 100 cercanas a ellas sufren dolor (familiares, amigos, etc.)."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según la clasificación de los costos de los siniestros de tránsito del manual, ¿a qué categoría pertenecen la labor de policía y bomberos, la gestión de seguros y los gastos legales?",
+    "options": [
+      "Costos materiales",
+      "Costos de salud",
+      "Costos humanos",
+      "Costos administrativos"
+    ],
+    "correctIndices": [3],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "En el cuadro de costos de los siniestros de tránsito, la intervención de policía y bomberos, la gestión de seguros y los gastos legales (jueces, abogados, etc.) se clasifican dentro de los costos administrativos.",
+    "manualPage": 7,
+    "manualExcerpt": "Costos administrativos ... Policía y bomberos. Gestión de seguros. Legales: Jueces, abogados, etc."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "De acuerdo con las estadísticas del manual para Chile, ¿cuántas personas mueren diariamente en promedio en las vías públicas por siniestros de tránsito?",
+    "options": [
+      "Entre 4 y 5 personas al día",
+      "Entre 1 y 2 personas al día",
+      "Entre 10 y 12 personas al día",
+      "Más de 20 personas al día"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "En Chile fallecen aproximadamente 1.600 personas al año a causa de siniestros de tránsito, lo que equivale a entre 4 y 5 personas fallecidas cada día en las vías públicas.",
+    "manualPage": 8,
+    "manualExcerpt": "Anualmente en Chile se registran más de 82.000 siniestros. Como consecuencia de éstos fallecen aproximadamente 1.600 personas, lo que significa que diariamente mueren entre 4 y 5 personas en las vías públicas."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Aunque la mayor cantidad de siniestros ocurre en zonas urbanas, ¿dónde se registra la mayor parte de las personas fallecidas por siniestros de tránsito en Chile?",
+    "options": [
+      "En calles residenciales con velocidad reducida",
+      "En vías interurbanas o no urbanas (carreteras y autopistas fuera de áreas urbanas)",
+      "En estacionamientos y vías de acceso a centros comerciales",
+      "En intersecciones urbanas reguladas por semáforo"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Aunque cerca del 80% de los siniestros ocurre en áreas urbanas, la mayor parte de las personas fallecidas (63%) se registra en vías interurbanas o no urbanas, donde las velocidades de circulación son mayores.",
+    "manualPage": 8,
+    "manualExcerpt": "Si bien la mayor cantidad de personas fallecidas en siniestros se registra en carreteras y autopistas fuera de áreas urbanas, la mayor cantidad de siniestros, aproximadamente un 80%, se produce en vías o áreas urbanas"
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Dentro de las vías o áreas urbanas en Chile, ¿en qué lugar se concentra la mayoría de los siniestros de tránsito?",
+    "options": [
+      "En los estacionamientos subterráneos",
+      "En las salidas de autopistas concesionadas",
+      "En los cruces de calles o intersecciones",
+      "En los tramos rectos con escasa señalización"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El manual indica que aproximadamente el 80% de los siniestros ocurre en vías o áreas urbanas, y de estos, la mayoría se registra en los cruces de calles o intersecciones.",
+    "manualPage": 8,
+    "manualExcerpt": "la mayor cantidad de siniestros, aproximadamente un 80%, se produce en vías o áreas urbanas; de éstos, la mayoría se registra en los cruces de calles o intersecciones."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según el manual, ¿en cuánto aumenta la probabilidad de que un peatón muera atropellado cuando la velocidad del vehículo sube de 30 a 50 km/h?",
+    "options": [
+      "Se duplica",
+      "Se triplica",
+      "Se multiplica por cinco",
+      "Se multiplica por ocho"
+    ],
+    "correctIndices": [3],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El riesgo de muerte para un peatón crece drásticamente con la velocidad: la probabilidad de fallecer atropellado se multiplica por ocho cuando la velocidad aumenta de 30 a 50 km/h.",
+    "manualPage": 8,
+    "manualExcerpt": "La probabilidad de que un peatón muera atropellado se multiplica por ocho cuando la velocidad del vehículo sube de 30 a 50 km/h."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "De acuerdo con las estadísticas del manual, ¿qué porcentaje aproximado del total de personas conductoras fallecidas en siniestros de tránsito corresponde a jóvenes de entre 18 y 29 años?",
+    "options": [
+      "Aproximadamente el 10%",
+      "Aproximadamente el 29%",
+      "Aproximadamente el 55%",
+      "Aproximadamente el 79%"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Las estadísticas muestran que la falla humana involucra mayormente a jóvenes de entre 18 y 29 años, quienes representan aproximadamente el 29% del total de personas conductoras fallecidas en siniestros de tránsito.",
+    "manualPage": 8,
+    "manualExcerpt": "involucrando mayormente a jóvenes, entre 18 y 29 años. Éstos representan aproximadamente el 29% del total de las personas conductoras fallecidas en siniestros de tránsito en los últimos años."
+  },
+  {
+    "topic": "siniestros-transito",
+    "chapter": 1,
+    "prompt": "Según los principios fundamentales del enfoque de Sistema Seguro, ¿qué debe suceder si uno de los componentes del sistema de tránsito falla?",
+    "options": [
+      "Las otras partes del sistema deben estar fortalecidas para continuar protegiendo a las personas involucradas",
+      "La persona conductora asume de forma exclusiva todas las consecuencias del impacto",
+      "Se debe suspender la circulación en la vía hasta rediseñar el trazado completo",
+      "Solo los vehículos con sistemas electrónicos avanzados pueden evitar lesiones graves"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Uno de los principios no transables del Sistema Seguro establece que todos los componentes del sistema deben estar fortalecidos para que, si uno falla, las otras partes sigan protegiendo a las personas.",
+    "manualPage": 9,
+    "manualExcerpt": "Todos los componentes del sistema deben estar fortalecidos y si uno falla, las otras partes continúan protegiendo a las personas involucradas."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "En el panel de instrumentos de un vehículo, ¿qué información entrega el odómetro?",
+    "options": [
+      "La velocidad instantánea del vehículo en kilómetros por hora",
+      "La velocidad del motor en revoluciones por minuto",
+      "La distancia total o parcial recorrida por el vehículo",
+      "La temperatura del líquido refrigerante del motor"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El odómetro indica la distancia total o parcial recorrida por el vehículo, a diferencia del velocímetro (rapidez instantánea) y del tacómetro (revoluciones del motor por minuto).",
+    "manualPage": 11,
+    "manualExcerpt": "Odómetro: Indica la distancia total o parcial recorrida por el vehículo."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Si al accionar los intermitentes observas que su luz de control en el panel de instrumentos destella más rápido de lo habitual, ¿qué indica probablemente?",
+    "options": [
+      "Que la batería tiene exceso de carga eléctrica",
+      "Que una ampolleta de los intermitentes se ha quemado",
+      "Que el alternador está girando a demasiadas revoluciones",
+      "Que las luces de estacionamiento están encendidas al mismo tiempo"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El manual advierte que si una luz no enciende o si el indicador de los intermitentes parpadea más rápido de lo normal, es probable que una ampolleta se haya quemado.",
+    "manualPage": 12,
+    "manualExcerpt": "En el caso de las ampolletas, si alguna no enciende o si la luz de control de los intermitentes destella en forma más rápida que lo habitual, es probable que una ampolleta se haya quemado."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Cuáles son los primeros síntomas de intoxicación por monóxido de carbono dentro del vehículo y qué acción inmediata debes tomar?",
+    "options": [
+      "Fiebre alta y tos seca; encender el aire acondicionado al máximo",
+      "Visión borrosa y calambres; aumentar la velocidad para ventilar el motor",
+      "Zumbido en los oídos y sed intensa; continuar conduciendo con las ventanas cerradas",
+      "Dolor de cabeza y vómitos; salir del vehículo y respirar aire fresco"
+    ],
+    "correctIndices": [3],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El monóxido de carbono es venenoso, incoloro e inoloro; sus primeros síntomas de intoxicación son dolor de cabeza y vómitos, ante los cuales se debe salir de inmediato del vehículo y respirar aire fresco.",
+    "manualPage": 14,
+    "manualExcerpt": "Los primeros síntomas de intoxicación con monóxido de carbono, son el dolor de cabeza y los vómitos. A la menor señal de intoxicación, sal del vehículo y respira aire fresco."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿En qué condición funciona el sistema de servofrenos que aumenta considerablemente la fuerza de frenado del vehículo?",
+    "options": [
+      "Solo con el motor en marcha",
+      "Tanto con el motor encendido como apagado, mientras la batería tenga carga",
+      "Únicamente cuando se circula a más de 50 km/h",
+      "Solo cuando está activado el freno de estacionamiento"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El sistema de servofrenos funciona únicamente con el motor en marcha, por lo que se debe extremar el cuidado al ser remolcado o si el motor se detiene en una bajada.",
+    "manualPage": 16,
+    "manualExcerpt": "Muchos automóviles poseen un sistema de servofrenos, que aumenta considerablemente la fuerza de frenado. Esta tecnología funciona sólo con el motor en marcha."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Al revisar el nivel del líquido de frenos de tu vehículo notas que ha disminuido. ¿Qué indica esta situación según el manual?",
+    "options": [
+      "Es un desgaste normal por el uso diario y basta con rellenarlo sin revisar nada más",
+      "Significa únicamente que las luces de freno están desconectadas",
+      "Indica que existe algún defecto mecánico, ya que el líquido de frenos no se consume",
+      "Ocurre normalmente cada vez que se lava el vehículo o se circula bajo lluvia"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El líquido de frenos no se consume con el funcionamiento normal del vehículo; por lo tanto, si su nivel baja es señal de algún defecto mecánico o fuga que puede provocar un siniestro.",
+    "manualPage": 17,
+    "manualExcerpt": "El nivel del líquido de frenos periódicamente, según las indicaciones del fabricante. Este no se consume, por lo tanto, si disminuye es porque hay algún defecto mecánico."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Qué indica un desgaste notorio en la zona central de la banda de rodamiento de los neumáticos?",
+    "options": [
+      "Que los neumáticos se han utilizado con una presión de aire inferior a la recomendada",
+      "Que los neumáticos se han utilizado con exceso de presión de aire",
+      "Que el vehículo ha circulado principalmente por caminos de ripio",
+      "Que las pastillas de freno están desgastadas de forma pareja"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El desgaste notorio en el centro de la banda de rodamiento indica exceso de aire, mientras que el desgaste solo en los extremos señala una presión inferior a la recomendada por el fabricante.",
+    "manualPage": 19,
+    "manualExcerpt": "Un desgaste notorio en la zona central de la banda de rodamiento significa que los neumáticos se han usado con exceso de aire, mientras que un desgaste sólo en los extremos de la banda indica que se han usado con menor presión..."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Si mientras conduces se revienta un neumático trasero, ¿cómo debes actuar con el volante según el manual?",
+    "options": [
+      "Girar el volante hacia el lado opuesto al que se desvía la cola del vehículo y frenar a fondo",
+      "Soltar el volante para que el vehículo recupere su trayectoria solo",
+      "Acelerar bruscamente manteniendo el volante completamente recto",
+      "Girar el volante hacia el lado en que se desvía la cola del vehículo y detenerse lentamente al costado de la vía"
+    ],
+    "correctIndices": [3],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Ante el reventón de un neumático trasero debes girar el volante hacia el mismo lado hacia el que se desvía la cola del vehículo y detenerte lentamente al costado de la vía.",
+    "manualPage": 19,
+    "manualExcerpt": "Si al ir conduciendo se revienta un neumático trasero, debes girar el volante hacia el lado en que se desvía la cola del vehículo. ... En ambos casos, debes detenerte lentamente al costado de la vía."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Dónde debe colocarse correctamente la banda abdominal del cinturón de seguridad, incluso en el caso de una persona embarazada?",
+    "options": [
+      "Sobre los huesos de la cadera, siempre por debajo del abdomen",
+      "Directamente sobre la zona media del abdomen para mayor sujeción",
+      "A la altura de la cintura, por encima del ombligo",
+      "Holgada sobre los muslos sin ceñirla al cuerpo"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": true,
+    "explanation": "La banda abdominal debe apoyarse sobre los huesos de la cadera y siempre por debajo del abdomen —también durante el embarazo—, pues colocarla sobre el abdomen puede causar graves lesiones internas.",
+    "manualPage": 27,
+    "manualExcerpt": "La banda abdominal debe colocarse sobre los huesos de la cadera, siempre por debajo del abdomen, incluso en el caso de una persona embarazada. Si se coloca sobre el abdomen, puede provocar graves lesiones internas durante el siniestro."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "¿Qué es el «efecto submarino» y qué práctica ayuda a prevenirlo al conducir?",
+    "options": [
+      "Es la pérdida de agarre de los neumáticos sobre agua; se previene reduciendo la presión de aire",
+      "Es el deslizamiento de la persona por debajo de la banda abdominal durante un siniestro; se previene con postura adecuada, sin almohadones ni toallas y con el cinturón bien tensado y ubicado",
+      "Es el bloqueo de las ruedas al frenar bruscamente; se previene usando únicamente el freno de estacionamiento",
+      "Es el golpe violento del cuello hacia atrás en un choque por alcance; se previene reclinando el asiento al máximo"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": true,
+    "explanation": "El efecto submarino ocurre cuando el ocupante se desliza por debajo de la banda abdominal en un siniestro; se evita no reclinando en exceso el asiento, sin poner toallas o almohadones y manteniendo el cinturón bien tensado y colocado.",
+    "manualPage": 28,
+    "manualExcerpt": "El uso adecuado del cinturón de seguridad evita el llamado efecto submarino, el cual se produce cuando la persona, durante el siniestro, se desliza por debajo de la banda abdominal."
+  },
+  {
+    "topic": "principios-conduccion",
+    "chapter": 2,
+    "prompt": "Para prevenir eficazmente el efecto latigazo y lesiones cervicales, ¿a qué altura y distancia máxima respecto de la cabeza debe regularse el apoya cabezas?",
+    "options": [
+      "A la altura de la nuca, con una separación de entre 8 y 10 cm",
+      "Por debajo de las orejas, sin importar la distancia a la cabeza",
+      "Con su borde superior entre el límite superior de la cabeza y la altura de los ojos, y a una separación nunca superior a 4 cm",
+      "Al menos 10 cm por encima de la cabeza y separado a 6 cm"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El apoya cabezas debe quedar detrás de la cabeza, con su borde superior situado entre el límite superior de la cabeza y la altura de los ojos, y con la mínima separación posible, nunca superior a 4 cm.",
+    "manualPage": 31,
+    "manualExcerpt": "El borde superior del apoya cabezas debe quedar situado entre el límite superior de la cabeza y la altura de los ojos. ... La separación entre la cabeza y el apoya cabezas debe ser la mínima posible y nunca superior a 4 cm."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el capítulo de Convivencia Vial, ¿cuáles son los tres pilares que conforman la Educación Vial para contribuir a la Seguridad Vial?",
+    "options": [
+      "Velocidad, potencia y destreza al volante",
+      "Valores, normas y señales",
+      "Fiscalización, multas y seguros",
+      "Mecánica, mantención y ahorro de combustible"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El manual establece que la Educación Vial integra tres pilares —valores positivos de convivencia, normas de comportamiento (Ley de Tránsito) y conocimiento de las señales— con el fin de contribuir a la Seguridad Vial.",
+    "manualPage": 33,
+    "manualExcerpt": "La Educación Vial es la adquisición de valores imprescindibles para la conducción ... Además, es la incorporación de normas de comportamiento (Ley de Tránsito) y el conocimiento de un catálogo de señales que afectan al tránsito."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "De acuerdo con el capítulo de Convivencia Vial, ¿qué fenómeno ocurrido en Chile en los últimos años ha acompañado el aumento del número de siniestros de tránsito?",
+    "options": [
+      "La disminución del número de peatones en zonas urbanas",
+      "La reducción de la red de carreteras interurbanas",
+      "El crecimiento incesante del parque automotriz del país",
+      "La eliminación de las licencias de conducir profesionales"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El manual explica que el parque automotriz del país ha crecido incesantemente en los últimos años, por lo que también ha aumentado el número de siniestros y todas las personas deben colaborar para combatirlo.",
+    "manualPage": 33,
+    "manualExcerpt": "El parque automotriz del país ha crecido incesantemente en los últimos años, por lo que también ha aumentado el número de siniestros que se producen."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Dado que la mayoría de los siniestros de tránsito son evitables y tienen poco de accidentales, ¿qué tipo de percepción del riesgo debe adquirir una persona conductora?",
+    "options": [
+      "Una percepción del riesgo objetiva",
+      "Una percepción del riesgo intuitiva basada únicamente en la confianza personal",
+      "Una percepción del riesgo mínima para evitar el nerviosismo al conducir",
+      "Una percepción del riesgo reservada solo para viajes largos por carretera"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "A diferencia de la percepción subjetiva y poco realista habitual, el manual señala que es necesario ser conscientes y adquirir una percepción del riesgo objetiva, pues la mayoría de los siniestros son evitables.",
+    "manualPage": 33,
+    "manualExcerpt": "Los siniestros tienen en su mayoría poco de accidentales. Hay que ser conscientes y adquirir una percepción del riesgo objetiva, pues la mayoría de los siniestros son evitables."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según los principales factores de riesgo señalados en el capítulo de Convivencia Vial, ¿qué efecto producen el alcohol y las drogas al conducir?",
+    "options": [
+      "Solo afectan el desempeño cuando se conduce de noche o con lluvia",
+      "Aumentan la concentración inicial antes de provocar cansancio",
+      "Únicamente reducen la visibilidad lateral sin alterar el control del vehículo",
+      "Disminuyen las facultades para conducir y pueden generar la pérdida de control del vehículo"
+    ],
+    "correctIndices": [3],
+    "multiSelect": false,
+    "doublePoints": true,
+    "explanation": "El manual identifica el alcohol y las drogas entre los principales factores de riesgo porque disminuyen las facultades para conducir y, al igual que los demás factores de riesgo, pueden provocar la pérdida de control del vehículo.",
+    "manualPage": 34,
+    "manualExcerpt": "Alcohol y drogas, que disminuyen las facultades para conducir. ... Todos estos factores de riesgo pueden generar la pérdida de control del vehículo."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "¿Por qué advierte el manual que las infracciones e imprudencias al conducir no quedan impunes, aun cuando Carabineros o personal de fiscalización no siempre te sancionen?",
+    "options": [
+      "Porque las cámaras de tránsito registran automáticamente todas las calles del país",
+      "Porque esas imprudencias pueden desencadenar un siniestro de tránsito donde tú y otras personas resulten afectadas",
+      "Porque las aseguradoras cancelan de inmediato el permiso de circulación",
+      "Porque los demás conductores están autorizados a retener el vehículo"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Aunque no siempre exista fiscalización ni sanción inmediata, el manual recuerda que las imprudencias nunca quedan realmente impunes porque pueden provocar un siniestro que afecte a quien conduce y a otras personas.",
+    "manualPage": 34,
+    "manualExcerpt": "estas acciones o infracciones no quedan impunes, a pesar de que no siempre te fiscalizarán y sancionarán, estas imprudencias pueden desencadenar un siniestro de tránsito donde tú y otras personas resulten afectadas."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según el capítulo de Convivencia Vial, ¿por qué la Educación Vial es indispensable en la educación social e individual de todas las personas y no solo de quienes conducen automóviles?",
+    "options": [
+      "Porque todas las personas serán peatones, ciclistas, usuarios de vehículos o conductores en distintos momentos de sus vidas",
+      "Porque la ley exige rendir un examen de tránsito a toda persona mayor de 14 años",
+      "Porque permite reemplazar las señales de tránsito por acuerdos informales en las calles",
+      "Porque es un requisito exclusivo para adquirir un vehículo particular"
+    ],
+    "correctIndices": [0],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "La Educación Vial es indispensable para toda la población porque todas las personas cumplen distintos roles en la vía —peatones, ciclistas, pasajeros o conductores— a lo largo de su vida y la necesitan para convivir ordenadamente.",
+    "manualPage": 34,
+    "manualExcerpt": "La Educación Vial es indispensable en la educación social e individual de las personas, pues todas y todos seremos peatones, ciclistas, usuarios de vehículos o conductores en distintos momentos de nuestras vidas."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "De acuerdo con el apartado «Sobre el Entorno Vial» del manual, ¿quiénes constituyen en realidad «el tránsito»?",
+    "options": [
+      "Únicamente los vehículos motorizados que circulan por avenidas y autopistas",
+      "El conjunto de semáforos, señaléticas y demarcaciones de la calzada",
+      "Todas las personas que conducen vehículos y utilizan las calles y carreteras",
+      "Exclusivamente los conductores profesionales y el transporte público"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "El manual destaca que los vehículos son conducidos por personas y las calles y carreteras son utilizadas por personas, por lo que todas esas personas son en realidad el tránsito.",
+    "manualPage": 34,
+    "manualExcerpt": "Los vehículos son conducidos por personas, las calles y las carreteras las utilizan personas, y todas estas personas son en realidad el tránsito."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según las claves para la Convivencia Vial, ¿qué caracteriza a conducir a una «velocidad adecuada y segura»?",
+    "options": [
+      "Circular siempre al límite máximo señalado en la vía para evitar retrasos",
+      "Mantener una velocidad que permita conservar el control del vehículo y reaccionar a tiempo ante cualquier imprevisto",
+      "Adaptar la velocidad únicamente al ritmo del vehículo que circula delante",
+      "Acelerar en los tramos con poco tráfico para compensar el tiempo perdido"
+    ],
+    "correctIndices": [1],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Una velocidad adecuada y segura es aquella que te permite mantener el control del vehículo y reaccionar a tiempo frente a cualquier situación imprevista, sin dejar que la prisa ponga en riesgo vidas.",
+    "manualPage": 35,
+    "manualExcerpt": "Debes conducir siempre a una velocidad adecuada y segura, la que te permite mantener el control del vehículo y reaccionar a tiempo ante cualquier situación imprevista."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "De acuerdo con las claves para la Convivencia Vial, ¿a qué tres tipos de condiciones debes adaptar siempre tu conducción?",
+    "options": [
+      "A las condiciones del tráfico comercial, del horario laboral y de la distancia del viaje",
+      "A las condiciones de la música del vehículo, del equipaje y del número de pasajeros",
+      "A las condiciones climáticas, ambientales y del pavimento",
+      "A las condiciones del combustible, de la pintura y de la antigüedad del automóvil"
+    ],
+    "correctIndices": [2],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Entre las claves para la Convivencia Vial, el manual indica explícitamente que debes adaptar tu conducción a las condiciones climáticas, ambientales y del pavimento.",
+    "manualPage": 35,
+    "manualExcerpt": "Adapta tu conducción a las condiciones climáticas, ambientales y del pavimento."
+  },
+  {
+    "topic": "convivencia-vial",
+    "chapter": 3,
+    "prompt": "Según las claves para la Convivencia Vial, ¿en qué condiciones personales debes ponerte al volante de un vehículo?",
+    "options": [
+      "En cualquier condición, siempre que el trayecto sea corto y conocido",
+      "Aun sintiendo angustia o cansancio, siempre que conduzcas por la pista derecha",
+      "Con apoyo de bebidas estimulantes si no te encuentras descansado",
+      "Solo si te encuentras en las mejores condiciones físicas y mentales, evitando transformar la conducción en un momento de molestia o angustia"
+    ],
+    "correctIndices": [3],
+    "multiSelect": false,
+    "doublePoints": false,
+    "explanation": "Las claves para la Convivencia Vial indican conducir solo si te encuentras en las mejores condiciones físicas y mentales, y no hacerlo transformando la ocasión en un momento de molestia o angustia.",
+    "manualPage": 35,
+    "manualExcerpt": "Cuando debas conducir, no lo hagas transformando la ocasión en un momento de molestia o angustia. ... Conduce sólo si te encuentras en las mejores condiciones físicas y mentales."
+  }
+]

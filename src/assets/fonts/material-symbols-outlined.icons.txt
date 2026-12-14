@@ -46,6 +46,7 @@ dashboard
 data_object
 date_range
 delete
+delete_outline
 delete_sweep
 density_medium
 density_small

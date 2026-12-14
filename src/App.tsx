@@ -85,7 +85,7 @@ function DrivingWorkbench() {
   const [bankTopic, setBankTopic] = useState<TopicSlug | 'all'>('all')
   const [manualChapter, setManualChapter] = useState<number>(1)
 
-  const { progress, recordExamCompletion, toggleBookmark } = useExamProgress()
+  const { progress, recordExamCompletion, toggleBookmark, resetProgress } = useExamProgress()
   const [exam, dispatchExam] = useReducer(examReducer, { phase: 'idle' })
   const recordedExamIdRef = useRef<string | null>(null)
 
@@ -478,7 +478,10 @@ function DrivingWorkbench() {
               onSelectTheme={selectTheme}
               density={density}
               onDensityChange={setDensity}
-              onOpenApiKeys={() => sendOverlay({ type: 'close', overlay: 'settings' })}
+              onResetProgress={() => {
+                resetProgress()
+                notify({ title: 'Progreso local reiniciado' })
+              }}
             />
           </Suspense>
         )}

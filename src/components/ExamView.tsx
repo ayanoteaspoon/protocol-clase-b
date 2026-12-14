@@ -10,7 +10,13 @@ import { Icon } from '@/components/ui/icon'
 import { Progress } from '@/components/ui/progress'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Separator } from '@/components/ui/separator'
-import { DOUBLE_POINT_COUNT, IMAGE_QUESTION_COUNT, QUESTION_COUNTS_BY_TOPIC, QUESTIONS } from '@/data/question-bank'
+import {
+  AI_GENERATED_COUNT,
+  DOUBLE_POINT_COUNT,
+  IMAGE_QUESTION_COUNT,
+  QUESTION_COUNTS_BY_TOPIC,
+  QUESTIONS,
+} from '@/data/question-bank'
 import { TOPIC_MAP, TOPICS } from '@/data/topics'
 import {
   computeTopicBreakdown,
@@ -219,6 +225,7 @@ export function ExamView({
                           { value: 'all', label: 'Todas' },
                           { value: 'double-points', label: `×2 (${DOUBLE_POINT_COUNT})` },
                           { value: 'images', label: `Señales (${IMAGE_QUESTION_COUNT})` },
+                          { value: 'ai-generated', label: `IA (${AI_GENERATED_COUNT})` },
                           { value: 'missed', label: `Falladas (${missedCount})` },
                           { value: 'bookmarked', label: `Guardadas (${bookmarkedCount})` },
                         ]}
@@ -404,6 +411,12 @@ export function ExamView({
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Badge variant={ok ? 'success' : 'danger'}>{ok ? 'Correcta' : 'Incorrecta'}</Badge>
                             {q.doublePoints && <Badge variant="warning">×2 PTS</Badge>}
+                            {q.source === 'generated' && (
+                              <Badge variant="tonal">
+                                <Icon name="auto_awesome" size={12} />
+                                <span>IA Generada</span>
+                              </Badge>
+                            )}
                             <Badge variant="surface">
                               Cap. {topic.chapter} · {topic.shortTitle}
                             </Badge>
@@ -544,6 +557,12 @@ export function ExamView({
                         Cap. {topicMeta.chapter} · {topicMeta.shortTitle}
                       </Badge>
                       {q.doublePoints && <Badge variant="warning">×{questionPoints(q)} DOBLE PUNTAJE</Badge>}
+                      {q.source === 'generated' && (
+                        <Badge variant="tonal">
+                          <Icon name="auto_awesome" size={12} />
+                          <span>IA Generada</span>
+                        </Badge>
+                      )}
                       {q.multiSelect && <Badge variant="tonal">Selección múltiple</Badge>}
                     </div>
                     <div className="flex items-center gap-1">

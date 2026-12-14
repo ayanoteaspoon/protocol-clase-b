@@ -9,7 +9,7 @@ import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Switch } from '@/components/ui/switch'
-import { QUESTIONS } from '@/data/question-bank'
+import { AI_GENERATED_COUNT, QUESTIONS } from '@/data/question-bank'
 import { TOPIC_MAP } from '@/data/topics'
 import { cn } from '@/lib/utils'
 import type { ExamConfig, PracticeFilter, TopicSlug, UserProgress } from '@/types/exam'
@@ -46,6 +46,7 @@ export function QuestionBankView({
       if (topic !== 'all' && q.topic !== topic) return false
       if (filter === 'double-points' && !q.doublePoints) return false
       if (filter === 'images' && !q.image) return false
+      if (filter === 'ai-generated' && q.source !== 'generated') return false
       if (filter === 'bookmarked' && !progress.bookmarks[q.id]) return false
       if (filter === 'missed') {
         const stat = progress.questions[q.id]
@@ -135,6 +136,7 @@ export function QuestionBankView({
                 { value: 'all', label: 'Todas' },
                 { value: 'double-points', label: 'Doble Puntaje ×2' },
                 { value: 'images', label: 'Con Imagen' },
+                { value: 'ai-generated', label: `IA Generadas (${AI_GENERATED_COUNT})` },
                 { value: 'missed', label: 'Falladas' },
                 { value: 'bookmarked', label: 'Guardadas' },
               ]}
@@ -178,6 +180,12 @@ export function QuestionBankView({
                               Cap. {meta.chapter} · {meta.shortTitle}
                             </Badge>
                             {q.doublePoints && <Badge variant="warning">×2 PTS</Badge>}
+                            {q.source === 'generated' && (
+                              <Badge variant="tonal">
+                                <Icon name="auto_awesome" size={12} />
+                                <span>IA Generada</span>
+                              </Badge>
+                            )}
                             {q.multiSelect && <Badge variant="tonal">Múltiple</Badge>}
                             {stat && (
                               <Badge variant={stat.lastCorrect ? 'success' : 'danger'}>

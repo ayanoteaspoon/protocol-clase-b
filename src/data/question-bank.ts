@@ -25,3 +25,4 @@ export const QUESTION_COUNTS_BY_TOPIC: Record<TopicSlug | 'all', number> = QUEST
 
 export const DOUBLE_POINT_COUNT = QUESTIONS.filter((q) => q.doublePoints).length
 export const IMAGE_QUESTION_COUNT = QUESTIONS.filter((q) => q.image !== null).length
+export const AI_GENERATED_COUNT = QUESTIONS.filter((q) => q.source === 'generated').length

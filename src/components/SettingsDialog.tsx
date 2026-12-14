@@ -21,7 +21,7 @@ interface SettingsDialogProps {
   onSelectTheme: (mode: ThemeMode, accent: ThemeAccent) => void
   density: Density
   onDensityChange: (density: Density) => void
-  onOpenApiKeys: () => void
+  onResetProgress: () => void
 }
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
@@ -133,17 +133,17 @@ export function SettingsDialog({
   onSelectTheme,
   density,
   onDensityChange,
-  onOpenApiKeys,
+  onResetProgress,
 }: SettingsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(92vw,460px)] gap-5">
         <DialogHeader>
-          <DialogTitle>Settings</DialogTitle>
-          <DialogDescription>Appearance and account. Saved in this browser.</DialogDescription>
+          <DialogTitle>Ajustes</DialogTitle>
+          <DialogDescription>Apariencia y datos locales. Guardado en este navegador.</DialogDescription>
         </DialogHeader>
 
-        <Section label="Account">
+        <Section label="Perfil">
           <div className="flex items-center gap-3 px-1.5 py-1">
             <ProfileAvatar size={44} className="ring-surface-container-high" />
             <span className="flex min-w-0 flex-col">
@@ -153,19 +153,25 @@ export function SettingsDialog({
           </div>
         </Section>
 
-        <Section label="Appearance">
+        <Section label="Apariencia">
           <ThemeSwitch mode={theme} accent={accent} onSelect={onSelectTheme} />
           <DensitySwitch density={density} onChange={onDensityChange} />
         </Section>
 
-        <Section label="Developer">
+        <Section label="Datos y Repositorio">
           <div className="flex flex-wrap gap-2 p-1">
-            <Button variant="surface" onClick={onOpenApiKeys}>
-              <Icon name="key" size={16} />
-              API key
+            <Button
+              variant="danger"
+              onClick={() => {
+                onResetProgress()
+                onOpenChange(false)
+              }}
+            >
+              <Icon name="delete_outline" size={16} />
+              Reiniciar progreso
             </Button>
             <Button variant="surface" asChild>
-              <a href="https://github.com/AyanoT1/protocol-apds" target="_blank" rel="noreferrer">
+              <a href="https://github.com/ayanoteaspoon/protocol-clase-b" target="_blank" rel="noreferrer">
                 <Icon name="code" size={16} />
                 GitHub repo
               </a>

@@ -82,6 +82,9 @@ export function buildPracticeQuestions(
     case 'images':
       filtered = filtered.filter((q) => q.image !== null)
       break
+    case 'ai-generated':
+      filtered = filtered.filter((q) => q.source === 'generated')
+      break
     case 'missed':
       filtered = filtered.filter((q) => {
         const stat = progress.questions[q.id]
