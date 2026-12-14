@@ -7,13 +7,12 @@ import {
   type ThemeAccent,
   type ThemeMode,
 } from '@/data/theme'
-import { TooltipProvider } from '@/components/ui/tooltip'
-import { AppSidebar, AppSidebarDrawer } from '@/components/AppSidebar'
+import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
 import { BrandMark } from '@/components/patterns/brand'
-import { ProfileAvatar } from '@/components/ProfileAvatar'
-import { AppShell, useAppShellActions } from '@/components/patterns/app-shell'
-import { PROFILE } from '@/data/profile'
-import { DashboardView } from '@/components/DashboardView'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
+import { Badge } from '@/components/ui/badge'
+import { HeroView } from '@/components/HeroView'
 import { QUESTIONS } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
 import type { CommandItemSpec } from '@/components/ui/command'
@@ -48,8 +47,6 @@ function preloadSecondarySurfaces() {
   void SettingsDialog.preload()
 }
 
-const SUBMENU_SECTIONS: NavSection[] = ['bank', 'manual']
-
 export default function App() {
   const theme = usePersistentTheme({
     prefix: 'protocol-clase-b',
@@ -58,17 +55,14 @@ export default function App() {
   })
   return (
     <ThemeProvider state={theme.state} actions={theme.actions}>
-      <AppShell.Provider>
-        <DrivingWorkbench />
-      </AppShell.Provider>
+      <DrivingApp />
     </ThemeProvider>
   )
 }
 
-function DrivingWorkbench() {
+function DrivingApp() {
   const { theme, accent, density } = useTheme()
   const { setTheme, setAccent, setDensity } = useThemeActions()
-  const { closeDrawer } = useAppShellActions()
 
   const overlay = useOverlay()
   const { send: sendOverlay, bind: bindOverlay } = overlay
@@ -76,12 +70,8 @@ function DrivingWorkbench() {
   const commandOpen = overlay.active === 'command'
 
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard')
-  const [navSection, setNavSection] = useState<NavSection>('dashboard')
-  const activeSectionRef = useRef<NavSection>(activeSection)
-  activeSectionRef.current = activeSection
   const isFirstVisit = useFirstVisit(activeSection)
 
-  const [sidebarMenu, setSidebarMenu] = useState<NavSection | null>(null)
   const [bankTopic, setBankTopic] = useState<TopicSlug | 'all'>('all')
   const [manualChapter, setManualChapter] = useState<number>(1)
   const [manualTargetPage, setManualTargetPage] = useState<number | null>(null)
@@ -103,7 +93,6 @@ function DrivingWorkbench() {
     setToasts((prev) => prev.filter((t) => t.id !== id))
   }, [])
 
-  // Persist exam results once when an exam enters 'review' phase
   useEffect(() => {
     if (exam.phase !== 'review') return
     if (recordedExamIdRef.current === exam.id) return
@@ -135,64 +124,20 @@ function DrivingWorkbench() {
     })
   }, [exam, notify, recordExamCompletion])
 
-  const navTimerRef = useRef<number | null>(null)
-  const cancelPendingNav = useCallback(() => {
-    if (navTimerRef.current !== null) {
-      window.clearTimeout(navTimerRef.current)
-      navTimerRef.current = null
-    }
+  const navigate = useCallback((section: NavSection) => {
+    startTransition(() => setActiveSection(section))
   }, [])
-  useEffect(() => cancelPendingNav, [cancelPendingNav])
 
-  const navigate = useCallback(
-    (section: NavSection) => {
-      const hasSubmenu = SUBMENU_SECTIONS.includes(section)
-      setSidebarMenu(hasSubmenu ? section : null)
-      setNavSection(section)
-      cancelPendingNav()
-      if (section === activeSectionRef.current) return
-      if (hasSubmenu) {
-        navTimerRef.current = window.setTimeout(() => {
-          navTimerRef.current = null
-          startTransition(() => setActiveSection(section))
-        }, 180)
-      } else {
-        startTransition(() => setActiveSection(section))
-      }
-    },
-    [cancelPendingNav]
-  )
+  const selectBankTopic = useCallback((topic: TopicSlug | 'all') => {
+    setBankTopic(topic)
+    startTransition(() => setActiveSection('bank'))
+  }, [])
 
-  const navigateFromDrawer = useCallback(
-    (section: NavSection) => {
-      navigate(section)
-      if (!SUBMENU_SECTIONS.includes(section)) closeDrawer()
-    },
-    [closeDrawer, navigate]
-  )
-
-  const selectBankTopic = useCallback(
-    (topic: TopicSlug | 'all') => {
-      cancelPendingNav()
-      setNavSection('bank')
-      setActiveSection('bank')
-      setBankTopic(topic)
-      closeDrawer()
-    },
-    [cancelPendingNav, closeDrawer]
-  )
-
-  const selectManualChapter = useCallback(
-    (chapter: number, page?: number | null) => {
-      cancelPendingNav()
-      setNavSection('manual')
-      setActiveSection('manual')
-      setManualChapter(chapter)
-      setManualTargetPage(page ?? null)
-      closeDrawer()
-    },
-    [cancelPendingNav, closeDrawer]
-  )
+  const selectManualChapter = useCallback((chapter: number, page?: number | null) => {
+    setManualChapter(chapter)
+    setManualTargetPage(page ?? null)
+    startTransition(() => setActiveSection('manual'))
+  }, [])
 
   const launchExam = useCallback(
     (config: ExamConfig) => {
@@ -202,13 +147,9 @@ function DrivingWorkbench() {
         return
       }
       dispatchExam({ type: 'START', config, questions: picked })
-      cancelPendingNav()
-      setSidebarMenu(null)
-      setNavSection('exam')
-      setActiveSection('exam')
-      closeDrawer()
+      startTransition(() => setActiveSection('exam'))
     },
-    [cancelPendingNav, closeDrawer, notify, progress]
+    [notify, progress]
   )
 
   const startOfficialExam = useCallback(() => {
@@ -241,21 +182,14 @@ function DrivingWorkbench() {
     })
   }, [launchExam])
 
-  const resumeExam = useCallback(() => {
-    cancelPendingNav()
-    setSidebarMenu(null)
-    setNavSection('exam')
-    setActiveSection('exam')
-  }, [cancelPendingNav])
-
   const missedCount = useMemo(
     () => Object.values(progress.questions).filter((s) => !s.lastCorrect || s.correct < s.attempts).length,
     [progress.questions]
   )
 
-  const closeSidebarMenu = useCallback(() => setSidebarMenu(null), [])
   const openSettings = useCallback(() => sendOverlay({ type: 'open', overlay: 'settings' }), [sendOverlay])
   const openCommand = useCallback(() => sendOverlay({ type: 'open', overlay: 'command' }), [sendOverlay])
+  const cycleTheme = useCallback(() => setTheme(nextThemeMode(theme)), [setTheme, theme])
   const selectTheme = useCallback(
     (mode: ThemeMode, nextAccent: ThemeAccent) => {
       setTheme(mode)
@@ -319,10 +253,10 @@ function DrivingWorkbench() {
         onSelect: startMissedDrill,
       },
       {
-        id: 'nav-dashboard',
+        id: 'nav-home',
         group: 'Navegación',
-        label: 'Ir a Command Deck',
-        icon: 'dashboard',
+        label: 'Ir al Inicio',
+        icon: 'home',
         onSelect: () => navigate('dashboard'),
       },
       {
@@ -366,113 +300,131 @@ function DrivingWorkbench() {
     ]
   )
 
+  const isDarkCanvas = theme === 'dark'
+
   return (
     <TooltipProvider>
-      <AppShell.Root>
-        <AppShell.Rail>
-          <AppSidebar
-            activeSection={navSection}
-            onSelectSection={navigate}
-            openMenu={sidebarMenu}
-            onCloseMenu={closeSidebarMenu}
-            bankTopic={bankTopic}
-            onSelectBankTopic={selectBankTopic}
-            manualChapter={manualChapter}
-            onSelectManualChapter={selectManualChapter}
-            hasActiveExam={exam.phase === 'active'}
-            missedCount={missedCount}
-            onStartOfficialExam={startOfficialExam}
-            onStartMissedDrill={startMissedDrill}
-            onStartDoublePointsDrill={startDoublePointsDrill}
-            onOpenSettings={openSettings}
-          />
-        </AppShell.Rail>
-
-        <AppShell.Drawer>
-          <AppSidebarDrawer
-            activeSection={navSection}
-            onSelectSection={navigateFromDrawer}
-            openMenu={sidebarMenu}
-            onCloseMenu={closeSidebarMenu}
-            bankTopic={bankTopic}
-            onSelectBankTopic={selectBankTopic}
-            manualChapter={manualChapter}
-            onSelectManualChapter={selectManualChapter}
-            hasActiveExam={exam.phase === 'active'}
-            missedCount={missedCount}
-            onStartOfficialExam={startOfficialExam}
-            onStartMissedDrill={startMissedDrill}
-            onStartDoublePointsDrill={startDoublePointsDrill}
-            onOpenSettings={openSettings}
-          />
-        </AppShell.Drawer>
-
-        <AppShell.TopBar>
-          <AppShell.DrawerTrigger />
-          <span className="flex min-w-0 flex-1 items-center gap-2">
-            <BrandMark className="h-5 w-5 shrink-0 text-primary-ink" />
-            <span className="type-display truncate text-[14px] uppercase text-on-surface">
-              Protocol<span className="text-on-surface-muted">/</span>CLASE-B
-            </span>
-          </span>
+      <div className="flex h-dvh w-full flex-col overflow-hidden bg-surface-dim text-on-surface">
+        {/* Clean, minimal Endfield-style Top Bar */}
+        <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-outline-variant/60 bg-surface-dim/90 px-4 backdrop-blur-md sm:px-6">
           <button
             type="button"
-            aria-label={`${PROFILE.name}, abrir ajustes`}
-            onClick={openSettings}
-            className="inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full hover:bg-surface-container-high"
+            onClick={() => navigate('dashboard')}
+            className="flex cursor-pointer items-center gap-2.5 text-left focus-visible:outline-none"
           >
-            <ProfileAvatar size={32} />
+            <BrandMark className="h-5 w-5 shrink-0 text-primary-ink" />
+            <span className="type-display text-[14px] uppercase tracking-wider text-on-surface">
+              Protocol<span className="text-on-surface-muted">/</span>CLASE-B
+            </span>
           </button>
-        </AppShell.TopBar>
 
-        <AppShell.Main>
-          <Page.Root key={activeSection} animateIn={isFirstVisit}>
-            <Suspense fallback={null}>
-              {activeSection === 'dashboard' && (
-                <DashboardView
-                  progress={progress}
-                  hasActiveExam={exam.phase === 'active'}
-                  onLaunchExam={launchExam}
-                  onResumeExam={resumeExam}
-                  onOpenBank={(t) => selectBankTopic(t ?? 'all')}
-                  onOpenManual={(ch) => selectManualChapter(ch ?? 1)}
-                  onOpenCommand={openCommand}
-                />
-              )}
-              {activeSection === 'exam' && (
-                <ExamView
-                  exam={exam}
-                  dispatch={dispatchExam}
-                  progress={progress}
-                  onLaunchExam={launchExam}
-                  onToggleBookmark={toggleBookmark}
-                  onOpenManual={selectManualChapter}
-                />
-              )}
-              {activeSection === 'bank' && (
-                <QuestionBankView
-                  topic={bankTopic}
-                  onTopicChange={setBankTopic}
-                  progress={progress}
-                  onToggleBookmark={toggleBookmark}
-                  onLaunchExam={launchExam}
-                  onOpenManual={selectManualChapter}
-                />
-              )}
-              {activeSection === 'manual' && (
-                <ManualView
-                  chapter={manualChapter}
-                  targetPage={manualTargetPage}
-                  onChapterChange={(ch) => {
-                    setManualChapter(ch)
-                    setManualTargetPage(null)
-                  }}
-                  onLaunchExam={launchExam}
-                />
-              )}
-            </Suspense>
-          </Page.Root>
-        </AppShell.Main>
+          {/* Simple 4-tab nav */}
+          <nav aria-label="Navegación principal" className="flex items-center gap-1">
+            <Button
+              variant={activeSection === 'dashboard' ? 'tonal' : 'ghost'}
+              size="sm"
+              onClick={() => navigate('dashboard')}
+            >
+              <Icon name="home" size={16} />
+              <span className="hidden sm:inline">Inicio</span>
+            </Button>
+            <Button
+              variant={activeSection === 'exam' ? 'tonal' : 'ghost'}
+              size="sm"
+              onClick={() => navigate('exam')}
+            >
+              <Icon name="quiz" size={16} />
+              <span className="hidden sm:inline">Simulador</span>
+              {exam.phase === 'active' && <Badge variant="warning">Live</Badge>}
+            </Button>
+            <Button
+              variant={activeSection === 'bank' ? 'tonal' : 'ghost'}
+              size="sm"
+              onClick={() => selectBankTopic('all')}
+            >
+              <Icon name="library_books" size={16} />
+              <span className="hidden sm:inline">Banco</span>
+            </Button>
+            <Button
+              variant={activeSection === 'manual' ? 'tonal' : 'ghost'}
+              size="sm"
+              onClick={() => selectManualChapter(manualChapter)}
+            >
+              <Icon name="menu_book" size={16} />
+              <span className="hidden sm:inline">Manual</span>
+            </Button>
+          </nav>
+
+          {/* Right controls */}
+          <div className="flex items-center gap-1">
+            <Tooltip content="Buscar (Ctrl+K)">
+              <Button variant="ghost" size="icon-sm" onClick={openCommand} aria-label="Buscar">
+                <Icon name="search" size={18} />
+              </Button>
+            </Tooltip>
+            <Tooltip content={`Tema: ${THEME_LABELS[theme]}`}>
+              <Button variant="ghost" size="icon-sm" onClick={cycleTheme} aria-label="Cambiar tema">
+                <Icon name={THEME_ICONS[theme]} size={18} />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Ajustes">
+              <Button variant="ghost" size="icon-sm" onClick={openSettings} aria-label="Ajustes">
+                <Icon name="tune" size={18} />
+              </Button>
+            </Tooltip>
+          </div>
+        </header>
+
+        {/* Active View */}
+        <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          {activeSection === 'dashboard' ? (
+            <HeroView
+              isDark={isDarkCanvas}
+              progress={progress}
+              hasActiveExam={exam.phase === 'active'}
+              onLaunchExam={launchExam}
+              onResumeExam={() => navigate('exam')}
+              onOpenBank={(t) => selectBankTopic(t ?? 'all')}
+              onOpenManual={(ch) => selectManualChapter(ch ?? 1)}
+            />
+          ) : (
+            <Page.Root key={activeSection} animateIn={isFirstVisit} className="bg-surface">
+              <Suspense fallback={null}>
+                {activeSection === 'exam' && (
+                  <ExamView
+                    exam={exam}
+                    dispatch={dispatchExam}
+                    progress={progress}
+                    onLaunchExam={launchExam}
+                    onToggleBookmark={toggleBookmark}
+                    onOpenManual={selectManualChapter}
+                  />
+                )}
+                {activeSection === 'bank' && (
+                  <QuestionBankView
+                    topic={bankTopic}
+                    onTopicChange={setBankTopic}
+                    progress={progress}
+                    onToggleBookmark={toggleBookmark}
+                    onLaunchExam={launchExam}
+                    onOpenManual={selectManualChapter}
+                  />
+                )}
+                {activeSection === 'manual' && (
+                  <ManualView
+                    chapter={manualChapter}
+                    targetPage={manualTargetPage}
+                    onChapterChange={(ch) => {
+                      setManualChapter(ch)
+                      setManualTargetPage(null)
+                    }}
+                    onLaunchExam={launchExam}
+                  />
+                )}
+              </Suspense>
+            </Page.Root>
+          )}
+        </main>
 
         {settingsOpened && (
           <Suspense fallback={null}>
@@ -503,7 +455,7 @@ function DrivingWorkbench() {
             <ToastViewport toasts={toasts} onDismiss={dismissToast} />
           </Suspense>
         )}
-      </AppShell.Root>
+      </div>
     </TooltipProvider>
   )
 }

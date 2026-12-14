@@ -1,0 +1,348 @@
+import { Suspense, useMemo, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
+import { DOUBLE_POINT_COUNT, IMAGE_QUESTION_COUNT, QUESTION_COUNTS_BY_TOPIC, QUESTIONS } from '@/data/question-bank'
+import { TOPICS } from '@/data/topics'
+import { OFFICIAL_EXAM_QUESTIONS, OFFICIAL_MAX_SCORE, OFFICIAL_PASS_SCORE } from '@/lib/exam-engine'
+import { lazyNamed } from '@/lib/lazy'
+import { cn } from '@/lib/utils'
+import type { ExamConfig, TopicSlug, UserProgress } from '@/types/exam'
+
+const PointCloudCar = lazyNamed(() => import('@/components/PointCloudCar'), 'PointCloudCar')
+
+export interface HeroViewProps {
+  isDark: boolean
+  progress: UserProgress
+  hasActiveExam: boolean
+  onLaunchExam: (config: ExamConfig) => void
+  onResumeExam: () => void
+  onOpenBank: (topic?: TopicSlug | 'all') => void
+  onOpenManual: (chapter?: number) => void
+}
+
+/**
+ * Arknights: Endfield (OMV Dijiang) inspired full-bleed hero landing:
+ * Left: Interactive Three.js point-cloud car inside a circular tactical reticle.
+ * Right: Clean display title, primary study actions, and a 1/9 chapter pager.
+ */
+export function HeroView({
+  isDark,
+  progress,
+  hasActiveExam,
+  onLaunchExam,
+  onResumeExam,
+  onOpenBank,
+  onOpenManual,
+}: HeroViewProps) {
+  const [chapterIndex, setChapterIndex] = useState(0)
+
+  const stats = useMemo(() => {
+    const entries = Object.values(progress.questions)
+    const mastered = entries.filter((e) => e.lastCorrect).length
+    const missed = entries.filter((e) => !e.lastCorrect).length
+    const officialRuns = progress.history.filter((h) => h.mode === 'official')
+    const passedRuns = officialRuns.filter((h) => h.passed).length
+    return { mastered, missed, officialRuns: officialRuns.length, passedRuns }
+  }, [progress])
+
+  const activeChapter = TOPICS[chapterIndex]!
+  const chapterCount = QUESTION_COUNTS_BY_TOPIC[activeChapter.slug]
+
+  const prevChapter = () => setChapterIndex((i) => (i - 1 + TOPICS.length) % TOPICS.length)
+  const nextChapter = () => setChapterIndex((i) => (i + 1) % TOPICS.length)
+
+  return (
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-surface-dim">
+      {/* Hairline tactical grid lines (Endfield style) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-[22%] h-px bg-outline-variant/45" />
+        <div className="absolute inset-x-0 bottom-[16%] h-px bg-outline-variant/35" />
+        <div className="absolute inset-y-0 left-[14%] hidden w-px bg-outline-variant/35 lg:block" />
+        <div className="absolute inset-y-0 right-[6%] hidden w-px bg-outline-variant/35 lg:block" />
+      </div>
+
+      {/* Main Split Hero */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-1 items-center gap-6 px-5 py-6 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10 lg:px-10">
+        {/* LEFT: Interactive Three.js Point-Cloud Car + Circular Tactical Reticle */}
+        <div className="relative flex h-[340px] w-full items-center justify-center sm:h-[420px] lg:h-[560px]">
+          {/* Top-left Endfield micro badge */}
+          <div className="pointer-events-none absolute left-1 top-1 z-20 flex items-center gap-2.5">
+            <div className="flex flex-col gap-0.5">
+              <div className="flex gap-0.5">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <span key={i} className="h-1 w-1 bg-on-surface-muted/70" />
+                ))}
+              </div>
+              <div className="flex gap-0.5">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <span key={i} className="h-1 w-1 bg-on-surface-muted/40" />
+                ))}
+              </div>
+            </div>
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-on-surface-muted">
+              UNIT // CLASE-B · CONASET 2024
+            </span>
+          </div>
+
+          {/* Circular Tactical Reticle SVG */}
+          <svg
+            viewBox="0 0 500 500"
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[92%] max-h-[520px] w-[92%] max-w-[520px] text-on-surface-muted/35"
+            fill="none"
+          >
+            {/* Thin inner ring */}
+            <circle cx="250" cy="250" r="196" stroke="currentColor" strokeWidth="1" />
+            {/* Partial heavy outer arcs */}
+            <path
+              d="M 250 28 A 222 222 0 0 1 452 158"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="butt"
+              opacity="0.65"
+            />
+            <path
+              d="M 412 402 A 222 222 0 0 1 138 442"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="butt"
+              opacity="0.7"
+            />
+            {/* Radial tick marks around perimeter */}
+            {Array.from({ length: 60 }).map((_, i) => {
+              const deg = i * 6
+              const major = i % 5 === 0
+              const r1 = major ? 210 : 215
+              const r2 = 224
+              const rad = (deg * Math.PI) / 180
+              const x1 = 250 + Math.cos(rad) * r1
+              const y1 = 250 + Math.sin(rad) * r1
+              const x2 = 250 + Math.cos(rad) * r2
+              const y2 = 250 + Math.sin(rad) * r2
+              return (
+                <line
+                  key={i}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke="currentColor"
+                  strokeWidth={major ? 1.6 : 1}
+                  opacity={major ? 0.75 : 0.35}
+                />
+              )
+            })}
+          </svg>
+
+          {/* Three.js Point Cloud Canvas */}
+          <Suspense
+            fallback={
+              <div className="font-mono text-xs uppercase tracking-widest text-on-surface-muted">
+                Cargando modelo 3D…
+              </div>
+            }
+          >
+            <PointCloudCar isDark={isDark} className="relative z-10 h-full w-full" />
+          </Suspense>
+
+          {/* Bottom drag hint */}
+          <div className="pointer-events-none absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-surface-container/75 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm">
+            <Icon name="360" size={14} />
+            <span>Arrastra para rotar · Scroll zoom</span>
+          </div>
+        </div>
+
+        {/* RIGHT: Endfield Lore / Action Panel */}
+        <div className="flex flex-col justify-center space-y-6 lg:pl-2">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.2em] text-on-surface-variant">
+              <span className="inline-block h-2 w-2 bg-primary" />
+              <span>PROTOCOL // CLASE-B · CHILE</span>
+            </div>
+
+            <h1 className="type-display text-5xl font-light tracking-[0.06em] text-on-surface sm:text-6xl">
+              CLASE B
+            </h1>
+
+            <p className="max-w-md text-[14px] leading-relaxed text-on-surface-variant">
+              Prepárate gratis para el examen teórico municipal CONASET. {OFFICIAL_EXAM_QUESTIONS} preguntas reales (3
+              de doble puntaje), apruebas con {OFFICIAL_PASS_SCORE}/{OFFICIAL_MAX_SCORE} en 45 minutos. Incluye{' '}
+              <strong className="font-medium text-on-surface">{QUESTIONS.length} preguntas</strong> explicadas y el{' '}
+              <em>Manual 2024</em> completo.
+            </p>
+          </div>
+
+          {/* Primary Actions */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {hasActiveExam ? (
+              <Button variant="filled" size="lg" onClick={onResumeExam}>
+                <Icon name="play_arrow" size={18} />
+                <span>Reanudar Simulacro</span>
+              </Button>
+            ) : (
+              <Button
+                variant="filled"
+                size="lg"
+                onClick={() =>
+                  onLaunchExam({
+                    mode: 'official',
+                    topic: 'all',
+                    filter: 'all',
+                    count: OFFICIAL_EXAM_QUESTIONS,
+                    title: 'Simulacro Oficial CONASET Clase B',
+                  })
+                }
+              >
+                <Icon name="play_arrow" size={18} />
+                <span>Simulacro Oficial (35P)</span>
+              </Button>
+            )}
+
+            <Button
+              variant="surface"
+              size="lg"
+              onClick={() =>
+                onLaunchExam({
+                  mode: 'practice',
+                  topic: 'all',
+                  filter: 'double-points',
+                  count: 20,
+                  title: 'Drill Doble Puntaje (×2)',
+                })
+              }
+            >
+              <Icon name="bolt" size={17} />
+              <span>Doble Puntaje ({DOUBLE_POINT_COUNT})</span>
+            </Button>
+
+            <Button
+              variant="outlined"
+              size="lg"
+              onClick={() =>
+                onLaunchExam({
+                  mode: 'practice',
+                  topic: 'all',
+                  filter: 'images',
+                  count: 20,
+                  title: 'Drill Señales e Imágenes',
+                })
+              }
+            >
+              <Icon name="traffic" size={17} />
+              <span>Señales ({IMAGE_QUESTION_COUNT})</span>
+            </Button>
+          </div>
+
+          {/* Compact Telemetry Row */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-outline-variant/60 py-3 font-mono text-xs text-on-surface-variant">
+            <div>
+              <span className="text-on-surface-muted">DOMINADAS </span>
+              <span className="font-semibold text-on-surface">
+                {stats.mastered}/{QUESTIONS.length}
+              </span>
+            </div>
+            <div>
+              <span className="text-on-surface-muted">APROBADOS </span>
+              <span className="font-semibold text-on-surface">
+                {stats.passedRuns}/{stats.officialRuns}
+              </span>
+            </div>
+            {stats.missed > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  onLaunchExam({
+                    mode: 'practice',
+                    topic: 'all',
+                    filter: 'missed',
+                    count: Math.min(25, stats.missed),
+                    title: 'Repaso de Preguntas Falladas',
+                  })
+                }
+                className="cursor-pointer font-semibold text-primary-ink underline-offset-4 hover:underline"
+              >
+                REPASAR FALLADAS ({stats.missed}) →
+              </button>
+            )}
+          </div>
+
+          {/* Endfield-style 1/9 Chapter Switcher (mirrors Dijiang 1 / 6 pager!) */}
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-on-surface-muted">
+                  <span className="truncate">
+                    CAP. {activeChapter.chapter} · {activeChapter.title}
+                  </span>
+                  <span className="shrink-0 pl-2 text-on-surface">
+                    {chapterIndex + 1} / {TOPICS.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-9 gap-1">
+                  {TOPICS.map((t, idx) => (
+                    <button
+                      key={t.slug}
+                      type="button"
+                      aria-label={`Capítulo ${t.chapter}: ${t.title}`}
+                      onClick={() => setChapterIndex(idx)}
+                      className={cn(
+                        'h-1 cursor-pointer transition-colors',
+                        idx === chapterIndex ? 'bg-primary' : 'bg-outline-variant/70 hover:bg-on-surface-muted'
+                      )}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface-container-high p-1 ring-1 ring-outline-variant/60">
+                <button
+                  type="button"
+                  onClick={prevChapter}
+                  aria-label="Capítulo anterior"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-neutral-action text-on-neutral-action transition-opacity hover:opacity-90"
+                >
+                  <Icon name="chevron_left" size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextChapter}
+                  aria-label="Capítulo siguiente"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-neutral-action text-on-neutral-action transition-opacity hover:opacity-90"
+                >
+                  <Icon name="chevron_right" size={18} />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="tonal"
+                size="sm"
+                onClick={() =>
+                  onLaunchExam({
+                    mode: 'practice',
+                    topic: activeChapter.slug,
+                    filter: 'all',
+                    count: Math.min(15, chapterCount),
+                    title: `Cap. ${activeChapter.chapter} · ${activeChapter.shortTitle}`,
+                  })
+                }
+              >
+                <Icon name={activeChapter.icon} size={15} />
+                <span>Practicar Cap. {activeChapter.chapter} ({chapterCount})</span>
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => onOpenBank(activeChapter.slug)}>
+                <Icon name="library_books" size={15} />
+                <span>Ver preguntas</span>
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => onOpenManual(activeChapter.chapter)}>
+                <Icon name="menu_book" size={15} />
+                <span>Leer Manual (p. {activeChapter.pages})</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

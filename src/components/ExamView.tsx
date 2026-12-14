@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Page } from '@/components/patterns/page'
-import { SidebarTrigger } from '@/components/patterns/sidebar'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -142,8 +141,7 @@ export function ExamView({
       <>
         <Page.Header>
           <Page.Leading>
-            <SidebarTrigger />
-            <Page.Title>Simulador de Examen</Page.Title>
+              <Page.Title>Simulador de Examen</Page.Title>
             <Badge variant="tonal">CONASET CLASE B</Badge>
           </Page.Leading>
         </Page.Header>
@@ -320,8 +318,7 @@ export function ExamView({
       <>
         <Page.Header>
           <Page.Leading>
-            <SidebarTrigger />
-            <Page.Title>Resultado del Examen</Page.Title>
+              <Page.Title>Resultado del Examen</Page.Title>
             <Badge variant={exam.passed ? 'success' : 'danger'}>
               {exam.passed ? 'APROBADO' : 'REPROBADO'}
             </Badge>
@@ -529,7 +526,6 @@ export function ExamView({
     <>
       <Page.Header>
         <Page.Leading>
-          <SidebarTrigger />
           <Page.Title className="truncate">{exam.config.title}</Page.Title>
           <Badge variant="surface">
             {exam.currentIndex + 1} / {exam.questions.length}

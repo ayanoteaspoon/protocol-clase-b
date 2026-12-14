@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Page } from '@/components/patterns/page'
-import { SidebarTrigger } from '@/components/patterns/sidebar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -68,7 +67,6 @@ export function QuestionBankView({
     <>
       <Page.Header>
         <Page.Leading>
-          <SidebarTrigger />
           <Page.Title>Banco de Preguntas</Page.Title>
           <Badge variant="tonal">{filtered.length} resultados</Badge>
         </Page.Leading>

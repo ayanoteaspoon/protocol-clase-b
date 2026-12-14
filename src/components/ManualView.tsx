@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import rawManual from '@/data/manual.json'
 import { Page } from '@/components/patterns/page'
-import { SidebarTrigger } from '@/components/patterns/sidebar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -183,7 +182,6 @@ export function ManualView({ chapter, targetPage, onChapterChange, onLaunchExam 
     <>
       <Page.Header>
         <Page.Leading>
-          <SidebarTrigger />
           <Page.Title>Manual CONASET 2024</Page.Title>
           <Badge variant="tonal">
             Cap. {current.chapter} · págs. {current.pages}
