@@ -1,17 +1,24 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  cn,
+  EmptyState,
+  Icon,
+  Input,
+  Page,
+  Progress,
+} from '@teaspoonlabs/protocol-apds'
 import rawLessons from '@/data/lessons.json'
-import { Page } from '@/components/patterns/page'
-import { Alert } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { EmptyState } from '@/components/ui/empty-state'
-import { Icon } from '@/components/ui/icon'
-import { Input } from '@/components/ui/input'
-import { Progress } from '@/components/ui/progress'
 import { QUESTION_COUNTS_BY_TOPIC } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
-import { cn } from '@/lib/utils'
 import type { ExamConfig, StudyChapter, StudyLesson } from '@/types/exam'
 
 const STUDY_CHAPTERS = rawLessons as StudyChapter[]

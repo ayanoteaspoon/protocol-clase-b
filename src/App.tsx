@@ -1,26 +1,34 @@
 import { startTransition, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import {
   ARCHIVED_ACCENTS,
+  Badge,
+  BrandMark,
+  Button,
+  CommandPalette,
+  Icon,
+  lazyNamed,
+  nextThemeMode,
+  Page,
   THEME_ICONS,
   THEME_LABELS,
-  nextThemeMode,
+  ThemeProvider,
+  ToastViewport,
+  Tooltip,
+  TooltipProvider,
+  useFirstVisit,
+  useOpenedOnce,
+  useOverlay,
+  usePersistentTheme,
+  useTheme,
+  useThemeActions,
+  type CommandItemSpec,
   type ThemeAccent,
   type ThemeMode,
-} from '@/data/theme'
-import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
-import { BrandMark } from '@/components/patterns/brand'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
-import { Badge } from '@/components/ui/badge'
+  type ToastItem,
+} from '@teaspoonlabs/protocol-apds'
 import { HeroView } from '@/components/HeroView'
 import { QUESTIONS } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
-import type { CommandItemSpec } from '@/components/ui/command'
-import type { ToastItem } from '@/components/ui/toast'
-import { lazyNamed, useOpenedOnce } from '@/lib/lazy'
-import { Page, useFirstVisit } from '@/components/patterns/page'
-import { ThemeProvider, usePersistentTheme, useTheme, useThemeActions } from '@/components/patterns/theme'
-import { useOverlay } from '@/lib/use-overlay'
 import {
   buildPracticeQuestions,
   examReducer,
@@ -33,14 +41,11 @@ const ExamView = lazyNamed(() => import('@/components/ExamView'), 'ExamView')
 const QuestionBankView = lazyNamed(() => import('@/components/QuestionBankView'), 'QuestionBankView')
 const ManualView = lazyNamed(() => import('@/components/ManualView'), 'ManualView')
 const SettingsDialog = lazyNamed(() => import('@/components/SettingsDialog'), 'SettingsDialog')
-const CommandPalette = lazyNamed(() => import('@/components/ui/command'), 'CommandPalette')
-const ToastViewport = lazyNamed(() => import('@/components/ui/toast'), 'ToastViewport')
 
 let preloadedCore = false
 function preloadSecondarySurfaces() {
   if (preloadedCore) return
   preloadedCore = true
-  void CommandPalette.preload()
   void ExamView.preload()
   void QuestionBankView.preload()
   void ManualView.preload()

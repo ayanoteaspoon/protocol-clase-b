@@ -1,11 +1,8 @@
 import { Suspense, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { Button, cn, Icon, lazyNamed } from '@teaspoonlabs/protocol-apds'
 import { DOUBLE_POINT_COUNT, IMAGE_QUESTION_COUNT, QUESTION_COUNTS_BY_TOPIC, QUESTIONS } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
 import { OFFICIAL_EXAM_QUESTIONS, OFFICIAL_MAX_SCORE, OFFICIAL_PASS_SCORE } from '@/lib/exam-engine'
-import { lazyNamed } from '@/lib/lazy'
-import { cn } from '@/lib/utils'
 import type { ExamConfig, TopicSlug, UserProgress } from '@/types/exam'
 
 const PointCloudCar = lazyNamed(() => import('@/components/PointCloudCar'), 'PointCloudCar')

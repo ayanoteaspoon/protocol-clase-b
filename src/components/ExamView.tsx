@@ -1,14 +1,23 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Page } from '@/components/patterns/page'
-import { Alert } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { ConfirmDialog } from '@/components/ui/confirm-dialog'
-import { Icon } from '@/components/ui/icon'
-import { Progress } from '@/components/ui/progress'
-import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Separator } from '@/components/ui/separator'
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  cn,
+  ConfirmDialog,
+  Icon,
+  Page,
+  Progress,
+  SegmentedControl,
+  Separator,
+  ToggleGroup,
+} from '@teaspoonlabs/protocol-apds'
 import {
   AI_GENERATED_COUNT,
   DOUBLE_POINT_COUNT,
@@ -25,7 +34,6 @@ import {
   questionPoints,
   type ExamAction,
 } from '@/lib/exam-engine'
-import { cn } from '@/lib/utils'
 import type { ExamConfig, ExamState, PracticeFilter, TopicSlug, UserProgress } from '@/types/exam'
 
 export interface ExamViewProps {
@@ -216,34 +224,22 @@ export function ExamView({
                   <CardContent className="space-y-4">
                     <div className="space-y-1.5">
                       <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">Filtro</div>
-                      <div role="radiogroup" aria-label="Filtro de preguntas" className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                        {(
-                          [
-                            ['all', 'Todas'],
-                            ['double-points', `×2 (${DOUBLE_POINT_COUNT})`],
-                            ['images', `Señales (${IMAGE_QUESTION_COUNT})`],
-                            ['ai-generated', `IA (${AI_GENERATED_COUNT})`],
-                            ['missed', `Falladas (${missedCount})`],
-                            ['bookmarked', `Guardadas (${bookmarkedCount})`],
-                          ] as const
-                        ).map(([value, label]) => {
-                          const active = customFilter === value
-                          return (
-                            <Button
-                              key={value}
-                              role="radio"
-                              aria-checked={active}
-                              variant={active ? 'tonal' : 'surface'}
-                              size="sm"
-                              onClick={() => setCustomFilter(value)}
-                              className="justify-center"
-                            >
-                              {active && <Icon name="check" size={14} />}
-                              <span className="truncate">{label}</span>
-                            </Button>
-                          )
-                        })}
-                      </div>
+                      <ToggleGroup.Root
+                        type="single"
+                        value={customFilter}
+                        onValueChange={(next) => {
+                          if (next) setCustomFilter(next)
+                        }}
+                        aria-label="Filtro de preguntas"
+                        className="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+                      >
+                        <ToggleGroup.Item value="all">Todas</ToggleGroup.Item>
+                        <ToggleGroup.Item value="double-points">×2 ({DOUBLE_POINT_COUNT})</ToggleGroup.Item>
+                        <ToggleGroup.Item value="images">Señales ({IMAGE_QUESTION_COUNT})</ToggleGroup.Item>
+                        <ToggleGroup.Item value="ai-generated">IA ({AI_GENERATED_COUNT})</ToggleGroup.Item>
+                        <ToggleGroup.Item value="missed">Falladas ({missedCount})</ToggleGroup.Item>
+                        <ToggleGroup.Item value="bookmarked">Guardadas ({bookmarkedCount})</ToggleGroup.Item>
+                      </ToggleGroup.Root>
                     </div>
 
                     <div className="space-y-1.5">

@@ -1,15 +1,21 @@
 import { useMemo, useState } from 'react'
-import { Page } from '@/components/patterns/page'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { EmptyState } from '@/components/ui/empty-state'
-import { Icon } from '@/components/ui/icon'
-import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  cn,
+  EmptyState,
+  Icon,
+  Input,
+  Page,
+  Switch,
+  ToggleGroup,
+} from '@teaspoonlabs/protocol-apds'
 import { AI_GENERATED_COUNT, QUESTIONS } from '@/data/question-bank'
 import { TOPIC_MAP } from '@/data/topics'
-import { cn } from '@/lib/utils'
 import type { ExamConfig, PracticeFilter, TopicSlug, UserProgress } from '@/types/exam'
 
 export interface QuestionBankViewProps {
@@ -123,36 +129,24 @@ export function QuestionBankView({
               )}
             </div>
 
-            <div role="radiogroup" aria-label="Filtrar banco de preguntas" className="flex flex-wrap gap-1.5">
-              {(
-                [
-                  ['all', 'Todas'],
-                  ['double-points', 'Doble Puntaje ×2'],
-                  ['images', 'Con Imagen'],
-                  ['ai-generated', `IA Generadas (${AI_GENERATED_COUNT})`],
-                  ['missed', 'Falladas'],
-                  ['bookmarked', 'Guardadas'],
-                ] as const
-              ).map(([value, label]) => {
-                const active = filter === value
-                return (
-                  <Button
-                    key={value}
-                    role="radio"
-                    aria-checked={active}
-                    variant={active ? 'tonal' : 'surface'}
-                    size="sm"
-                    onClick={() => {
-                      setFilter(value)
-                      setVisibleCount(PAGE_SIZE)
-                    }}
-                  >
-                    {active && <Icon name="check" size={14} />}
-                    <span>{label}</span>
-                  </Button>
-                )
-              })}
-            </div>
+            <ToggleGroup.Root
+              type="single"
+              value={filter}
+              onValueChange={(next) => {
+                if (next) {
+                  setFilter(next)
+                  setVisibleCount(PAGE_SIZE)
+                }
+              }}
+              aria-label="Filtrar banco de preguntas"
+            >
+              <ToggleGroup.Item value="all">Todas</ToggleGroup.Item>
+              <ToggleGroup.Item value="double-points">Doble Puntaje ×2</ToggleGroup.Item>
+              <ToggleGroup.Item value="images">Con Imagen</ToggleGroup.Item>
+              <ToggleGroup.Item value="ai-generated">IA Generadas ({AI_GENERATED_COUNT})</ToggleGroup.Item>
+              <ToggleGroup.Item value="missed">Falladas</ToggleGroup.Item>
+              <ToggleGroup.Item value="bookmarked">Guardadas</ToggleGroup.Item>
+            </ToggleGroup.Root>
 
             {shown.length === 0 ? (
               <EmptyState

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { cn } from '@teaspoonlabs/protocol-apds'
 import { PROFILE } from '@/data/profile'
 
 /** The signed-in user's avatar (placeholder image until auth exists). */

@@ -1,17 +1,21 @@
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
-import { Tooltip } from '@/components/ui/tooltip'
-import { ProfileAvatar } from '@/components/ProfileAvatar'
-import { cn } from '@/lib/utils'
-import { PROFILE } from '@/data/profile'
 import {
   ARCHIVED_ACCENTS,
+  Button,
+  cn,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Icon,
   THEME_OPTIONS,
+  Tooltip,
   type Density,
   type ThemeAccent,
   type ThemeMode,
-} from '@/data/theme'
+} from '@teaspoonlabs/protocol-apds'
+import { ProfileAvatar } from '@/components/ProfileAvatar'
+import { PROFILE } from '@/data/profile'
 
 interface SettingsDialogProps {
   open: boolean

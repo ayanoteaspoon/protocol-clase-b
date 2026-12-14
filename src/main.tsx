@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './styles/fonts.css'
+import '@teaspoonlabs/protocol-apds/styles.css'
 import './index.css'
 import App from './App'
 
