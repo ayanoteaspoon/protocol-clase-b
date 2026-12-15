@@ -10,10 +10,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "data:export": "node scripts/export-web-data.mjs",
-    "mcp": "node mcp/server.mjs"
+    "mcp": "node mcp/server.mjs",
+    "icons:subset": "node scripts/subset-icons.mjs",
+    "icons:check": "node scripts/subset-icons.mjs --check"
   },
   "dependencies": {
-    "@teaspoonlabs/protocol-apds": "^0.1.0",
+    "@teaspoonlabs/protocol-apds": "^0.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.184.0"

@@ -330,31 +330,32 @@ export function ExamView({
       <>
         <Page.Header>
           <Page.Leading>
-              <Page.Title>Resultado del Examen</Page.Title>
+            <Page.Title className="hidden sm:inline">Resultado del Examen</Page.Title>
             <Badge variant={exam.passed ? 'success' : 'danger'}>
               {exam.passed ? 'APROBADO' : 'REPROBADO'}
             </Badge>
           </Page.Leading>
           <Page.Actions>
-            {exam.passed && exam.config.chapterCheck && exam.config.chapterCheck < 9 && (
+            {exam.passed && exam.config.chapterCheck && (
               <Button
                 variant="filled"
                 size="sm"
                 onClick={() => {
-                  const nextCh = exam.config.chapterCheck! + 1
+                  const nextCh = Math.min(9, exam.config.chapterCheck! + 1)
                   dispatch({ type: 'RESET' })
                   onOpenManual(nextCh)
                 }}
               >
-                <span>Ir al Cap. {exam.config.chapterCheck + 1}</span>
+                <span>{exam.config.chapterCheck === 9 ? 'Ver ruta' : `Ir al Cap. ${exam.config.chapterCheck + 1}`}</span>
                 <Icon name="arrow_forward" size={16} />
               </Button>
             )}
-            <Button variant="ghost" size="sm" onClick={() => dispatch({ type: 'RESET' })}>
-              Configurar otro
+            <Button variant="ghost" size="sm" aria-label="Configurar otro" onClick={() => dispatch({ type: 'RESET' })}>
+              <Icon name="tune" className="sm:hidden" size={16} />
+              <span className="hidden sm:inline">Configurar otro</span>
             </Button>
             <Button
-              variant={exam.passed && exam.config.chapterCheck && exam.config.chapterCheck < 9 ? 'surface' : 'filled'}
+              variant={exam.passed && exam.config.chapterCheck ? 'surface' : 'filled'}
               size="sm"
               onClick={() => onLaunchExam(exam.config)}
             >
@@ -364,7 +365,7 @@ export function ExamView({
           </Page.Actions>
         </Page.Header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div key="review" className="min-h-0 flex-1 overflow-y-auto">
           <Page.Body inset="none" className="p-4 sm:p-6">
             <Page.Center className="max-w-5xl space-y-5 sm:space-y-6">
               <Alert

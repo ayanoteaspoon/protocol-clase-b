@@ -206,7 +206,7 @@ export function HeroView({
                 </Button>
               )}
 
-              <Button variant="tonal" size="lg" onClick={() => onOpenManual(1)} className="w-full sm:w-auto">
+              <Button variant="tonal" size="lg" onClick={() => onOpenManual()} className="w-full sm:w-auto">
                 <Icon name="menu_book" size={18} />
                 <span>
                   Aprender la Teoría{stats.lessonsRead > 0 ? ` (${stats.lessonsRead}/31)` : ''}

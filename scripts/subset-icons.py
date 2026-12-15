@@ -40,6 +40,10 @@ for name in names:
 if missing:
     sys.exit(f"No ligature for: {', '.join(missing)}")
 
+if out == "--check":
+    print(f"Verified {len(names)} icon ligatures in {src}")
+    sys.exit(0)
+
 options = subset.Options()
 options.layout_closure = False  # keep only ligatures whose output glyph we keep
 options.layout_features = ["*"]

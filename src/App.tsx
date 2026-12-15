@@ -78,8 +78,7 @@ function DrivingApp() {
   const isFirstVisit = useFirstVisit(activeSection)
 
   const [bankTopic, setBankTopic] = useState<TopicSlug | 'all'>('all')
-  const [manualChapter, setManualChapter] = useState<number>(1)
-  const [manualTargetPage, setManualTargetPage] = useState<number | null>(null)
+  const [manual, setManual] = useState<{ chapter?: number; page?: number | null; visit: number }>({ visit: 0 })
 
   const { progress, recordExamCompletion, toggleBookmark, markLessonRead, markChapterPassed, resetProgress } =
     useExamProgress()
@@ -149,9 +148,8 @@ function DrivingApp() {
     startTransition(() => setActiveSection('bank'))
   }, [])
 
-  const selectManualChapter = useCallback((chapter: number, page?: number | null) => {
-    setManualChapter(chapter)
-    setManualTargetPage(page ?? null)
+  const selectManualChapter = useCallback((chapter?: number, page?: number | null) => {
+    setManual((prev) => ({ chapter, page, visit: prev.visit + 1 }))
     startTransition(() => setActiveSection('manual'))
   }, [])
 
@@ -364,7 +362,7 @@ function DrivingApp() {
             <Button
               variant={activeSection === 'manual' ? 'tonal' : 'ghost'}
               size="sm"
-              onClick={() => selectManualChapter(manualChapter)}
+              onClick={() => selectManualChapter()}
             >
               <Icon name="menu_book" size={16} />
               <span>Manual</span>
@@ -401,7 +399,7 @@ function DrivingApp() {
               onLaunchExam={launchExam}
               onResumeExam={() => navigate('exam')}
               onOpenBank={(t) => selectBankTopic(t ?? 'all')}
-              onOpenManual={(ch, pg) => selectManualChapter(ch ?? 1, pg)}
+              onOpenManual={selectManualChapter}
             />
           ) : (
             <Page.Root key={activeSection} animateIn={isFirstVisit} className="bg-surface">
@@ -428,15 +426,12 @@ function DrivingApp() {
                 )}
                 {activeSection === 'manual' && (
                   <ManualView
-                    chapter={manualChapter}
-                    targetPage={manualTargetPage}
+                    key={manual.visit}
+                    chapter={manual.chapter}
+                    targetPage={manual.page}
                     readLessons={progress.readLessons}
                     passedChapters={progress.passedChapters}
                     onMarkLessonRead={markLessonRead}
-                    onChapterChange={(ch) => {
-                      setManualChapter(ch)
-                      setManualTargetPage(null)
-                    }}
                     onLaunchExam={launchExam}
                   />
                 )}
@@ -465,7 +460,7 @@ function DrivingApp() {
                 type="button"
                 onClick={() => {
                   if (section === 'bank') selectBankTopic('all')
-                  else if (section === 'manual') selectManualChapter(manualChapter)
+                  else if (section === 'manual') selectManualChapter()
                   else navigate(section)
                 }}
                 className={`relative flex h-14 cursor-pointer flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
@@ -511,7 +506,9 @@ function DrivingApp() {
 
         {toastsOpened && (
           <Suspense fallback={null}>
-            <ToastViewport toasts={toasts} onDismiss={dismissToast} />
+            <div className="max-sm:[&>div]:bottom-[calc(4rem+env(safe-area-inset-bottom))]">
+              <ToastViewport toasts={toasts} onDismiss={dismissToast} />
+            </div>
           </Suspense>
         )}
       </div>
