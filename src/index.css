@@ -11,10 +11,7 @@
   src: url('./assets/fonts/material-symbols-outlined.woff2') format('woff2');
 }
 
-.material-symbols-outlined {
-  font-family: 'Clase B Symbols';
-  text-transform: none;
-}
+:root { --apds-icon-font: 'Clase B Symbols'; }
 
 @custom-variant split-hero (@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 32rem));
 

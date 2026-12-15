@@ -16,7 +16,7 @@
     "prebuild": "node scripts/verify-public-content.mjs"
   },
   "dependencies": {
-    "@teaspoonlabs/protocol-apds": "^0.2.1",
+    "@teaspoonlabs/protocol-apds": "^0.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.184.0"

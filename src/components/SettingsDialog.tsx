@@ -3,15 +3,17 @@ import {
   AppInstall,
   ARCHIVED_ACCENTS,
   Button,
-  cn,
+  ConfirmDialog,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
   Icon,
+  SegmentedControl,
+  Settings,
   THEME_OPTIONS,
-  Tooltip,
+  ToggleGroup,
   type Density,
   type ThemeAccent,
   type ThemeMode,
@@ -42,17 +44,6 @@ interface SettingsDialogProps {
   onResetProgress: () => void
 }
 
-function Section({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <section className="flex min-w-0 flex-col gap-1.5">
-      <h3 className="type-label px-1 text-on-surface-muted">{label}</h3>
-      <div className="flex flex-col gap-1 rounded-2xl bg-surface-dialog-card p-2 ring-1 ring-outline-variant/60">
-        {children}
-      </div>
-    </section>
-  )
-}
-
 /** 3-state theme switch: Dark · Hybrid (dark chrome + stone canvas) · Light. */
 export function ThemeSwitch({
   mode,
@@ -64,31 +55,26 @@ export function ThemeSwitch({
   onSelect: (mode: ThemeMode, accent: ThemeAccent) => void
 }) {
   return (
-    <div className="mb-1 flex flex-wrap items-center justify-between gap-2 px-2 py-1">
+    <Settings.Row>
       <span className="type-label text-on-surface-muted">Tema</span>
-      <div
-        role="radiogroup"
+      <ToggleGroup.Root
+        type="single"
+        size="sm"
         aria-label="Tema"
-        className="flex items-center rounded-full bg-surface-dialog p-0.5 ring-1 ring-outline-variant/60"
+        value={`${mode}:${accent}`}
+        onValueChange={(next) => {
+          if (!next) return
+          const [nextMode, nextAccent] = next.split(':') as [ThemeMode, ThemeAccent]
+          if (!ARCHIVED_ACCENTS.includes(nextAccent)) onSelect(nextMode, nextAccent)
+        }}
       >
         {THEME_OPTIONS.map((opt) => {
           const archived = ARCHIVED_ACCENTS.includes(opt.accent)
-          const selected = opt.mode === mode && opt.accent === accent
           return (
-            <button
+            <ToggleGroup.Item
               key={`${opt.mode}-${opt.accent}`}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              aria-disabled={archived}
-              onClick={() => !archived && onSelect(opt.mode, opt.accent)}
-              className={cn(
-                'inline-flex h-7 items-center gap-1.5 rounded-full px-2 text-[12px] font-medium transition-colors duration-100',
-                archived ? 'cursor-not-allowed opacity-35' : 'cursor-pointer',
-                selected
-                  ? 'bg-surface-floating text-on-surface shadow-xs'
-                  : 'text-on-surface-muted hover:text-on-surface'
-              )}
+              value={`${opt.mode}:${opt.accent}`}
+              disabled={archived}
             >
               <span
                 aria-hidden="true"
@@ -104,50 +90,30 @@ export function ThemeSwitch({
                 />
               </span>
               <span>{THEME_LABELS[opt.mode]}</span>
-            </button>
+            </ToggleGroup.Item>
           )
         })}
-      </div>
-    </div>
+      </ToggleGroup.Root>
+    </Settings.Row>
   )
 }
 
 /** Comfortable ⇄ compact: resizes controls and table rows app-wide. */
 export function DensitySwitch({ density, onChange }: { density: Density; onChange: (d: Density) => void }) {
   return (
-    <div className="mb-1 flex flex-wrap items-center justify-between gap-2 px-2 py-1">
+    <Settings.Row>
       <span className="type-label text-on-surface-muted">Densidad</span>
-      <div
-        role="radiogroup"
+      <SegmentedControl
+        width="responsive"
         aria-label="Densidad"
-        className="flex rounded-full bg-surface-dialog p-0.5 ring-1 ring-outline-variant/60"
-      >
-        {(
-          [
-            ['comfortable', 'density_medium', 'Cómoda'],
-            ['compact', 'density_small', 'Compacta'],
-          ] as const
-        ).map(([value, icon, label]) => (
-          <Tooltip key={value} content={label}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={density === value}
-              aria-label={label}
-              onClick={() => onChange(value)}
-              className={cn(
-                'inline-flex h-6 w-8 cursor-pointer items-center justify-center rounded-full transition-colors duration-100',
-                density === value
-                  ? 'bg-surface-floating text-on-surface shadow-xs'
-                  : 'text-on-surface-muted hover:text-on-surface'
-              )}
-            >
-              <Icon name={icon} size={15} />
-            </button>
-          </Tooltip>
-        ))}
-      </div>
-    </div>
+        value={density}
+        onChange={onChange}
+        options={[
+          { value: 'comfortable', label: 'Cómoda', icon: 'density_medium' },
+          { value: 'compact', label: 'Compacta', icon: 'density_small' },
+        ]}
+      />
+    </Settings.Row>
   )
 }
 
@@ -170,12 +136,11 @@ export function SettingsDialog({
     onOpenChange(nextOpen)
   }
 
-  function handleRestart() {
-    if (hasActiveQuiz && !confirmQuizRestart) {
+  function handleRestartClick() {
+    if (hasActiveQuiz) {
       setConfirmQuizRestart(true)
       return
     }
-    setConfirmQuizRestart(false)
     swUpdater.applyUpdate()
   }
 
@@ -190,13 +155,18 @@ export function SettingsDialog({
         <AppInstall.Trigger variant="tonal" size="lg">
           Instalar aplicación
         </AppInstall.Trigger>
-        <Section label="Apariencia">
-          <ThemeSwitch mode={theme} accent={accent} onSelect={onSelectTheme} />
-          <DensitySwitch density={density} onChange={onDensityChange} />
-        </Section>
 
-        <Section label="Actualizaciones">
-          <div className="flex flex-col gap-2 px-2 py-1">
+        <Settings.Section aria-labelledby="settings-appearance">
+          <Settings.Heading id="settings-appearance">Apariencia</Settings.Heading>
+          <Settings.Body>
+            <ThemeSwitch mode={theme} accent={accent} onSelect={onSelectTheme} />
+            <DensitySwitch density={density} onChange={onDensityChange} />
+          </Settings.Body>
+        </Settings.Section>
+
+        <Settings.Section aria-labelledby="settings-updates">
+          <Settings.Heading id="settings-updates">Actualizaciones</Settings.Heading>
+          <Settings.Body className="gap-2 px-3 py-2.5">
             <p role="status" aria-live="polite" className="text-xs leading-relaxed text-on-surface-variant">
               {UPDATE_STATUS_TEXT[sw.status]}
             </p>
@@ -215,72 +185,73 @@ export function SettingsDialog({
                   variant="filled"
                   size="sm"
                   disabled={sw.status === 'restarting'}
-                  onClick={handleRestart}
+                  onClick={handleRestartClick}
                 >
                   Reiniciar para actualizar
                 </Button>
               )}
             </div>
-            {confirmQuizRestart && hasActiveQuiz && (
-              <div className="rounded-xl bg-surface-container-high p-2.5 text-xs text-on-surface ring-1 ring-outline-variant/60">
-                <p className="font-medium">
-                  Tienes un intento en curso sin guardar. Puedes terminar tu práctica antes de reiniciar, o confirmar
-                  si deseas reiniciar ahora.
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setConfirmQuizRestart(false)
-                      handleOpenChange(false)
-                    }}
-                  >
-                    Seguir con el intento
-                  </Button>
-                  <Button variant="danger" size="sm" onClick={handleRestart}>
-                    Confirmar reinicio
-                  </Button>
-                </div>
-              </div>
-            )}
-          </div>
-        </Section>
+            <ConfirmDialog
+              open={confirmQuizRestart && hasActiveQuiz}
+              onOpenChange={setConfirmQuizRestart}
+              title="Tienes un intento en curso"
+              description="Si reinicias ahora para actualizar, perderás las respuestas actuales sin guardar."
+              cancelLabel="Seguir con el intento"
+              confirmLabel="Confirmar reinicio"
+              tone="danger"
+              onConfirm={() => {
+                setConfirmQuizRestart(false)
+                swUpdater.applyUpdate()
+              }}
+            />
+          </Settings.Body>
+        </Settings.Section>
 
-        <Section label="Datos locales">
-          <div className="flex flex-wrap gap-2 p-1">
-            <Button
-              variant="danger"
-              onClick={() => {
+        <Settings.Section aria-labelledby="settings-local-data">
+          <Settings.Heading id="settings-local-data">Datos locales</Settings.Heading>
+          <Settings.Body className="p-2">
+            <ConfirmDialog
+              trigger={
+                <Button variant="danger">
+                  <Icon name="delete_outline" size={16} />
+                  Reiniciar progreso
+                </Button>
+              }
+              title="¿Reiniciar progreso?"
+              description="Se borrarán tus lecciones leídas, capítulos aprobados, marcadores y estadísticas guardadas en este navegador."
+              cancelLabel="Cancelar"
+              confirmLabel="Reiniciar progreso"
+              tone="danger"
+              onConfirm={() => {
                 onResetProgress()
                 onOpenChange(false)
               }}
-            >
-              <Icon name="delete_outline" size={16} />
-              Reiniciar progreso
-            </Button>
-          </div>
-        </Section>
+            />
+          </Settings.Body>
+        </Settings.Section>
 
-        <Section label="Desarrollador">
-          <a
-            href="https://github.com/ayanoteaspoon"
-            target="_blank"
-            rel="noreferrer"
-            className="flex min-h-11 items-center justify-between gap-2 rounded-xl px-2 text-sm hover:bg-surface-container-high"
-          >
-            <span className="font-semibold text-on-surface">@ayanoteaspoon</span>
-            <span className="flex items-center gap-1 text-xs text-on-surface-variant">
-              GitHub <Icon name="open_in_new" size={14} />
-            </span>
-          </a>
-          <Button variant="surface" asChild>
-            <a href="https://github.com/ayanoteaspoon/protocol-clase-b" target="_blank" rel="noreferrer">
-              <Icon name="code" size={16} />
-              Código fuente
+        <Settings.Section aria-labelledby="settings-developer">
+          <Settings.Heading id="settings-developer">Desarrollador</Settings.Heading>
+          <Settings.Body>
+            <a
+              href="https://github.com/ayanoteaspoon"
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-h-11 items-center justify-between gap-2 rounded-xl px-2 text-sm hover:bg-surface-container-high"
+            >
+              <span className="font-semibold text-on-surface">@ayanoteaspoon</span>
+              <span className="flex items-center gap-1 text-xs text-on-surface-variant">
+                GitHub <Icon name="open_in_new" size={14} />
+              </span>
             </a>
-          </Button>
-        </Section>
+            <Button variant="surface" asChild>
+              <a href="https://github.com/ayanoteaspoon/protocol-clase-b" target="_blank" rel="noreferrer">
+                <Icon name="code" size={16} />
+                Código fuente
+              </a>
+            </Button>
+          </Settings.Body>
+        </Settings.Section>
       </DialogContent>
     </Dialog>
   )
