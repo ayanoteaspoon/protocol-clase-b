@@ -28,16 +28,16 @@ export function ReadingProgress({ viewport, onRead }: ReadingProgressProps) {
   }, [viewport, onRead])
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10">
-      <div
-        role="progressbar"
-        aria-label="Lectura de la lección"
-        aria-valuenow={percent}
-        className="h-1 w-full bg-outline-variant/50"
-      >
+    <div
+      className="pointer-events-none absolute inset-0 z-10"
+      role="progressbar"
+      aria-label="Lectura de la lección"
+      aria-valuenow={percent}
+    >
+      <div className="h-1 w-full bg-outline-variant/50 sm:hidden">
         <div className="h-full origin-left bg-primary" style={{ transform: `scaleX(${percent / 100})` }} />
       </div>
-      <div aria-hidden="true" className="absolute inset-y-[12%] left-0.5 w-2 sm:left-2 sm:w-3">
+      <div aria-hidden="true" className="absolute inset-y-[12%] left-2 hidden w-3 sm:block">
         <div className="h-full w-1.5 bg-on-surface/25 [mask-image:repeating-linear-gradient(to_bottom,black_0_2px,transparent_2px_9px)] sm:w-2" />
         <div
           className="absolute h-1 w-full -translate-y-1/2 rounded-full bg-primary-ink"

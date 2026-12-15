@@ -1,3 +1,4 @@
+import { optionLabel, optionShortcut } from '@/lib/answer-options'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Alert,
@@ -28,6 +29,7 @@ import {
 import { TOPIC_MAP, TOPICS } from '@/data/topics'
 import {
   computeTopicBreakdown,
+  filterPracticeQuestions,
   OFFICIAL_EXAM_QUESTIONS,
   OFFICIAL_MAX_SCORE,
   OFFICIAL_PASS_SCORE,
@@ -44,8 +46,6 @@ export interface ExamViewProps {
   onToggleBookmark: (questionId: string) => void
   onOpenManual: (chapter: number, page?: number | null) => void
 }
-
-const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 function formatClock(totalSec: number): string {
   const clamped = Math.max(0, totalSec)
@@ -102,10 +102,10 @@ export function ExamView({
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return
 
-      const num = Number(e.key)
-      if (num >= 1 && num <= currentQuestion.options.length) {
+      const optionIndex = optionShortcut(e.key, currentQuestion.options.length)
+      if (optionIndex !== undefined) {
         e.preventDefault()
-        dispatch({ type: 'SELECT_OPTION', optionIndex: num - 1 })
+        dispatch({ type: 'SELECT_OPTION', optionIndex })
         return
       }
       if (e.key === 'ArrowRight') {
@@ -137,6 +137,10 @@ export function ExamView({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [handleKeyDown])
 
+  const hasPracticeQuestions = useMemo(
+    () => filterPracticeQuestions(QUESTIONS, { topic: customTopic, filter: customFilter }, progress).length > 0,
+    [customTopic, customFilter, progress]
+  )
   const missedCount = useMemo(
     () => Object.values(progress.questions).filter((s) => !s.lastCorrect || s.correct < s.attempts).length,
     [progress.questions]
@@ -281,9 +285,19 @@ export function ExamView({
                         ))}
                       </div>
                     </div>
+                    <div role="status" className="text-sm text-on-surface-variant empty:hidden">
+                      {!hasPracticeQuestions && (
+                        customFilter === 'missed' && !missedCount
+                          ? 'Aún no tienes preguntas falladas. Elige otro filtro para practicar.'
+                          : customFilter === 'bookmarked' && !bookmarkedCount
+                            ? 'Aún no tienes preguntas guardadas. Guarda una en el banco o elige otro filtro.'
+                            : 'No hay preguntas para esta combinación. Cambia el filtro o el capítulo.'
+                      )}
+                    </div>
                   </CardContent>
                   <CardFooter>
                     <Button
+                      disabled={!hasPracticeQuestions}
                       variant="tonal"
                       size="lg"
                       className="w-full"
@@ -492,7 +506,7 @@ export function ExamView({
                                 )}
                               >
                                 <div className="flex items-start gap-2.5">
-                                  <span className="font-mono text-xs font-semibold">{OPTION_LETTERS[idx]}.</span>
+                                  <span className="font-mono text-xs font-semibold">{optionLabel(idx)}.</span>
                                   <span className="flex-1">{opt}</span>
                                   {isCorrect && <Icon name="check_circle" size={16} className="shrink-0" />}
                                   {!isCorrect && isSelected && <Icon name="cancel" size={16} className="shrink-0" />}
@@ -673,7 +687,7 @@ export function ExamView({
                           )}
                         >
                           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-container-highest font-mono text-xs font-semibold text-on-surface">
-                            {OPTION_LETTERS[idx]}
+                            {optionLabel(idx)}
                           </span>
                           <span className="flex-1 pt-0.5">
                             <span className="block">{opt}</span>
@@ -744,7 +758,7 @@ export function ExamView({
                       <span>Anterior</span>
                     </Button>
                     <span className="hidden font-mono text-[11px] text-on-surface-muted md:inline">
-                      Atajos: 1–{q.options.length} elegir · ←/→ navegar · F marcar
+                      Atajos: {q.options.length >= 10 ? '1–9 y 0' : `1–${q.options.length}`} elegir · ←/→ navegar · F marcar
                     </span>
                   </div>
 

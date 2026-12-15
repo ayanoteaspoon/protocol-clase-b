@@ -17,3 +17,10 @@
 }
 
 @custom-variant split-hero (@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 32rem));
+
+@theme inline {
+  --color-path-done: var(--path-done);
+}
+
+:root { --path-done: #047857; }
+.dark { --path-done: #34d399; }

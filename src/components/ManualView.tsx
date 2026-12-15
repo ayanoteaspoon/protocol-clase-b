@@ -12,7 +12,6 @@ import {
   Icon,
   Input,
   Page,
-  Progress,
   Switch,
 } from '@teaspoonlabs/protocol-apds'
 import { ReadingProgress } from './ReadingProgress'
@@ -330,6 +329,12 @@ export function ManualView({
   const nextChapter = STUDY_CHAPTERS[current.chapter]
   const last = lessonIdx === current.lessons.length - 1
   const passed = passes[current.chapter]
+  function resumePath() {
+    if (next.kind === 'lesson') open(next.chapter, next.lessonIndex)
+    else if (next.kind === 'boss-quiz') launchChapterQuiz(next.chapter)
+    else open(resume)
+  }
+
   function previousLesson() {
     if (lessonIdx > 0) open(current, lessonIdx - 1)
     else if (previousChapter) open(previousChapter, previousChapter.lessons.length - 1)
@@ -365,11 +370,11 @@ export function ManualView({
         </Page.Leading>
         <Page.Actions>
           {!activeLesson && (
-            <Button variant="tonal" size="sm" onClick={() => open(resume)}>
+            <Button variant="tonal" size="sm" className="min-h-[44px]" onClick={resumePath}>
               <Icon name="route" size={15} /> {next.kind === 'complete' ? 'Meta' : 'Retomar'}
             </Button>
           )}
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-on-surface-variant">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs text-on-surface-variant">
             Modo libre
             <Switch checked={freeMode} onCheckedChange={setFreeMode} />
           </label>
@@ -455,15 +460,22 @@ export function ManualView({
                           <NotionMarkdown content={activeLesson.markdown} highlight={view.highlight} />
                         </CardContent>
                       </Card>
+                      <div role="status" className="min-h-5 text-center text-sm font-semibold text-path-done">
+                        {canRead && readLessons[activeLesson.id] && (
+                          last && !passed
+                            ? 'Leída · Control disponible'
+                            : last && !nextChapter ? 'Leída · Fin del manual' : 'Leída · Siguiente lección disponible'
+                        )}
+                      </div>
                       <p className="text-center text-xs text-on-surface-muted">
                         Apuntes del Libro para la Conducción en Chile · Clase B · CONASET, julio de 2024
                       </p>
                     </article>
                   ) : (
-                    <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
+                    <div className="grid items-start gap-2 lg:gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
                       <nav
                         aria-label="Capítulos"
-                        className="sticky top-0 z-10 grid grid-cols-9 gap-1 bg-surface py-1 lg:top-4 lg:grid-cols-1"
+                        className="sticky top-0 z-10 flex min-w-0 gap-1 overflow-x-auto bg-surface py-1 lg:top-4 lg:grid lg:grid-cols-1"
                       >
                         {TOPICS.map((topic, i) => {
                           const ch = STUDY_CHAPTERS[i]!
@@ -477,7 +489,7 @@ export function ManualView({
                               aria-current={selected ? 'step' : undefined}
                               aria-label={`Capítulo ${ch.chapter}, ${ch.title}${locked ? ', bloqueado' : passes[ch.chapter] ? ', aprobado' : ''}`}
                               className={cn(
-                                'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-sm font-medium lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3',
+                                'flex min-h-[44px] min-w-[44px] flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-sm font-medium lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3',
                                 selected
                                   ? 'bg-primary-container text-on-primary-container'
                                   : 'text-on-surface-variant hover:bg-surface-container-high'
@@ -493,7 +505,7 @@ export function ManualView({
                           )
                         })}
                       </nav>
-                      <div className="min-w-0">
+                      <div className="min-w-0 space-y-2">
                         {freeMode && (
                           <p className="mb-4 text-sm text-on-surface-variant">
                             Puedes explorar cualquier lección. Los controles solo cuentan si completaste las lecturas y
@@ -503,13 +515,26 @@ export function ManualView({
                         {STUDY_CHAPTERS.map((ch, i) => {
                           const chapterRead = ch.lessons.filter((l) => readLessons[l.id]).length
                           const locked = !isChapterUnlocked(ch.chapter, passes, freeMode)
+                          if (locked) {
+                            return (
+                              <section key={ch.chapter} data-chapter={ch.chapter} className="scroll-mt-16 lg:scroll-mt-4">
+                                <h2 className="flex items-center gap-3 rounded-xl bg-surface-container px-3 py-3 text-sm text-on-surface-variant">
+                                  <Icon name="lock" size={18} />
+                                  <span><span className="block text-xs">Capítulo {ch.chapter} · Bloqueado</span>{ch.title}</span>
+                                </h2>
+                              </section>
+                            )
+                          }
                           return (
                             <section key={ch.chapter} data-chapter={ch.chapter} className="scroll-mt-16 lg:scroll-mt-4">
-                              <div className="relative z-[1] rounded-2xl bg-surface-container px-5 py-4">
+                              <div className="relative z-[1] rounded-2xl bg-surface-container px-3 py-2 sm:px-5 sm:py-4">
                                 <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                                  <span className="flex items-center gap-2 uppercase tracking-widest text-primary-ink">
+                                  <span className={cn(
+                                    'flex items-center gap-2 uppercase tracking-widest',
+                                    passes[ch.chapter] ? 'text-path-done' : 'text-primary-ink'
+                                  )}>
                                     <Icon
-                                      name={passes[ch.chapter] ? 'check_circle' : locked ? 'lock' : TOPICS[i].icon}
+                                      name={passes[ch.chapter] ? 'check_circle' : TOPICS[i].icon}
                                       size={16}
                                     />
                                     Capítulo {ch.chapter}
@@ -518,17 +543,10 @@ export function ManualView({
                                     {chapterRead}/{ch.lessons.length} lecciones
                                   </span>
                                 </div>
-                                <h2 className="my-2 text-xl font-semibold tracking-tight sm:text-2xl">{ch.title}</h2>
-                                {locked ? (
-                                  <button
-                                    className="cursor-pointer text-left text-xs text-on-surface-variant hover:underline"
-                                    onClick={() => open(resume)}
-                                  >
-                                    Aprueba el control anterior para avanzar · Volver al capítulo {resume.chapter}
-                                  </button>
-                                ) : (
-                                  <Progress value={(100 * chapterRead) / ch.lessons.length} />
-                                )}
+                                <h2 className="my-1 text-base font-semibold tracking-tight sm:text-2xl">{ch.title}</h2>
+                                <div className="h-1.5 overflow-hidden rounded-full bg-outline-variant" aria-hidden="true">
+                                  <div className="h-full bg-path-done" style={{ width: `${100 * chapterRead / ch.lessons.length}%` }} />
+                                </div>
                               </div>
                               <ChapterPath
                                 chapter={ch}
@@ -562,7 +580,7 @@ export function ManualView({
                 variant="ghost"
                 aria-label="Volver a la ruta"
                 onClick={() => open(unlocked ? current : resume)}
-                className="min-h-11 px-2"
+                className="min-h-[44px] px-2"
               >
                 <Icon name="route" size={18} />
                 <span className="hidden sm:inline">Volver a la ruta</span>
@@ -575,7 +593,7 @@ export function ManualView({
                     aria-label="Lección anterior"
                     disabled={!lessonIdx && !previousChapter}
                     onClick={previousLesson}
-                    className="min-h-11 px-3"
+                    className="min-h-[44px] min-w-[44px] px-3"
                   >
                     <Icon name="arrow_back" size={18} />
                     <span className="hidden sm:inline">Anterior</span>
@@ -584,7 +602,7 @@ export function ManualView({
                     variant="filled"
                     onClick={advance}
                     disabled={!readLessons[activeLesson.id]}
-                    className="min-h-11 px-3 sm:px-5"
+                    className="min-h-[44px] px-3 sm:px-5"
                   >
                     {last && !passed ? 'Iniciar control' : last && !nextChapter ? 'Ver ruta' : 'Siguiente lección'}
                     <Icon name={last && !passed ? 'quiz' : 'arrow_forward'} size={17} />

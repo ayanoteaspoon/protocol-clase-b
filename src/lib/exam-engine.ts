@@ -3,6 +3,7 @@ import type {
   AnswerRecord,
   ExamConfig,
   ExamState,
+  PracticeFilter,
   Question,
   ReviewExamSession,
   TopicSlug,
@@ -73,6 +74,15 @@ export function buildPracticeQuestions(
     return buildOfficialExamQuestions(pool, rng)
   }
 
+  const filtered = filterPracticeQuestions(pool, config, progress)
+  return shuffle(filtered, rng).slice(0, Math.max(1, config.count))
+}
+
+export function filterPracticeQuestions(
+  pool: readonly Question[],
+  config: { topic: TopicSlug | 'all'; filter: PracticeFilter },
+  progress: UserProgress
+): Question[] {
   let filtered = pool.filter((q) => (config.topic === 'all' ? true : q.topic === config.topic))
 
   switch (config.filter) {
@@ -98,7 +108,7 @@ export function buildPracticeQuestions(
       break
   }
 
-  return shuffle(filtered, rng).slice(0, Math.max(1, config.count))
+  return filtered
 }
 
 export function scoreExam(

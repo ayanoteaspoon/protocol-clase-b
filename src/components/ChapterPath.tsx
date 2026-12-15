@@ -41,13 +41,13 @@ function RoadSegment({ index, traveled, edge }: { index: number; traveled: boole
       <path
         d={bend}
         vectorEffect="non-scaling-stroke"
-        className={traveled ? 'stroke-primary-ink/20' : 'stroke-outline-variant/60'}
+        className={traveled ? 'stroke-path-done/20' : 'stroke-outline-variant/60'}
         strokeWidth="19"
       />
       <path
         d={bend}
         vectorEffect="non-scaling-stroke"
-        className={traveled ? 'stroke-primary-ink' : 'stroke-on-surface-muted/70'}
+        className={traveled ? 'stroke-path-done' : 'stroke-on-surface-muted/70'}
         strokeWidth="2"
         strokeDasharray="7 7"
       />
@@ -90,12 +90,12 @@ export function ChapterPath({
       {/* Equal-height rows join the road at each node, even when a long title wraps. */}
       <ol
         aria-label={`Ruta del capítulo ${chapter.chapter}`}
-        className="isolate grid auto-rows-fr [--road:7rem] @min-[22rem]:[--road:9rem] @min-[34rem]:[--road:100%]"
+        className="isolate grid auto-rows-fr [--road:4.5rem] @min-[34rem]:[--road:100%]"
       >
         {steps.map((step, index) => {
           const quiz = index === steps.length - 1
           const selected = step.key === selectedLesson
-          const active = selected || (index === current && !selectedLesson)
+          const active = index === current
           const x = getStepXPercent(index)
           const leftLabel = x === 72 || (x === 50 && getStepXPercent(index + 1) === 72)
           const { icon, action } = getStepContent(
@@ -105,15 +105,15 @@ export function ChapterPath({
 
           return (
             <li key={step.key} className="relative">
-              {index === 0 && <RoadSegment index={index} edge="start" traveled={step.unlocked} />}
-              <RoadSegment index={index} traveled={step.done} edge={quiz ? 'end' : undefined} />
+              {index === 0 && <RoadSegment index={index} edge="start" traveled={step.done && step.unlocked} />}
+              <RoadSegment index={index} traveled={step.done && step.unlocked} edge={quiz ? 'end' : undefined} />
               <button
                 type="button"
                 disabled={!step.unlocked}
                 aria-current={selected ? 'location' : active ? 'step' : undefined}
                 onClick={step.open}
                 className={cn(
-                  'group relative flex h-full min-h-32 w-full items-center py-4 pr-1 pl-[var(--road)] text-left outline-none enabled:cursor-pointer',
+                  'group relative flex h-full min-h-16 w-full items-center py-2 @min-[34rem]:min-h-32 @min-[34rem]:py-4 pr-1 pl-[var(--road)] text-left outline-none enabled:cursor-pointer',
                   leftLabel
                     ? '@min-[34rem]:justify-end @min-[34rem]:pr-[calc(50%+3.25rem)] @min-[34rem]:pl-1 @min-[34rem]:text-right'
                     : '@min-[34rem]:pl-[calc(50%+3.25rem)]',
@@ -125,24 +125,24 @@ export function ChapterPath({
                   aria-hidden="true"
                   style={{ left: `calc(var(--road) * ${x / 100})` }}
                   className={cn(
-                    'absolute grid size-14 -translate-x-1/2 place-items-center border-2 shadow-[0_5px_0_var(--outline-variant)] @min-[22rem]:size-16',
+                    'absolute grid size-9 -translate-x-1/2 place-items-center border-2 shadow-[0_5px_0_var(--outline-variant)] @min-[34rem]:size-16',
                     'group-focus-visible:outline-2 group-focus-visible:outline-offset-[7px] group-focus-visible:outline-on-surface',
                     'motion-safe:transition-transform motion-safe:group-enabled:group-hover:-translate-y-1 motion-safe:group-enabled:group-active:translate-y-0.5',
                     quiz ? 'rounded-2xl' : 'rounded-full',
                     active
-                      ? 'border-primary bg-primary text-on-primary ring-8 ring-primary-ink/15 shadow-[0_5px_0_color-mix(in_srgb,var(--primary)_65%,black)]'
-                      : step.done
-                        ? 'border-primary-container-edge bg-primary-container text-on-primary-container'
+                      ? 'border-primary bg-primary text-on-primary ring-4 ring-primary-ink/15 shadow-[0_5px_0_color-mix(in_srgb,var(--primary)_65%,black)]'
+                      : step.done && step.unlocked
+                        ? 'border-path-done bg-path-done text-white [.dark_&]:text-black'
                         : 'border-outline-variant bg-surface-container-high text-on-surface-variant'
                   )}
                 >
-                  <Icon name={icon} size={active ? 32 : 25} filled={active || step.done} />
+                  <Icon name={icon} size={22} filled={active || step.done} />
                 </span>
-                <span className="relative flex max-w-[18rem] flex-col gap-1">
+                <span className="relative flex flex-col @min-[34rem]:max-w-[18rem] @min-[34rem]:gap-1">
                   <span className="type-label text-on-surface-muted">{step.label}</span>
                   <span
                     className={cn(
-                      'text-sm leading-snug font-bold text-balance @min-[22rem]:text-base',
+                      'text-sm leading-snug font-bold text-balance @min-[34rem]:text-base',
                       step.unlocked ? 'text-on-surface' : 'text-on-surface-variant'
                     )}
                   >
@@ -151,10 +151,10 @@ export function ChapterPath({
                   <span
                     className={cn(
                       'text-xs font-semibold group-enabled:group-hover:underline',
-                      active || step.done ? 'text-primary-ink' : 'text-on-surface-muted'
+                      step.done && step.unlocked ? 'text-path-done' : active ? 'text-primary-ink' : 'text-on-surface-variant'
                     )}
                   >
-                    {selected ? 'Estás aquí' : action}
+                    {selected ? `Estás aquí · ${step.done ? 'Leída' : step.unlocked ? 'En lectura' : 'Solo consulta'}` : action}
                   </span>
                 </span>
               </button>

@@ -1,3 +1,4 @@
+import { optionLabel } from '@/lib/answer-options'
 import { useMemo, useState } from 'react'
 import {
   Badge,
@@ -26,7 +27,6 @@ export interface QuestionBankViewProps {
   onOpenManual: (chapter: number, page?: number | null) => void
 }
 
-const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 const PAGE_SIZE = 20
 
 export function QuestionBankView({
@@ -255,7 +255,7 @@ export function QuestionBankView({
                                 )}
                               >
                                 <div className="flex items-start gap-2.5">
-                                  <span className="font-mono text-xs font-semibold">{OPTION_LETTERS[idx]}.</span>
+                                  <span className="font-mono text-xs font-semibold">{optionLabel(idx)}.</span>
                                   <span className="flex-1">{opt}</span>
                                   {showAnswer && isCorrect && (
                                     <Icon name="check_circle" size={16} className="shrink-0" />
