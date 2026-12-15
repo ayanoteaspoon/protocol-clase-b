@@ -1,13 +1,35 @@
 # Clase B
 
-Static Chilean Class B study app. The public bank contains 227 original study questions grounded in the February 2026 CONASET handbook. Thirteen drafts awaiting regulatory review are excluded. These are study questions, with no claim to be the reserved official examination.
+**Live demo:** [https://claseb.teaspoon.cl](https://claseb.teaspoon.cl)
 
-The reader contains 31 lessons adapted from the July 2024 handbook. Its edition is distinct from each question's source citation. Post-lesson practice and daily review use bundled original items and fixed answer keys. Progress is saved locally in the browser. No live model, server or analytics is required.
+An offline-capable Chilean Class B driving theory study PWA built with React, TypeScript, Vite, and Three.js. Progress and preferences are stored locally in the browser with no backend, live AI, or analytics.
 
-The final-exam route remains gated pending explicit approval of its pool. Existing learning progress remains compatible. No legacy question database, scraped question dump or copied question images are part of this tip. Database rebuild/export commands fail closed.
+> **Independence notice:** This is an independent study tool, not an official CONASET or municipal examination. Study questions are original items written for practice and do not represent the reserved official test.
 
-Run `npm ci`, `npm test`, and `npm run build`. Deployment uses the existing GitHub Actions workflow for main and Cloudflare Pages.
+## What is shipped
+
+- **Guided handbook reader:** 31 lessons across 9 chapters adapted from the July 2024 CONASET handbook, with progress tracking and lesson drills (124 original drill items).
+- **Concept-grounded practice bank:** 227 original multiple-choice questions grounded in the February 2026 CONASET handbook, 21 original SVG question visuals, and compact mobile feedback with expandable source references. Thirteen drafts awaiting regulatory review are excluded.
+- **Daily recall (*Repaso del día*):** Static spaced-recall review drawn from completed lessons.
+- **Interactive blind-spot explorer:** Low-poly WebGL2 cyclist blind-spot scene in Chapter 2 (*Los espejos y los puntos ciegos*), with pointer-hover look on desktop, one-finger drag on touch devices, keyboard arrows, and an asset-free 2D SVG fallback.
+- **Offline PWA with explicit updates:** Prompted service worker lifecycle with manual update checks and safe restart handling in *Ajustes* so active quiz attempts are never discarded silently.
+- **Honest gating:** The timed final-exam route remains gated until its full validated pool is approved. No legacy question database, scraped dumps, or copied third-party images are included in this release.
+
+## Architecture & key modules
+
+- **Static-only delivery:** All content, SVG visuals, and subsetted icon fonts are bundled at build time and deployed via GitHub Actions to Cloudflare Pages, with `Cache-Control: no-cache, must-revalidate` on the service worker and entry manifests.
+- **Service worker update lifecycle:** [`src/lib/sw-update.ts`](src/lib/sw-update.ts) — idempotent registration, foreground check deduplication, `controllerchange` first-install guard, and active-quiz deferral.
+- **3D blind-spot scene & 2D fallback:** [`src/components/blind-spot/BlindSpot.tsx`](src/components/blind-spot/BlindSpot.tsx) — lazy-loaded Three.js WebGL2 scene with procedural geometry and an inline SVG plan fallback.
+- **Guided progression:** [`src/lib/learning-path.ts`](src/lib/learning-path.ts) — deterministic lesson, chapter checkpoint, and final-exam unlock state derived from local storage.
+
+## Local development
+
+```bash
+npm ci
+npm test
+npm run build
+```
 
 ## Attribution
 
-The handbook is authored by Comisión Nacional de Seguridad de Tránsito (CONASET). Its credit page authorizes reproduction, transmission and storage of its text, including its cover. See the [official handbook portal](https://mejoresconductores.conaset.cl/). This permission is not attributed to third-party question banks. Static question visuals and the dashboard guide are original artwork. Interface uses Protocol APDS and its bundled font attribution.
+The driving handbook is authored by Comisión Nacional de Seguridad de Tránsito (CONASET); see the [official handbook portal](https://mejoresconductores.conaset.cl/). Static question visuals, the dashboard guide, and the 3D/2D blind-spot diagrams are original artwork. The interface uses Protocol APDS and its bundled Material Symbols font attribution.

@@ -14,6 +14,7 @@ import {
   Page,
   Switch,
 } from '@teaspoonlabs/protocol-apds'
+import { BlindSpot } from './blind-spot/BlindSpot'
 import { LessonDrill } from './LessonDrill'
 import { DailyReviewCard } from './DailyReviewCard'
 import { ReadingProgress } from './ReadingProgress'
@@ -123,7 +124,7 @@ function isTableBlock(block: string): boolean {
  * Full theme-aware Notion-style GFM Markdown renderer:
  * Headings, responsive tables, styled callout boxes, bullet/numbered lists, inline formatting.
  */
-function NotionMarkdown({ content, highlight }: { content: string; highlight?: string }) {
+function NotionMarkdown({ content, highlight, lessonId }: { content: string; highlight?: string; lessonId: string }) {
   const blocks = content.split(/\n{2,}/)
 
   return (
@@ -199,6 +200,7 @@ function NotionMarkdown({ content, highlight }: { content: string; highlight?: s
               >
                 {renderInline(block.slice(3), highlight)}
               </h2>
+              {lessonId === 'ch2-l3' && block === '## Los espejos y los puntos ciegos' && <BlindSpot />}
             </Fragment>
           )
         }
@@ -539,7 +541,11 @@ export function ManualView({
                               </figcaption>
                             </figure>
                           )}
-                          <NotionMarkdown content={activeLesson.markdown} highlight={view.highlight} />
+                          <NotionMarkdown
+                            content={activeLesson.markdown}
+                            highlight={view.highlight}
+                            lessonId={activeLesson.id}
+                          />
                         </CardContent>
                       </Card>
                       <div role="status" className="min-h-5 text-center text-sm font-semibold text-path-done">

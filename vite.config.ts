@@ -11,7 +11,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       manifest: false,
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
+      injectRegister: null,
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,webmanifest,png,jpg,svg,webp}'],
         navigateFallback: 'index.html',

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   AppInstall,
   ARCHIVED_ACCENTS,
@@ -16,6 +17,18 @@ import {
   type ThemeMode,
 } from '@teaspoonlabs/protocol-apds'
 import { THEME_LABELS } from '@/data/appearance'
+import { swUpdater, useSwUpdate, type SwUpdateStatus } from '@/lib/sw-update'
+
+const UPDATE_STATUS_TEXT: Record<SwUpdateStatus, string> = {
+  idle: 'Comprueba si hay una versión más reciente.',
+  checking: 'Buscando actualización…',
+  'up-to-date': 'Ya tienes la versión más reciente.',
+  'update-available': 'Hay una nueva versión lista para instalar.',
+  restarting: 'Reiniciando para actualizar…',
+  offline: 'Sin conexión. No se pudo comprobar si hay actualizaciones.',
+  unsupported: 'Las actualizaciones sin conexión no están disponibles en este navegador.',
+  error: 'No se pudo comprobar si hay actualizaciones.',
+}
 
 interface SettingsDialogProps {
   open: boolean
@@ -25,6 +38,7 @@ interface SettingsDialogProps {
   onSelectTheme: (mode: ThemeMode, accent: ThemeAccent) => void
   density: Density
   onDensityChange: (density: Density) => void
+  hasActiveQuiz?: boolean
   onResetProgress: () => void
 }
 
@@ -145,10 +159,28 @@ export function SettingsDialog({
   onSelectTheme,
   density,
   onDensityChange,
+  hasActiveQuiz = false,
   onResetProgress,
 }: SettingsDialogProps) {
+  const sw = useSwUpdate()
+  const [confirmQuizRestart, setConfirmQuizRestart] = useState(false)
+
+  function handleOpenChange(nextOpen: boolean) {
+    if (!nextOpen) setConfirmQuizRestart(false)
+    onOpenChange(nextOpen)
+  }
+
+  function handleRestart() {
+    if (hasActiveQuiz && !confirmQuizRestart) {
+      setConfirmQuizRestart(true)
+      return
+    }
+    setConfirmQuizRestart(false)
+    swUpdater.applyUpdate()
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="w-[min(92vw,460px)] gap-5">
         <DialogHeader>
           <DialogTitle>Ajustes</DialogTitle>
@@ -161,6 +193,58 @@ export function SettingsDialog({
         <Section label="Apariencia">
           <ThemeSwitch mode={theme} accent={accent} onSelect={onSelectTheme} />
           <DensitySwitch density={density} onChange={onDensityChange} />
+        </Section>
+
+        <Section label="Actualizaciones">
+          <div className="flex flex-col gap-2 px-2 py-1">
+            <p role="status" aria-live="polite" className="text-xs leading-relaxed text-on-surface-variant">
+              {UPDATE_STATUS_TEXT[sw.status]}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="surface"
+                size="sm"
+                disabled={sw.status === 'checking' || sw.status === 'restarting'}
+                onClick={() => void swUpdater.checkForUpdate(true)}
+              >
+                <Icon name="replay" size={16} />
+                Buscar actualización
+              </Button>
+              {sw.updateAvailable && (
+                <Button
+                  variant="filled"
+                  size="sm"
+                  disabled={sw.status === 'restarting'}
+                  onClick={handleRestart}
+                >
+                  Reiniciar para actualizar
+                </Button>
+              )}
+            </div>
+            {confirmQuizRestart && hasActiveQuiz && (
+              <div className="rounded-xl bg-surface-container-high p-2.5 text-xs text-on-surface ring-1 ring-outline-variant/60">
+                <p className="font-medium">
+                  Tienes un intento en curso sin guardar. Puedes terminar tu práctica antes de reiniciar, o confirmar
+                  si deseas reiniciar ahora.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setConfirmQuizRestart(false)
+                      handleOpenChange(false)
+                    }}
+                  >
+                    Seguir con el intento
+                  </Button>
+                  <Button variant="danger" size="sm" onClick={handleRestart}>
+                    Confirmar reinicio
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
         </Section>
 
         <Section label="Datos locales">

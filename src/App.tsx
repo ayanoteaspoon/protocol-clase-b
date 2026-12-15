@@ -522,6 +522,7 @@ function DrivingApp() {
               onSelectTheme={selectTheme}
               density={density}
               onDensityChange={setDensity}
+              hasActiveQuiz={exam.phase === 'active'}
               onResetProgress={() => {
                 resetProgress()
                 notify({ title: 'Progreso local reiniciado' })
