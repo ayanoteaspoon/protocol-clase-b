@@ -81,7 +81,8 @@ function DrivingApp() {
   const [manualChapter, setManualChapter] = useState<number>(1)
   const [manualTargetPage, setManualTargetPage] = useState<number | null>(null)
 
-  const { progress, recordExamCompletion, toggleBookmark, markLessonRead, resetProgress } = useExamProgress()
+  const { progress, recordExamCompletion, toggleBookmark, markLessonRead, markChapterPassed, resetProgress } =
+    useExamProgress()
   const [exam, dispatchExam] = useReducer(examReducer, { phase: 'idle' })
   const recordedExamIdRef = useRef<string | null>(null)
 
@@ -122,12 +123,22 @@ function DrivingApp() {
       }))
     )
 
-    notify({
-      title: exam.passed
-        ? `Aprobado: ${exam.score}/${exam.maxScore} pts`
-        : `Resultado: ${exam.score}/${exam.maxScore} pts (mín. ${exam.passThreshold})`,
-    })
-  }, [exam, notify, recordExamCompletion])
+    if (exam.passed && exam.config.chapterCheck) {
+      markChapterPassed(exam.config.chapterCheck)
+      notify({
+        title:
+          exam.config.chapterCheck < 9
+            ? `¡Cap. ${exam.config.chapterCheck} superado! Cap. ${exam.config.chapterCheck + 1} desbloqueado`
+            : `¡Completaste todos los capítulos del Manual CONASET!`,
+      })
+    } else {
+      notify({
+        title: exam.passed
+          ? `Aprobado: ${exam.score}/${exam.maxScore} pts`
+          : `Resultado: ${exam.score}/${exam.maxScore} pts (mín. ${exam.passThreshold})`,
+      })
+    }
+  }, [exam, markChapterPassed, notify, recordExamCompletion])
 
   const navigate = useCallback((section: NavSection) => {
     startTransition(() => setActiveSection(section))
@@ -420,6 +431,7 @@ function DrivingApp() {
                     chapter={manualChapter}
                     targetPage={manualTargetPage}
                     readLessons={progress.readLessons}
+                    passedChapters={progress.passedChapters}
                     onMarkLessonRead={markLessonRead}
                     onChapterChange={(ch) => {
                       setManualChapter(ch)

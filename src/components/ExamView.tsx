@@ -336,10 +336,28 @@ export function ExamView({
             </Badge>
           </Page.Leading>
           <Page.Actions>
+            {exam.passed && exam.config.chapterCheck && exam.config.chapterCheck < 9 && (
+              <Button
+                variant="filled"
+                size="sm"
+                onClick={() => {
+                  const nextCh = exam.config.chapterCheck! + 1
+                  dispatch({ type: 'RESET' })
+                  onOpenManual(nextCh)
+                }}
+              >
+                <span>Ir al Cap. {exam.config.chapterCheck + 1}</span>
+                <Icon name="arrow_forward" size={16} />
+              </Button>
+            )}
             <Button variant="ghost" size="sm" onClick={() => dispatch({ type: 'RESET' })}>
               Configurar otro
             </Button>
-            <Button variant="filled" size="sm" onClick={() => onLaunchExam(exam.config)}>
+            <Button
+              variant={exam.passed && exam.config.chapterCheck && exam.config.chapterCheck < 9 ? 'surface' : 'filled'}
+              size="sm"
+              onClick={() => onLaunchExam(exam.config)}
+            >
               <Icon name="replay" size={16} />
               <span>Repetir</span>
             </Button>

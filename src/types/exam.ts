@@ -71,6 +71,8 @@ export interface ExamConfig {
   filter: PracticeFilter
   count: number
   title: string
+  /** If set, passing this exam unlocks the next chapter in Aprender la Teoría. */
+  chapterCheck?: number
 }
 
 export interface AnswerRecord {
@@ -139,4 +141,5 @@ export interface UserProgress {
   bestStreak: number
   readPages: Record<number, boolean>
   readLessons: Record<string, boolean>
+  passedChapters: Record<number, boolean>
 }

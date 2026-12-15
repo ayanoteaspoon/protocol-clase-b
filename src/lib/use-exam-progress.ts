@@ -11,6 +11,7 @@ const EMPTY_PROGRESS: UserProgress = {
   bestStreak: 0,
   readPages: {},
   readLessons: {},
+  passedChapters: {},
 }
 
 function loadProgress(): UserProgress {
@@ -26,6 +27,7 @@ function loadProgress(): UserProgress {
       bestStreak: typeof parsed.bestStreak === 'number' ? parsed.bestStreak : 0,
       readPages: parsed.readPages ?? {},
       readLessons: parsed.readLessons ?? {},
+      passedChapters: parsed.passedChapters ?? {},
     }
   } catch {
     return EMPTY_PROGRESS
@@ -123,6 +125,16 @@ export function useExamProgress() {
     })
   }, [])
 
+  const markChapterPassed = useCallback((chapter: number) => {
+    setProgress((prev) => {
+      if (prev.passedChapters[chapter]) return prev
+      return {
+        ...prev,
+        passedChapters: { ...prev.passedChapters, [chapter]: true },
+      }
+    })
+  }, [])
+
   const resetProgress = useCallback(() => {
     setProgress(EMPTY_PROGRESS)
   }, [])
@@ -134,6 +146,7 @@ export function useExamProgress() {
     toggleBookmark,
     markPageRead,
     markLessonRead,
+    markChapterPassed,
     resetProgress,
   }
 }

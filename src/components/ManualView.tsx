@@ -15,6 +15,7 @@ import {
   Input,
   Page,
   Progress,
+  Switch,
 } from '@teaspoonlabs/protocol-apds'
 import rawLessons from '@/data/lessons.json'
 import { QUESTION_COUNTS_BY_TOPIC } from '@/data/question-bank'
@@ -28,6 +29,7 @@ export interface ManualViewProps {
   chapter: number
   targetPage?: number | null
   readLessons: Record<string, boolean>
+  passedChapters: Record<number, boolean>
   onMarkLessonRead: (lessonId: string) => void
   onChapterChange: (chapter: number) => void
   onLaunchExam: (config: ExamConfig) => void
@@ -261,15 +263,24 @@ export function ManualView({
   chapter,
   targetPage,
   readLessons,
+  passedChapters,
   onMarkLessonRead,
   onChapterChange,
   onLaunchExam,
 }: ManualViewProps) {
   const [search, setSearch] = useState('')
+  const [freeMode, setFreeMode] = useState(false)
+  const [lockedNotice, setLockedNotice] = useState<number | null>(null)
   const [mobileOutlineOpen, setMobileOutlineOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const current = STUDY_CHAPTERS.find((c) => c.chapter === chapter) ?? STUDY_CHAPTERS[0]!
   const [lessonIdx, setLessonIdx] = useState(0)
+
+  const isChapterUnlocked = useCallback(
+    (chNum: number) => freeMode || chNum <= 1 || Boolean(passedChapters[chNum - 1]),
+    [freeMode, passedChapters]
+  )
+  const currentChapterPassed = Boolean(passedChapters[current.chapter])
 
   // Match targetPage or first unread lesson when chapter changes
   useEffect(() => {
@@ -335,7 +346,8 @@ export function ManualView({
       topic: current.topic,
       filter: 'all',
       count: Math.min(8, topicQuestionCount),
-      title: `Verificación Cap. ${current.chapter} · ${current.title}`,
+      title: `Control Cap. ${current.chapter} · ${current.title}`,
+      chapterCheck: current.chapter,
     })
   }
 
@@ -349,9 +361,20 @@ export function ManualView({
           </Badge>
         </Page.Leading>
         <Page.Actions>
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface-variant">
+            <span className="hidden sm:inline">Modo libre</span>
+            <span className="sm:hidden">Libre</span>
+            <Switch
+              checked={freeMode}
+              onCheckedChange={(v) => {
+                setFreeMode(v)
+                setLockedNotice(null)
+              }}
+            />
+          </label>
           <Button variant="filled" size="sm" disabled={topicQuestionCount === 0} onClick={launchChapterQuiz}>
             <Icon name="quiz" size={16} />
-            <span className="hidden sm:inline">Comprobar Cap. {current.chapter}</span>
+            <span className="hidden sm:inline">Control Cap. {current.chapter}</span>
             <span className="sm:hidden">Quiz Cap. {current.chapter}</span>
           </Button>
         </Page.Actions>
@@ -424,20 +447,25 @@ export function ManualView({
                 {/* Chapter Pills: horizontal swipe strip on mobile, wrap on desktop */}
                 <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:flex-wrap lg:overflow-visible">
                   {TOPICS.map((t) => {
-                    const chData = STUDY_CHAPTERS.find((c) => c.chapter === t.chapter)
-                    const chDone = chData ? chData.lessons.every((l) => readLessons[l.id]) : false
+                    const unlocked = isChapterUnlocked(t.chapter)
+                    const passed = Boolean(passedChapters[t.chapter])
                     return (
                       <Button
                         key={t.chapter}
                         variant={t.chapter === current.chapter ? 'tonal' : 'surface'}
                         size="sm"
-                        className="shrink-0"
+                        className={cn('shrink-0', !unlocked && 'opacity-55')}
                         onClick={() => {
+                          if (!unlocked) {
+                            setLockedNotice(t.chapter)
+                            return
+                          }
+                          setLockedNotice(null)
                           onChapterChange(t.chapter)
                           setMobileOutlineOpen(false)
                         }}
                       >
-                        <Icon name={chDone ? 'check_circle' : t.icon} size={14} />
+                        <Icon name={passed ? 'check_circle' : !unlocked ? 'lock' : t.icon} size={14} />
                         <span>
                           {t.chapter}. {t.shortTitle}
                         </span>
@@ -445,6 +473,16 @@ export function ManualView({
                     )
                   })}
                 </div>
+
+                {lockedNotice !== null && (
+                  <Alert
+                    variant="warning"
+                    title={`Capítulo ${lockedNotice} bloqueado`}
+                  >
+                    Aprueba el control de 8 preguntas del <strong>Capítulo {lockedNotice - 1}</strong> para desbloquear
+                    el Capítulo {lockedNotice} (o activa <strong>Modo libre</strong> arriba para saltar).
+                  </Alert>
+                )}
 
                 {/* Mobile Collapsible Chapter Outline Toggle */}
                 <div className="lg:hidden">
@@ -554,21 +592,34 @@ export function ManualView({
                           </Button>
                         ) : (
                           <div className="flex flex-wrap items-center gap-2">
-                            <Button variant="filled" size="md" onClick={launchChapterQuiz}>
-                              <Icon name="quiz" size={16} />
-                              <span>Comprobar Cap. {current.chapter} (8 preg.)</span>
-                            </Button>
-                            {current.chapter < STUDY_CHAPTERS.length && (
-                              <Button
-                                variant="tonal"
-                                size="md"
-                                onClick={() => {
-                                  onMarkLessonRead(activeLesson.id)
-                                  onChapterChange(current.chapter + 1)
-                                }}
-                              >
-                                <span>Ir al Cap. {current.chapter + 1}</span>
-                                <Icon name="arrow_forward" size={16} />
+                            {currentChapterPassed || freeMode ? (
+                              <>
+                                <Button variant="surface" size="md" onClick={launchChapterQuiz}>
+                                  <Icon name="quiz" size={16} />
+                                  <span>Repetir Control Cap. {current.chapter}</span>
+                                </Button>
+                                {current.chapter < STUDY_CHAPTERS.length && (
+                                  <Button
+                                    variant="filled"
+                                    size="md"
+                                    onClick={() => {
+                                      onMarkLessonRead(activeLesson.id)
+                                      onChapterChange(current.chapter + 1)
+                                    }}
+                                  >
+                                    <span>Siguiente: Cap. {current.chapter + 1}</span>
+                                    <Icon name="arrow_forward" size={16} />
+                                  </Button>
+                                )}
+                              </>
+                            ) : (
+                              <Button variant="filled" size="md" onClick={launchChapterQuiz}>
+                                <Icon name="quiz" size={16} />
+                                <span>
+                                  {current.chapter < STUDY_CHAPTERS.length
+                                    ? `Rendir Control Cap. ${current.chapter} para desbloquear Cap. ${current.chapter + 1}`
+                                    : `Rendir Control Final Cap. ${current.chapter} (8 preg.)`}
+                                </span>
                               </Button>
                             )}
                           </div>
@@ -578,11 +629,16 @@ export function ManualView({
 
                     {isLastLesson && (
                       <Alert
-                        variant="success"
-                        title={`¡Completaste el Capítulo ${current.chapter}: ${current.title}!`}
+                        variant={currentChapterPassed ? 'success' : 'info'}
+                        title={
+                          currentChapterPassed
+                            ? `¡Capítulo ${current.chapter} superado!`
+                            : `Última lección del Capítulo ${current.chapter} — Control requerido`
+                        }
                       >
-                        Refuerza lo que acabas de estudiar con un mini-control de 8 preguntas de este capítulo (con
-                        explicación de cada alternativa) antes de avanzar al siguiente.
+                        {currentChapterPassed
+                          ? `Ya aprobaste el control del Capítulo ${current.chapter}. Puedes avanzar al siguiente capítulo cuando quieras.`
+                          : `Aprueba el mini-control de 8 preguntas del Capítulo ${current.chapter} para desbloquear el Capítulo ${current.chapter + 1} y validar lo que leíste.`}
                       </Alert>
                     )}
 
