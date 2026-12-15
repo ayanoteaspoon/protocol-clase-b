@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildOfficialExamQuestions,
   examReducer,
+  isSelectionCorrect,
   OFFICIAL_DOUBLE_POINT_COUNT,
   OFFICIAL_EXAM_QUESTIONS,
   OFFICIAL_MAX_SCORE,
@@ -117,5 +118,33 @@ describe('exam-engine state machine', () => {
     expect(state.score).toBe(4)
     expect(state.maxScore).toBe(4)
     expect(state.passed).toBe(true)
+  })
+
+  it('rejects duplicate or out-of-range selections and prevents 0/0 passing', () => {
+    const multi = sampleQuestions[2]!
+    expect(isSelectionCorrect(multi, [0, 0])).toBe(false)
+    expect(isSelectionCorrect(multi, [-1, 2])).toBe(false)
+    expect(isSelectionCorrect(multi, [0, 99])).toBe(false)
+    expect(isSelectionCorrect(multi, [0, 2])).toBe(true)
+
+    expect(scoreExam([], {}, 'practice')).toEqual({
+      score: 0,
+      maxScore: 0,
+      passThreshold: 0,
+      passed: false,
+    })
+
+    const config: ExamConfig = {
+      mode: 'practice',
+      topic: 'all',
+      filter: 'all',
+      count: 1,
+      title: 'Practice',
+    }
+    let state = examReducer({ phase: 'idle' }, { type: 'START', config, questions: [sampleQuestions[0]!], now: 1000 })
+    state = examReducer(state, { type: 'SELECT_OPTION', optionIndex: 99 })
+    state = examReducer(state, { type: 'SELECT_OPTION', optionIndex: -1 })
+    if (state.phase !== 'active') throw new Error('expected active')
+    expect(state.answers.q1).toBeUndefined()
   })
 })

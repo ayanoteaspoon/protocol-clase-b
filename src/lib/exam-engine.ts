@@ -30,8 +30,13 @@ export function shuffle<T>(items: readonly T[], rng: () => number = Math.random)
 
 export function isSelectionCorrect(question: Question, selected: readonly number[]): boolean {
   if (selected.length !== question.correctIndices.length) return false
-  const expected = new Set(question.correctIndices)
-  return selected.every((idx) => expected.has(idx))
+  const uniqueSelected = new Set<number>()
+  for (const idx of selected) {
+    if (!Number.isInteger(idx) || idx < 0 || idx >= question.options.length) return false
+    if (uniqueSelected.has(idx)) return false
+    uniqueSelected.add(idx)
+  }
+  return question.correctIndices.every((idx) => uniqueSelected.has(idx))
 }
 
 export function questionPoints(question: Question): number {
@@ -138,7 +143,7 @@ export function scoreExam(
     score,
     maxScore,
     passThreshold,
-    passed: score >= passThreshold,
+    passed: maxScore > 0 && score >= passThreshold,
   }
 }
 
@@ -213,6 +218,9 @@ export function examReducer(state: ExamState, action: ExamAction): ExamState {
       if (state.phase !== 'active') return state
       const q = state.questions[state.currentIndex]
       if (!q) return state
+      if (!Number.isInteger(action.optionIndex) || action.optionIndex < 0 || action.optionIndex >= q.options.length) {
+        return state
+      }
       const existing = state.answers[q.id]
       // In practice mode, once submitted the answer is locked for review.
       if (state.config.mode === 'practice' && existing?.submitted) return state
