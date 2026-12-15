@@ -155,8 +155,8 @@ export function ExamView({
         </Page.Header>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <Page.Body inset="p-6">
-            <Page.Center className="max-w-5xl space-y-6">
+          <Page.Body inset="none" className="p-4 sm:p-6">
+            <Page.Center className="max-w-5xl space-y-5 sm:space-y-6">
               <div className="grid gap-6 lg:grid-cols-2">
                 {/* Official Mode */}
                 <Card variant="elevated" className="flex flex-col justify-between">
@@ -347,8 +347,8 @@ export function ExamView({
         </Page.Header>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <Page.Body inset="p-6">
-            <Page.Center className="max-w-5xl space-y-6">
+          <Page.Body inset="none" className="p-4 sm:p-6">
+            <Page.Center className="max-w-5xl space-y-5 sm:space-y-6">
               <Alert
                 variant={exam.passed ? 'success' : 'danger'}
                 title={
@@ -391,17 +391,20 @@ export function ExamView({
               </Card>
 
               {/* Question-by-question review */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <h2 className="text-[15px] font-semibold text-on-surface">Revisión Detallada</h2>
-                <SegmentedControl
+                <ToggleGroup.Root
+                  type="single"
                   value={reviewFilter}
-                  onChange={setReviewFilter}
-                  options={[
-                    { value: 'all', label: `Todas (${exam.questions.length})` },
-                    { value: 'wrong', label: `Incorrectas (${wrongCount})` },
-                    { value: 'flagged', label: `Marcadas (${flaggedCount})` },
-                  ]}
-                />
+                  onValueChange={(next) => {
+                    if (next) setReviewFilter(next)
+                  }}
+                  aria-label="Filtrar revisión"
+                >
+                  <ToggleGroup.Item value="all">Todas ({exam.questions.length})</ToggleGroup.Item>
+                  <ToggleGroup.Item value="wrong">Malas ({wrongCount})</ToggleGroup.Item>
+                  <ToggleGroup.Item value="flagged">Marcadas ({flaggedCount})</ToggleGroup.Item>
+                </ToggleGroup.Root>
               </div>
 
               <div className="space-y-4">
@@ -536,9 +539,9 @@ export function ExamView({
 
   return (
     <>
-      <Page.Header>
+      <Page.Header inset="px-4">
         <Page.Leading>
-          <Page.Title className="truncate">{exam.config.title}</Page.Title>
+          <Page.Title className="hidden truncate sm:inline">{exam.config.title}</Page.Title>
           <Badge variant="surface">
             {exam.currentIndex + 1} / {exam.questions.length}
           </Badge>
@@ -558,8 +561,8 @@ export function ExamView({
       </Page.Header>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <Page.Body inset="p-6">
-          <Page.Center className="max-w-5xl space-y-5">
+        <Page.Body inset="none" className="p-4 sm:p-6">
+          <Page.Center className="max-w-5xl space-y-4 sm:space-y-5">
             <Progress value={pctDone} />
 
             <div className="grid gap-6 lg:grid-cols-[1fr_240px]">
@@ -749,7 +752,7 @@ export function ExamView({
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-5 gap-1.5">
+                  <div className="grid grid-cols-7 gap-1.5 lg:grid-cols-5">
                     {exam.questions.map((item, idx) => {
                       const rec = exam.answers[item.id]
                       const active = idx === exam.currentIndex

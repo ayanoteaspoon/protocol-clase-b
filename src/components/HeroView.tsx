@@ -17,10 +17,55 @@ export interface HeroViewProps {
   onOpenManual: (chapter?: number, page?: number | null) => void
 }
 
+function ReticleSvg({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 500 500" aria-hidden="true" className={className} fill="none">
+      <circle cx="250" cy="250" r="196" stroke="currentColor" strokeWidth="1" />
+      <path
+        d="M 250 28 A 222 222 0 0 1 452 158"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="butt"
+        opacity="0.65"
+      />
+      <path
+        d="M 412 402 A 222 222 0 0 1 138 442"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="butt"
+        opacity="0.7"
+      />
+      {Array.from({ length: 60 }).map((_, i) => {
+        const deg = i * 6
+        const major = i % 5 === 0
+        const r1 = major ? 210 : 215
+        const r2 = 224
+        const rad = (deg * Math.PI) / 180
+        const x1 = 250 + Math.cos(rad) * r1
+        const y1 = 250 + Math.sin(rad) * r1
+        const x2 = 250 + Math.cos(rad) * r2
+        const y2 = 250 + Math.sin(rad) * r2
+        return (
+          <line
+            key={i}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="currentColor"
+            strokeWidth={major ? 1.6 : 1}
+            opacity={major ? 0.75 : 0.35}
+          />
+        )
+      })}
+    </svg>
+  )
+}
+
 /**
- * Full-screen Three.js point-cloud car hero (Arknights: Endfield OMV Dijiang style):
- * The entire viewport is the interactive 3D canvas; tactical reticle & UI panel float over it
- * with pointer-events passthrough so you can drag-rotate from anywhere on the screen.
+ * Endfield OMV Dijiang-style Hero:
+ * - Desktop (lg+): Full-screen interactive Three.js point-cloud car canvas with floating right-hand panel.
+ * - Mobile (<lg): Smooth vertical scroll with a clean, unobstructed 3D car stage on top and thumb-friendly controls below.
  */
 export function HeroView({
   isDark,
@@ -50,9 +95,33 @@ export function HeroView({
   const nextChapter = () => setChapterIndex((i) => (i + 1) % TOPICS.length)
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface-dim">
-      {/* FULL-SCREEN Interactive Three.js Point-Cloud Canvas */}
-      <div className="absolute inset-0 z-10">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-surface-dim lg:overflow-hidden">
+      {/* FULL-SCREEN Interactive Three.js Canvas on Desktop; Dedicated Top Stage on Mobile */}
+      <div className="relative h-[260px] w-full shrink-0 sm:h-[320px] lg:absolute lg:inset-0 lg:z-10 lg:h-full">
+        {/* Top-left Endfield Micro Badge */}
+        <div className="pointer-events-none absolute left-4 top-3 z-30 flex items-center gap-2 sm:left-8 sm:top-5">
+          <div className="flex flex-col gap-0.5">
+            <div className="flex gap-0.5">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <span key={i} className="h-1 w-1 bg-on-surface-muted/70" />
+              ))}
+            </div>
+            <div className="flex gap-0.5">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <span key={i} className="h-1 w-1 bg-on-surface-muted/40" />
+              ))}
+            </div>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-on-surface-muted sm:text-[10.5px]">
+            UNIT // CLASE-B · CONASET 2024
+          </span>
+        </div>
+
+        {/* Mobile Reticle centered in the top stage */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center lg:hidden">
+          <ReticleSvg className="h-[230px] w-[230px] text-on-surface-muted/30 sm:h-[290px] sm:w-[290px]" />
+        </div>
+
         <Suspense
           fallback={
             <div className="flex h-full w-full items-center justify-center font-mono text-xs uppercase tracking-widest text-on-surface-muted">
@@ -60,108 +129,48 @@ export function HeroView({
             </div>
           }
         >
-          <PointCloudCar isDark={isDark} className="h-full w-full" />
+          <PointCloudCar isDark={isDark} className="relative z-20 h-full w-full" />
         </Suspense>
+
+        {/* Mobile drag hint */}
+        <div className="pointer-events-none absolute bottom-2 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface-container/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm lg:hidden">
+          <Icon name="360" size={13} />
+          <span>Arrastra para rotar</span>
+        </div>
       </div>
 
-      {/* Hairline Tactical Grid + Circular Reticle (pure overlay, never intercepts drag) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+      {/* Desktop Tactical Grid + Reticle + Right Readability Scrim */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden lg:block">
         <div className="absolute inset-x-0 top-[21%] h-px bg-outline-variant/45" />
         <div className="absolute inset-x-0 bottom-[14%] h-px bg-outline-variant/35" />
-        <div className="absolute inset-y-0 left-[12%] hidden w-px bg-outline-variant/35 lg:block" />
-        <div className="absolute inset-y-0 right-[4%] hidden w-px bg-outline-variant/35 lg:block" />
+        <div className="absolute inset-y-0 left-[12%] w-px bg-outline-variant/35" />
+        <div className="absolute inset-y-0 right-[4%] w-px bg-outline-variant/35" />
 
-        {/* Endfield Circular Reticle aligned to the car's focal point */}
-        <svg
-          viewBox="0 0 500 500"
-          className="absolute left-1/2 top-[34%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 text-on-surface-muted/35 sm:h-[440px] sm:w-[440px] lg:left-[34%] lg:top-1/2 lg:h-[600px] lg:w-[600px]"
-          fill="none"
-        >
-          <circle cx="250" cy="250" r="196" stroke="currentColor" strokeWidth="1" />
-          <path
-            d="M 250 28 A 222 222 0 0 1 452 158"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="butt"
-            opacity="0.65"
-          />
-          <path
-            d="M 412 402 A 222 222 0 0 1 138 442"
-            stroke="currentColor"
-            strokeWidth="5"
-            strokeLinecap="butt"
-            opacity="0.7"
-          />
-          {Array.from({ length: 60 }).map((_, i) => {
-            const deg = i * 6
-            const major = i % 5 === 0
-            const r1 = major ? 210 : 215
-            const r2 = 224
-            const rad = (deg * Math.PI) / 180
-            const x1 = 250 + Math.cos(rad) * r1
-            const y1 = 250 + Math.sin(rad) * r1
-            const x2 = 250 + Math.cos(rad) * r2
-            const y2 = 250 + Math.sin(rad) * r2
-            return (
-              <line
-                key={i}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke="currentColor"
-                strokeWidth={major ? 1.6 : 1}
-                opacity={major ? 0.75 : 0.35}
-              />
-            )
-          })}
-        </svg>
+        <ReticleSvg className="absolute left-[34%] top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 text-on-surface-muted/35" />
 
-        {/* Subtle right-side readability scrim on desktop */}
-        <div className="absolute inset-y-0 right-0 hidden w-[52%] bg-gradient-to-l from-surface-dim/90 via-surface-dim/55 to-transparent lg:block" />
-        {/* Bottom readability scrim on mobile */}
-        <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-surface-dim/95 via-surface-dim/75 to-transparent lg:hidden" />
+        <div className="absolute inset-y-0 right-0 w-[52%] bg-gradient-to-l from-surface-dim/90 via-surface-dim/55 to-transparent" />
       </div>
 
-      {/* Top-left Endfield Micro Badge */}
-      <div className="pointer-events-none absolute left-5 top-5 z-30 flex items-center gap-2.5 sm:left-8">
-        <div className="flex flex-col gap-0.5">
-          <div className="flex gap-0.5">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} className="h-1 w-1 bg-on-surface-muted/70" />
-            ))}
-          </div>
-          <div className="flex gap-0.5">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} className="h-1 w-1 bg-on-surface-muted/40" />
-            ))}
-          </div>
-        </div>
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-on-surface-muted">
-          UNIT // CLASE-B · CONASET 2024
-        </span>
-      </div>
-
-      {/* Bottom-left Drag Hint */}
-      <div className="pointer-events-none absolute bottom-5 left-5 z-30 hidden items-center gap-1.5 rounded-full bg-surface-container/70 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm lg:flex sm:left-8">
+      {/* Desktop Bottom-left Drag Hint */}
+      <div className="pointer-events-none absolute bottom-5 left-8 z-30 hidden items-center gap-1.5 rounded-full bg-surface-container/70 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm lg:flex">
         <Icon name="360" size={14} />
         <span>Arrastra en cualquier parte para rotar · Scroll zoom</span>
       </div>
 
-      {/* Floating Right-Hand Lore / Action Panel (pointer-events-none wrapper, auto on content) */}
-      <div className="pointer-events-none relative z-30 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-5 pb-6 pt-16 sm:px-8 lg:flex-row lg:items-center lg:justify-end lg:py-8 lg:pr-14">
-        <div className="pointer-events-auto w-full max-w-[490px] space-y-5">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.2em] text-on-surface-variant">
+      {/* Content / Action Panel */}
+      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pb-8 pt-2 sm:px-8 lg:pointer-events-none lg:h-full lg:flex-row lg:items-center lg:justify-end lg:py-8 lg:pr-14">
+        <div className="w-full max-w-[490px] space-y-5 lg:pointer-events-auto">
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-on-surface-variant">
               <span className="inline-block h-2 w-2 bg-primary" />
               <span>PROTOCOL // CLASE-B · CHILE</span>
             </div>
 
-            <h1 className="type-display text-5xl font-light tracking-[0.06em] text-on-surface sm:text-6xl">
+            <h1 className="type-display text-4xl font-light tracking-[0.06em] text-on-surface sm:text-5xl lg:text-6xl">
               CLASE B
             </h1>
 
-            <p className="text-[14px] leading-relaxed text-on-surface-variant">
+            <p className="text-[13.5px] leading-relaxed text-on-surface-variant sm:text-[14px]">
               Prepárate gratis para el examen teórico municipal CONASET. {OFFICIAL_EXAM_QUESTIONS} preguntas reales (3
               de doble puntaje), apruebas con {OFFICIAL_PASS_SCORE}/{OFFICIAL_MAX_SCORE} en 45 minutos. Incluye{' '}
               <strong className="font-medium text-on-surface">{QUESTIONS.length} preguntas</strong> explicadas y el{' '}
@@ -171,9 +180,9 @@ export function HeroView({
 
           {/* Primary Modes: 1) Practice Tests  2) Learn the Theory */}
           <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               {hasActiveExam ? (
-                <Button variant="filled" size="lg" onClick={onResumeExam}>
+                <Button variant="filled" size="lg" onClick={onResumeExam} className="w-full sm:w-auto">
                   <Icon name="play_arrow" size={18} />
                   <span>Reanudar Simulacro</span>
                 </Button>
@@ -181,6 +190,7 @@ export function HeroView({
                 <Button
                   variant="filled"
                   size="lg"
+                  className="w-full sm:w-auto"
                   onClick={() =>
                     onLaunchExam({
                       mode: 'official',
@@ -196,7 +206,7 @@ export function HeroView({
                 </Button>
               )}
 
-              <Button variant="tonal" size="lg" onClick={() => onOpenManual(1)}>
+              <Button variant="tonal" size="lg" onClick={() => onOpenManual(1)} className="w-full sm:w-auto">
                 <Icon name="menu_book" size={18} />
                 <span>
                   Aprender la Teoría{stats.lessonsRead > 0 ? ` (${stats.lessonsRead}/31)` : ''}
@@ -204,7 +214,7 @@ export function HeroView({
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <Button
                 variant="surface"
                 size="sm"
@@ -247,7 +257,7 @@ export function HeroView({
           </div>
 
           {/* Compact Telemetry Row */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-outline-variant/60 py-3 font-mono text-xs text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-y border-outline-variant/60 py-2.5 font-mono text-[11.5px] text-on-surface-variant sm:text-xs">
             <div>
               <span className="text-on-surface-muted">DOMINADAS </span>
               <span className="font-semibold text-on-surface">
@@ -256,7 +266,7 @@ export function HeroView({
             </div>
             <div>
               <span className="text-on-surface-muted">TEORÍA </span>
-              <span className="font-semibold text-on-surface">{stats.lessonsRead}/31 lecciones</span>
+              <span className="font-semibold text-on-surface">{stats.lessonsRead}/31</span>
             </div>
             <div>
               <span className="text-on-surface-muted">APROBADOS </span>
@@ -284,8 +294,8 @@ export function HeroView({
           </div>
 
           {/* Endfield-style 1/9 Chapter Switcher */}
-          <div className="space-y-3 pt-1">
-            <div className="flex items-center justify-between gap-4">
+          <div className="space-y-3 pt-0.5">
+            <div className="flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-on-surface-muted">
                   <span className="truncate">
@@ -303,7 +313,7 @@ export function HeroView({
                       aria-label={`Capítulo ${t.chapter}: ${t.title}`}
                       onClick={() => setChapterIndex(idx)}
                       className={cn(
-                        'h-1 cursor-pointer transition-colors',
+                        'h-1.5 cursor-pointer transition-colors sm:h-1',
                         idx === chapterIndex ? 'bg-primary' : 'bg-outline-variant/70 hover:bg-on-surface-muted'
                       )}
                     />
@@ -311,7 +321,7 @@ export function HeroView({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface-container-high p-1 ring-1 ring-outline-variant/60">
+              <div className="flex shrink-0 items-center gap-1 rounded-full bg-surface-container-high p-1 ring-1 ring-outline-variant/60">
                 <button
                   type="button"
                   onClick={prevChapter}
@@ -331,7 +341,7 @@ export function HeroView({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <Button
                 variant="tonal"
                 size="sm"
@@ -352,11 +362,11 @@ export function HeroView({
               </Button>
               <Button variant="ghost" size="sm" onClick={() => onOpenBank(activeChapter.slug)}>
                 <Icon name="library_books" size={15} />
-                <span>Ver preguntas</span>
+                <span>Preguntas</span>
               </Button>
               <Button variant="ghost" size="sm" onClick={() => onOpenManual(activeChapter.chapter)}>
                 <Icon name="menu_book" size={15} />
-                <span>Leer Manual (p. {activeChapter.pages})</span>
+                <span>Leer (p. {activeChapter.pages})</span>
               </Button>
             </div>
           </div>

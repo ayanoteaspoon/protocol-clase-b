@@ -266,6 +266,7 @@ export function ManualView({
   onLaunchExam,
 }: ManualViewProps) {
   const [search, setSearch] = useState('')
+  const [mobileOutlineOpen, setMobileOutlineOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const current = STUDY_CHAPTERS.find((c) => c.chapter === chapter) ?? STUDY_CHAPTERS[0]!
   const [lessonIdx, setLessonIdx] = useState(0)
@@ -340,24 +341,25 @@ export function ManualView({
 
   return (
     <>
-      <Page.Header>
+      <Page.Header inset="px-4">
         <Page.Leading>
-          <Page.Title>Aprender la Teoría</Page.Title>
+          <Page.Title className="truncate">Teoría</Page.Title>
           <Badge variant="tonal">
-            {totalRead}/{TOTAL_LESSONS} lecciones ({overallPct}%)
+            {totalRead}/{TOTAL_LESSONS} ({overallPct}%)
           </Badge>
         </Page.Leading>
         <Page.Actions>
           <Button variant="filled" size="sm" disabled={topicQuestionCount === 0} onClick={launchChapterQuiz}>
             <Icon name="quiz" size={16} />
             <span className="hidden sm:inline">Comprobar Cap. {current.chapter}</span>
+            <span className="sm:hidden">Quiz Cap. {current.chapter}</span>
           </Button>
         </Page.Actions>
       </Page.Header>
 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-        <Page.Body inset="p-6">
-          <Page.Center className="max-w-5xl space-y-5">
+        <Page.Body inset="none" className="p-4 sm:p-6">
+          <Page.Center className="max-w-5xl space-y-4 sm:space-y-5">
             {/* Global Manual Search */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="flex-1">
@@ -419,8 +421,8 @@ export function ManualView({
               )
             ) : (
               <>
-                {/* Chapter Pills */}
-                <div className="flex flex-wrap gap-1.5">
+                {/* Chapter Pills: horizontal swipe strip on mobile, wrap on desktop */}
+                <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:flex-wrap lg:overflow-visible">
                   {TOPICS.map((t) => {
                     const chData = STUDY_CHAPTERS.find((c) => c.chapter === t.chapter)
                     const chDone = chData ? chData.lessons.every((l) => readLessons[l.id]) : false
@@ -429,7 +431,11 @@ export function ManualView({
                         key={t.chapter}
                         variant={t.chapter === current.chapter ? 'tonal' : 'surface'}
                         size="sm"
-                        onClick={() => onChapterChange(t.chapter)}
+                        className="shrink-0"
+                        onClick={() => {
+                          onChapterChange(t.chapter)
+                          setMobileOutlineOpen(false)
+                        }}
                       >
                         <Icon name={chDone ? 'check_circle' : t.icon} size={14} />
                         <span>
@@ -440,10 +446,28 @@ export function ManualView({
                   })}
                 </div>
 
+                {/* Mobile Collapsible Chapter Outline Toggle */}
+                <div className="lg:hidden">
+                  <Button
+                    variant="surface"
+                    size="md"
+                    className="w-full justify-between"
+                    onClick={() => setMobileOutlineOpen((o) => !o)}
+                  >
+                    <span className="flex min-w-0 items-center gap-2 truncate">
+                      <Icon name="list" size={17} />
+                      <span className="truncate">
+                        Cap. {current.chapter}: Lección {lessonIdx + 1}/{current.lessons.length} ({chapterPct}%)
+                      </span>
+                    </span>
+                    <Icon name={mobileOutlineOpen ? 'expand_less' : 'expand_more'} size={18} />
+                  </Button>
+                </div>
+
                 {/* Responsive Notion Layout: Lesson Outline + Rich Reader */}
-                <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-                  {/* Lesson Outline */}
-                  <aside className="space-y-3">
+                <div className="grid gap-5 lg:grid-cols-[260px_1fr] lg:gap-6">
+                  {/* Lesson Outline (collapsible on mobile, always visible on desktop) */}
+                  <aside className={cn('space-y-3', !mobileOutlineOpen && 'hidden lg:block')}>
                     <Card variant="tonal">
                       <CardHeader className="pb-3">
                         <div className="flex items-center justify-between gap-2">
@@ -466,6 +490,7 @@ export function ManualView({
                               type="button"
                               onClick={() => {
                                 setLessonIdx(idx)
+                                setMobileOutlineOpen(false)
                                 scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
                               }}
                               className={cn(

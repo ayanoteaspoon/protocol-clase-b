@@ -70,14 +70,14 @@ export function QuestionBankView({
 
   return (
     <>
-      <Page.Header>
+      <Page.Header inset="px-4">
         <Page.Leading>
-          <Page.Title>Banco de Preguntas</Page.Title>
-          <Badge variant="tonal">{filtered.length} resultados</Badge>
+          <Page.Title>Banco</Page.Title>
+          <Badge variant="tonal">{filtered.length}</Badge>
         </Page.Leading>
         <Page.Actions>
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-on-surface-variant">
-            <span>Modo Quiz</span>
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface-variant">
+            <span>Quiz</span>
             <Switch
               checked={quizMode}
               onCheckedChange={(v) => {
@@ -101,14 +101,15 @@ export function QuestionBankView({
             }
           >
             <Icon name="play_arrow" size={16} />
-            <span>Practicar filtro</span>
+            <span className="hidden sm:inline">Practicar filtro</span>
+            <span className="sm:hidden">Practicar</span>
           </Button>
         </Page.Actions>
       </Page.Header>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <Page.Body inset="p-6">
-          <Page.Center className="max-w-5xl space-y-5">
+        <Page.Body inset="none" className="p-4 sm:p-6">
+          <Page.Center className="max-w-5xl space-y-4 sm:space-y-5">
             {/* Search & Filter Bar */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="relative flex-1">

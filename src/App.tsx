@@ -311,27 +311,27 @@ function DrivingApp() {
     <TooltipProvider>
       <div className="flex h-dvh w-full flex-col overflow-hidden bg-surface-dim text-on-surface">
         {/* Clean, minimal Endfield-style Top Bar */}
-        <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-outline-variant/60 bg-surface-dim/90 px-4 backdrop-blur-md sm:px-6">
+        <header className="z-30 flex h-13 shrink-0 items-center justify-between gap-2 border-b border-outline-variant/60 bg-surface-dim/90 px-4 backdrop-blur-md sm:h-14 sm:px-6">
           <button
             type="button"
             onClick={() => navigate('dashboard')}
-            className="flex cursor-pointer items-center gap-2.5 text-left focus-visible:outline-none"
+            className="flex min-w-0 cursor-pointer items-center gap-2 text-left focus-visible:outline-none"
           >
             <BrandMark className="h-5 w-5 shrink-0 text-primary-ink" />
-            <span className="type-display text-[14px] uppercase tracking-wider text-on-surface">
+            <span className="type-display truncate text-[13.5px] uppercase tracking-wider text-on-surface sm:text-[14px]">
               Protocol<span className="text-on-surface-muted">/</span>CLASE-B
             </span>
           </button>
 
-          {/* Simple 4-tab nav */}
-          <nav aria-label="Navegación principal" className="flex items-center gap-1">
+          {/* Desktop/Tablet 4-tab nav */}
+          <nav aria-label="Navegación principal" className="hidden items-center gap-1 sm:flex">
             <Button
               variant={activeSection === 'dashboard' ? 'tonal' : 'ghost'}
               size="sm"
               onClick={() => navigate('dashboard')}
             >
               <Icon name="home" size={16} />
-              <span className="hidden sm:inline">Inicio</span>
+              <span>Inicio</span>
             </Button>
             <Button
               variant={activeSection === 'exam' ? 'tonal' : 'ghost'}
@@ -339,7 +339,7 @@ function DrivingApp() {
               onClick={() => navigate('exam')}
             >
               <Icon name="quiz" size={16} />
-              <span className="hidden sm:inline">Simulador</span>
+              <span>Simulador</span>
               {exam.phase === 'active' && <Badge variant="warning">Live</Badge>}
             </Button>
             <Button
@@ -348,7 +348,7 @@ function DrivingApp() {
               onClick={() => selectBankTopic('all')}
             >
               <Icon name="library_books" size={16} />
-              <span className="hidden sm:inline">Banco</span>
+              <span>Banco</span>
             </Button>
             <Button
               variant={activeSection === 'manual' ? 'tonal' : 'ghost'}
@@ -356,12 +356,12 @@ function DrivingApp() {
               onClick={() => selectManualChapter(manualChapter)}
             >
               <Icon name="menu_book" size={16} />
-              <span className="hidden sm:inline">Manual</span>
+              <span>Manual</span>
             </Button>
           </nav>
 
           {/* Right controls */}
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
             <Tooltip content="Buscar (Ctrl+K)">
               <Button variant="ghost" size="icon-sm" onClick={openCommand} aria-label="Buscar">
                 <Icon name="search" size={18} />
@@ -432,6 +432,46 @@ function DrivingApp() {
             </Page.Root>
           )}
         </main>
+
+        {/* Mobile Bottom Tab Bar */}
+        <nav
+          aria-label="Navegación móvil"
+          className="z-30 grid shrink-0 grid-cols-4 border-t border-outline-variant/60 bg-surface-dim/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"
+        >
+          {(
+            [
+              ['dashboard', 'home', 'Inicio'],
+              ['exam', 'quiz', 'Simulador'],
+              ['bank', 'library_books', 'Banco'],
+              ['manual', 'menu_book', 'Manual'],
+            ] as const
+          ).map(([section, icon, label]) => {
+            const active = activeSection === section
+            return (
+              <button
+                key={section}
+                type="button"
+                onClick={() => {
+                  if (section === 'bank') selectBankTopic('all')
+                  else if (section === 'manual') selectManualChapter(manualChapter)
+                  else navigate(section)
+                }}
+                className={`relative flex h-14 cursor-pointer flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                  active ? 'text-primary-ink' : 'text-on-surface-muted'
+                }`}
+              >
+                <span className="relative">
+                  <Icon name={icon} size={20} />
+                  {section === 'exam' && exam.phase === 'active' && (
+                    <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-warning" />
+                  )}
+                </span>
+                <span>{label}</span>
+                {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-primary" />}
+              </button>
+            )
+          })}
+        </nav>
 
         {settingsOpened && (
           <Suspense fallback={null}>
