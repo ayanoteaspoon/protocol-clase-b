@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useMemo, useRef, useState } from 'react'
 import { Button, cn, Icon, lazyNamed } from '@teaspoonlabs/protocol-apds'
 import { DOUBLE_POINT_COUNT, IMAGE_QUESTION_COUNT, QUESTION_COUNTS_BY_TOPIC, QUESTIONS } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
@@ -88,6 +88,7 @@ export function HeroView({
     return { mastered, missed, officialRuns: officialRuns.length, passedRuns, lessonsRead }
   }, [progress])
 
+  const carFrame = useRef<HTMLDivElement>(null)
   const activeChapter = TOPICS[chapterIndex]!
   const chapterCount = QUESTION_COUNTS_BY_TOPIC[activeChapter.slug]
 
@@ -95,9 +96,9 @@ export function HeroView({
   const nextChapter = () => setChapterIndex((i) => (i + 1) % TOPICS.length)
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-surface-dim lg:overflow-hidden">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-surface-dim [--panel:490px] split-hero:overflow-hidden">
       {/* FULL-SCREEN Interactive Three.js Canvas on Desktop; Dedicated Top Stage on Mobile */}
-      <div className="relative h-[260px] w-full shrink-0 sm:h-[320px] lg:absolute lg:inset-0 lg:z-10 lg:h-full">
+      <div className="relative h-[260px] w-full shrink-0 sm:h-[clamp(280px,44vh,520px)] split-hero:absolute split-hero:inset-0 split-hero:z-10 split-hero:h-full">
         {/* Top-left Endfield Micro Badge */}
         <div className="pointer-events-none absolute left-4 top-3 z-30 flex items-center gap-2 sm:left-8 sm:top-5">
           <div className="flex flex-col gap-0.5">
@@ -117,9 +118,11 @@ export function HeroView({
           </span>
         </div>
 
-        {/* Mobile Reticle centered in the top stage */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center lg:hidden">
-          <ReticleSvg className="h-[230px] w-[230px] text-on-surface-muted/30 sm:h-[290px] sm:w-[290px]" />
+        {/* The camera and reticle share the space left by the action panel. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 inset-y-9 mx-auto max-w-[1440px] split-hero:inset-y-14 split-hero:pl-8 split-hero:pr-14">
+          <div ref={carFrame} className="flex h-full items-center justify-center split-hero:mr-[var(--panel)]">
+            <ReticleSvg className="h-full w-full text-on-surface-muted/35" />
+          </div>
         </div>
 
         <Suspense
@@ -129,44 +132,42 @@ export function HeroView({
             </div>
           }
         >
-          <PointCloudCar isDark={isDark} className="relative z-20 h-full w-full" />
+          <PointCloudCar frameRef={carFrame} isDark={isDark} className="relative z-20 h-full w-full" />
         </Suspense>
 
         {/* Mobile drag hint */}
-        <div className="pointer-events-none absolute bottom-2 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface-container/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm lg:hidden">
+        <div className="pointer-events-none absolute bottom-2 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface-container/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm split-hero:hidden">
           <Icon name="360" size={13} />
           <span>Arrastra para rotar</span>
         </div>
       </div>
 
-      {/* Desktop Tactical Grid + Reticle + Right Readability Scrim */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden lg:block">
+      {/* Desktop Tactical Grid + Right Readability Scrim */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden split-hero:block">
         <div className="absolute inset-x-0 top-[21%] h-px bg-outline-variant/45" />
         <div className="absolute inset-x-0 bottom-[14%] h-px bg-outline-variant/35" />
         <div className="absolute inset-y-0 left-[12%] w-px bg-outline-variant/35" />
         <div className="absolute inset-y-0 right-[4%] w-px bg-outline-variant/35" />
 
-        <ReticleSvg className="absolute left-[34%] top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 text-on-surface-muted/35" />
-
         <div className="absolute inset-y-0 right-0 w-[52%] bg-gradient-to-l from-surface-dim/90 via-surface-dim/55 to-transparent" />
       </div>
 
       {/* Desktop Bottom-left Drag Hint */}
-      <div className="pointer-events-none absolute bottom-5 left-8 z-30 hidden items-center gap-1.5 rounded-full bg-surface-container/70 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm lg:flex">
+      <div className="pointer-events-none absolute bottom-5 left-8 z-30 hidden items-center gap-1.5 rounded-full bg-surface-container/70 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm split-hero:flex">
         <Icon name="360" size={14} />
-        <span>Arrastra en cualquier parte para rotar · Scroll zoom</span>
+        <span>Arrastra para rotar · Usa la rueda para acercar</span>
       </div>
 
       {/* Content / Action Panel */}
-      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pb-8 pt-2 sm:px-8 lg:pointer-events-none lg:h-full lg:flex-row lg:items-center lg:justify-end lg:py-8 lg:pr-14">
-        <div className="w-full max-w-[490px] space-y-5 lg:pointer-events-auto">
+      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pb-8 pt-2 sm:px-8 split-hero:pointer-events-none split-hero:h-full split-hero:flex-row split-hero:items-center split-hero:justify-end split-hero:py-8 split-hero:pr-14">
+        <div className="mx-auto w-full max-w-[var(--panel)] space-y-5 split-hero:pointer-events-auto split-hero:mx-0">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-on-surface-variant">
               <span className="inline-block h-2 w-2 bg-primary" />
               <span>PROTOCOL // CLASE-B · CHILE</span>
             </div>
 
-            <h1 className="type-display text-4xl font-light tracking-[0.06em] text-on-surface sm:text-5xl lg:text-6xl">
+            <h1 className="type-display text-4xl font-light tracking-[0.06em] text-on-surface sm:text-5xl split-hero:text-6xl">
               CLASE B
             </h1>
 

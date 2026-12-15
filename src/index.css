@@ -15,3 +15,5 @@
   font-family: 'Clase B Symbols';
   text-transform: none;
 }
+
+@custom-variant split-hero (@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 32rem));

@@ -10,7 +10,6 @@ import {
   nextThemeMode,
   Page,
   THEME_ICONS,
-  THEME_LABELS,
   ThemeProvider,
   ToastViewport,
   Tooltip,
@@ -26,6 +25,7 @@ import {
   type ThemeMode,
   type ToastItem,
 } from '@teaspoonlabs/protocol-apds'
+import { THEME_LABELS } from '@/data/appearance'
 import { HeroView } from '@/components/HeroView'
 import { QUESTIONS } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'

@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 
 export interface PointCloudCarProps {
+  frameRef: RefObject<HTMLDivElement | null>
   /** Adapts point brightness/tint to dark vs light theme. */
   isDark?: boolean
   className?: string
@@ -283,22 +284,17 @@ function buildCarPointCloud(isDark: boolean): {
   }
 }
 
-export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) {
+export function PointCloudCar({ frameRef, isDark = true, className }: PointCloudCarProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const container = containerRef.current
-    if (!container) return
-
-    let width = container.clientWidth || 640
-    let height = container.clientHeight || 480
+    const frame = frameRef.current
+    if (!container || !frame) return
 
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50)
-    const getLayoutOffset = (w: number) => (w >= 1024 ? { x: 1.25, y: 0.35, z: 6.4 } : { x: 0, y: 0.1, z: 7.4 })
-    let layout = getLayoutOffset(width)
-    camera.position.set(layout.x, 1.45, layout.z)
-    camera.lookAt(layout.x, layout.y, 0)
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50)
+    camera.position.z = 9
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -308,7 +304,6 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    renderer.setSize(width, height)
     renderer.setClearColor(0x000000, 0)
     container.appendChild(renderer.domElement)
 
@@ -329,11 +324,11 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
 
     const carGroup = new THREE.Group()
     const points = new THREE.Points(geometry, material)
+    points.position.y = -0.46
     carGroup.add(points)
     // Start at a dramatic Endfield 3/4 hero angle, centered inside the reticle without cropping
     carGroup.rotation.y = -0.68
-    carGroup.rotation.x = 0.12
-    carGroup.position.set(0, -0.32, 0)
+    carGroup.rotation.x = 0.27
     scene.add(carGroup)
 
     // Smooth pointer-drag rotation with momentum + scroll zoom
@@ -341,8 +336,9 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     let lastX = 0
     let lastY = 0
     let targetRotY = -0.68
-    let targetRotX = 0.12
-    let targetZ = layout.z
+    let targetRotX = carGroup.rotation.x
+    let targetZoom = 1
+    let zoom = 1
     let velY = 0
 
     const onPointerDown = (e: PointerEvent) => {
@@ -361,7 +357,7 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
       lastY = e.clientY
       targetRotY += dx * 0.0075
       velY = dx * 0.0035
-      targetRotX = Math.max(-0.22, Math.min(0.68, targetRotX + dy * 0.0055))
+      targetRotX = Math.max(-0.06, Math.min(0.84, targetRotX + dy * 0.0055))
     }
 
     const onPointerUp = (e: PointerEvent) => {
@@ -372,32 +368,57 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
     }
 
     const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || frame.clientWidth === container.clientWidth) return
       e.preventDefault()
-      targetZ = Math.max(4.8, Math.min(9.6, targetZ + e.deltaY * 0.0035))
+      const delta = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1)
+      targetZoom = Math.max(0.7, Math.min(1.45, targetZoom * Math.exp(-delta * 0.001)))
     }
 
     const dom = renderer.domElement
     dom.style.cursor = 'grab'
-    dom.style.touchAction = 'none'
     dom.addEventListener('pointerdown', onPointerDown)
     dom.addEventListener('pointermove', onPointerMove)
     dom.addEventListener('pointerup', onPointerUp)
     dom.addEventListener('pointercancel', onPointerUp)
     dom.addEventListener('wheel', onWheel, { passive: false })
 
-    const ro = new ResizeObserver((entries) => {
-      const entry = entries[0]
-      if (!entry) return
-      width = Math.max(1, entry.contentRect.width)
-      height = Math.max(1, entry.contentRect.height)
-      layout = getLayoutOffset(width)
-      camera.aspect = width / height
-      camera.position.x = layout.x
-      camera.lookAt(layout.x, layout.y, 0)
+    let frameWidth = 1
+    let frameHeight = 1
+    let viewHeight = 1
+    const worldHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+    function render() {
+      // Keep a stable scale through a full turn. Steeper pitch exposes more of the roof.
+      const projectedHeight = 1.45 + 4.2 * Math.abs(Math.sin(carGroup.rotation.x))
+      const scale = Math.min(frameWidth / 5.65, frameHeight / projectedHeight)
+      camera.zoom = (worldHeight * scale * zoom) / viewHeight
       camera.updateProjectionMatrix()
-      renderer.setSize(width, height)
-    })
+      renderer.render(scene, camera)
+    }
+
+    const resize = () => {
+      const canvas = container.getBoundingClientRect()
+      const area = frame.getBoundingClientRect()
+      dom.style.touchAction = frame.clientWidth === container.clientWidth ? 'pan-y pinch-zoom' : 'none'
+      const width = Math.max(1, canvas.width)
+      viewHeight = Math.max(1, canvas.height)
+      frameWidth = Math.max(1, area.width)
+      frameHeight = Math.max(1, area.height)
+      // Shift the projection instead of moving the camera sideways, which skews the car.
+      camera.setViewOffset(
+        width,
+        viewHeight,
+        (width - area.width) / 2 - (area.left - canvas.left),
+        (viewHeight - area.height) / 2 - (area.top - canvas.top) + area.height * 0.022,
+        width,
+        viewHeight
+      )
+      renderer.setSize(width, viewHeight)
+      render()
+    }
+    const ro = new ResizeObserver(resize)
     ro.observe(container)
+    ro.observe(frame)
+    resize()
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let rafId = 0
@@ -412,8 +433,8 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
       }
       carGroup.rotation.y += (targetRotY - carGroup.rotation.y) * 0.09
       carGroup.rotation.x += (targetRotX - carGroup.rotation.x) * 0.09
-      camera.position.z += (targetZ - camera.position.z) * 0.08
-      renderer.render(scene, camera)
+      zoom += (targetZoom - zoom) * 0.08
+      render()
     }
     animate()
 
@@ -432,7 +453,7 @@ export function PointCloudCar({ isDark = true, className }: PointCloudCarProps) 
         container.removeChild(dom)
       }
     }
-  }, [isDark])
+  }, [isDark, frameRef])
 
   return <div ref={containerRef} className={className} aria-label="Modelo 3D interactivo de automóvil (arrastra para rotar)" />
 }
