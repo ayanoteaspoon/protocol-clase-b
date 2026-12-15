@@ -328,7 +328,7 @@ function DrivingApp() {
           >
             <BrandMark className="h-5 w-5 shrink-0 text-primary-ink" />
             <span className="type-display truncate text-[13.5px] uppercase tracking-wider text-on-surface sm:text-[14px]">
-              Protocol<span className="text-on-surface-muted">/</span>CLASE-B
+              <span className="max-[360px]:hidden">Protocol<span className="text-on-surface-muted">/</span></span>CLASE-B
             </span>
           </button>
 

@@ -1,4 +1,5 @@
 import {
+  AppInstall,
   ARCHIVED_ACCENTS,
   Button,
   cn,
@@ -154,6 +155,9 @@ export function SettingsDialog({
           <DialogDescription>Tus preferencias y tu progreso se guardan en este navegador.</DialogDescription>
         </DialogHeader>
 
+        <AppInstall.Trigger variant="tonal" size="lg">
+          Instalar aplicación
+        </AppInstall.Trigger>
         <Section label="Apariencia">
           <ThemeSwitch mode={theme} accent={accent} onSelect={onSelectTheme} />
           <DensitySwitch density={density} onChange={onDensityChange} />

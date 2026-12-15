@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
   CardTitle,
   cn,
@@ -16,6 +15,7 @@ import {
   Progress,
   Switch,
 } from '@teaspoonlabs/protocol-apds'
+import { ReadingProgress } from './ReadingProgress'
 import { ChapterPath } from './ChapterPath'
 import {
   CHECKPOINT_SIZE,
@@ -263,6 +263,7 @@ export function ManualView({
   const [search, setSearch] = useState('')
   const [freeMode, setFreeMode] = useState(false)
   const [visibleChapter, setVisibleChapter] = useState(1)
+  const sideRef = useRef<HTMLElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const passes = getGuidedPasses(STUDY_CHAPTERS, readLessons, passedChapters)
   const next = getNextPathStep(STUDY_CHAPTERS, readLessons, passedChapters)
@@ -286,7 +287,11 @@ export function ManualView({
     const container = scrollRef.current
     if (!container) return
     container.scrollTop = 0
-    if (activeLesson || searching) return
+    if (activeLesson && !searching) {
+      sideRef.current?.querySelector('[aria-current="location"]')?.scrollIntoView({ block: 'center' })
+      return
+    }
+    if (searching) return
     const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-chapter]'))
     const section = sections.find((el) => Number(el.dataset.chapter) === current.chapter)
     if (current.chapter !== 1) section?.scrollIntoView({ block: 'start' })
@@ -319,6 +324,22 @@ export function ManualView({
   }, [search])
 
   const totalRead = STUDY_CHAPTERS.reduce((sum, ch) => sum + ch.lessons.filter((l) => readLessons[l.id]).length, 0)
+
+  const reading = Boolean(activeLesson && !searchResults)
+  const previousChapter = STUDY_CHAPTERS[current.chapter - 2]
+  const nextChapter = STUDY_CHAPTERS[current.chapter]
+  const last = lessonIdx === current.lessons.length - 1
+  const passed = passes[current.chapter]
+  function previousLesson() {
+    if (lessonIdx > 0) open(current, lessonIdx - 1)
+    else if (previousChapter) open(previousChapter, previousChapter.lessons.length - 1)
+  }
+  function advance() {
+    if (!last) open(current, lessonIdx + 1)
+    else if (!passed) launchChapterQuiz(current)
+    else if (nextChapter) open(nextChapter, 0)
+    else open(current)
+  }
 
   function launchChapterQuiz(current: StudyChapter) {
     if (!isChapterBossUnlocked(current, readLessons, passes, freeMode)) return
@@ -354,193 +375,256 @@ export function ManualView({
           </label>
         </Page.Actions>
       </Page.Header>
-      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-        <Page.Body inset="none" className="p-4 sm:p-6">
-          <Page.Center className="max-w-5xl space-y-4">
-            <div className="flex items-center gap-2">
-              {activeLesson && (
-                <Button variant="surface" size="sm" onClick={() => open(unlocked ? current : resume)}>
-                  <Icon name="arrow_back" size={16} /> Ruta
-                </Button>
-              )}
-              <div className="min-w-0 flex-1">
-                <Input
-                  type="search"
-                  aria-label="Buscar en el manual"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Buscar en el manual…"
-                />
-              </div>
-            </div>
-            {searchResults ? (
-              searchResults.length === 0 ? (
-                <EmptyState
-                  icon="search_off"
-                  title="Sin coincidencias en los apuntes"
-                  description={`No se encontró "${search}" en las 31 lecciones del manual.`}
-                />
-              ) : (
-                <div className="space-y-3">
-                  <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">
-                    {searchResults.length} lecciones encontradas
+      <div className={cn('mx-auto flex min-h-0 w-full flex-1', reading && 'max-w-[1260px]')}>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="relative flex min-h-0 flex-1 flex-col">
+            {reading && (
+              <ReadingProgress
+                key={activeLesson.id}
+                viewport={scrollRef}
+                onRead={canRead && !readLessons[activeLesson.id] ? () => onMarkLessonRead(activeLesson.id) : undefined}
+              />
+            )}
+            <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto" tabIndex={reading ? 0 : undefined}>
+              <Page.Body inset="none" className={cn('p-4 sm:p-6', reading && 'sm:pl-8')}>
+                <Page.Center className="max-w-5xl space-y-4">
+                  <div className="mx-auto max-w-3xl">
+                    <Input
+                      type="search"
+                      aria-label="Buscar en el manual"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Buscar en el manual…"
+                    />
                   </div>
-                  {searchResults.map(({ chapter: ch, lesson, lessonIndex }) => (
-                    <Card key={lesson.id} variant="tonal">
-                      <CardHeader className="pb-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="tonal">Cap. {ch.chapter}</Badge>
-                            <Badge variant="surface">págs. {lesson.pages}</Badge>
-                            <Badge variant="surface">{lesson.readMinutes} min</Badge>
-                          </div>
-                          <Button variant="tonal" size="sm" onClick={() => open(ch, lessonIndex)}>
-                            Abrir lección
-                          </Button>
+                  {searchResults ? (
+                    searchResults.length === 0 ? (
+                      <EmptyState
+                        icon="search_off"
+                        title="Sin coincidencias en los apuntes"
+                        description={`No se encontró "${search}" en las 31 lecciones del manual.`}
+                      />
+                    ) : (
+                      <div className="space-y-3">
+                        <div className="text-xs font-medium uppercase tracking-wider text-on-surface-muted">
+                          {searchResults.length} lecciones encontradas
                         </div>
-                        <CardTitle className="text-[15px]">{lesson.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-[13px] text-on-surface-variant">
-                        {ch.title} — {ch.summary}
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              )
-            ) : activeLesson ? (
-              <article className="mx-auto max-w-3xl space-y-4">
-                {!canRead && (
-                  <Alert variant="info" title="Solo consulta">
-                    Puedes leer esta referencia. Para registrar tu avance, sigue la ruta o activa el modo libre.
-                  </Alert>
-                )}
-                <Card variant="elevated">
-                  <CardHeader className="space-y-3 border-b border-outline-variant/50">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="tonal">
-                        Cap. {current.chapter} · Lección {lessonIdx + 1}/{current.lessons.length}
-                      </Badge>
-                      <Badge variant="surface">
-                        Pág. {activeLesson.pages} · {activeLesson.readMinutes} min
-                      </Badge>
-                      {readLessons[activeLesson.id] && <Badge variant="success">Leída</Badge>}
-                    </div>
-                    <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{activeLesson.title}</h1>
-                  </CardHeader>
-                  <CardContent className="pt-5">
-                    <NotionMarkdown content={activeLesson.markdown} highlight={view.highlight} />
-                  </CardContent>
-                  <CardFooter className="flex flex-wrap justify-between gap-3 border-t border-outline-variant/50 pt-4">
-                    <Button variant="surface" onClick={() => open(unlocked ? current : resume)}>
-                      <Icon name="route" size={17} /> Volver a la ruta
-                    </Button>
-                    {canRead && (
-                      <Button
-                        variant="filled"
-                        onClick={() => {
-                          onMarkLessonRead(activeLesson.id)
-                          open(current)
-                        }}
-                      >
-                        {readLessons[activeLesson.id] ? 'Continuar' : 'Completar lección'}
-                        <Icon name="check" size={17} />
-                      </Button>
-                    )}
-                  </CardFooter>
-                </Card>
-                <p className="text-center text-xs text-on-surface-muted">
-                  Apuntes del Libro para la Conducción en Chile · Clase B · CONASET, julio de 2024
-                </p>
-              </article>
-            ) : (
-              <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
-                <nav
-                  aria-label="Capítulos"
-                  className="sticky top-0 z-10 grid grid-cols-9 gap-1 bg-surface py-1 lg:top-4 lg:grid-cols-1"
-                >
-                  {TOPICS.map((topic, i) => {
-                    const ch = STUDY_CHAPTERS[i]!
-                    const locked = !isChapterUnlocked(ch.chapter, passes, freeMode)
-                    const selected = visibleChapter === ch.chapter
-                    return (
-                      <button
-                        key={ch.chapter}
-                        type="button"
-                        onClick={() => open(ch)}
-                        aria-current={selected ? 'step' : undefined}
-                        aria-label={`Capítulo ${ch.chapter}, ${ch.title}${locked ? ', bloqueado' : passes[ch.chapter] ? ', aprobado' : ''}`}
-                        className={cn(
-                          'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-sm font-medium lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3',
-                          selected
-                            ? 'bg-primary-container text-on-primary-container'
-                            : 'text-on-surface-variant hover:bg-surface-container-high'
-                        )}
-                      >
-                        <span className="font-mono text-xs">{ch.chapter}</span>
-                        <span className="hidden flex-1 text-left lg:block">{topic.shortTitle}</span>
-                        <Icon name={locked ? 'lock' : passes[ch.chapter] ? 'check_circle' : topic.icon} size={16} />
-                      </button>
+                        {searchResults.map(({ chapter: ch, lesson, lessonIndex }) => (
+                          <Card key={lesson.id} variant="tonal">
+                            <CardHeader className="pb-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-center gap-2">
+                                  <Badge variant="tonal">Cap. {ch.chapter}</Badge>
+                                  <Badge variant="surface">págs. {lesson.pages}</Badge>
+                                  <Badge variant="surface">{lesson.readMinutes} min</Badge>
+                                </div>
+                                <Button variant="tonal" size="sm" onClick={() => open(ch, lessonIndex)}>
+                                  Abrir lección
+                                </Button>
+                              </div>
+                              <CardTitle className="text-[15px]">{lesson.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="text-[13px] text-on-surface-variant">
+                              {ch.title} — {ch.summary}
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
                     )
-                  })}
-                </nav>
-                <div className="min-w-0">
-                  {freeMode && (
-                    <p className="mb-4 text-sm text-on-surface-variant">
-                      Puedes explorar cualquier lección. Los controles solo cuentan si completaste las lecturas y
-                      aprobaste los capítulos anteriores.
-                    </p>
-                  )}
-                  {STUDY_CHAPTERS.map((ch, i) => {
-                    const chapterRead = ch.lessons.filter((l) => readLessons[l.id]).length
-                    const locked = !isChapterUnlocked(ch.chapter, passes, freeMode)
-                    return (
-                      <section key={ch.chapter} data-chapter={ch.chapter} className="scroll-mt-16 lg:scroll-mt-4">
-                        <div className="relative z-[1] rounded-2xl bg-surface-container px-5 py-4">
-                          <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                            <span className="flex items-center gap-2 uppercase tracking-widest text-primary-ink">
+                  ) : activeLesson ? (
+                    <article className="mx-auto max-w-3xl space-y-4">
+                      {!canRead && (
+                        <Alert variant="info" title="Solo consulta">
+                          Puedes leer esta referencia. Para registrar tu avance, sigue la ruta o activa el modo libre.
+                        </Alert>
+                      )}
+                      <Card variant="elevated">
+                        <CardHeader className="space-y-3 border-b border-outline-variant/50">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="tonal">
+                              Cap. {current.chapter} · Lección {lessonIdx + 1}/{current.lessons.length}
+                            </Badge>
+                            <Badge variant="surface">
+                              Pág. {activeLesson.pages} · {activeLesson.readMinutes} min
+                            </Badge>
+                            {readLessons[activeLesson.id] && <Badge variant="success">Leída</Badge>}
+                          </div>
+                          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{activeLesson.title}</h1>
+                        </CardHeader>
+                        <CardContent className="pt-5">
+                          <NotionMarkdown content={activeLesson.markdown} highlight={view.highlight} />
+                        </CardContent>
+                      </Card>
+                      <p className="text-center text-xs text-on-surface-muted">
+                        Apuntes del Libro para la Conducción en Chile · Clase B · CONASET, julio de 2024
+                      </p>
+                    </article>
+                  ) : (
+                    <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
+                      <nav
+                        aria-label="Capítulos"
+                        className="sticky top-0 z-10 grid grid-cols-9 gap-1 bg-surface py-1 lg:top-4 lg:grid-cols-1"
+                      >
+                        {TOPICS.map((topic, i) => {
+                          const ch = STUDY_CHAPTERS[i]!
+                          const locked = !isChapterUnlocked(ch.chapter, passes, freeMode)
+                          const selected = visibleChapter === ch.chapter
+                          return (
+                            <button
+                              key={ch.chapter}
+                              type="button"
+                              onClick={() => open(ch)}
+                              aria-current={selected ? 'step' : undefined}
+                              aria-label={`Capítulo ${ch.chapter}, ${ch.title}${locked ? ', bloqueado' : passes[ch.chapter] ? ', aprobado' : ''}`}
+                              className={cn(
+                                'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-sm font-medium lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3',
+                                selected
+                                  ? 'bg-primary-container text-on-primary-container'
+                                  : 'text-on-surface-variant hover:bg-surface-container-high'
+                              )}
+                            >
+                              <span className="font-mono text-xs">{ch.chapter}</span>
+                              <span className="hidden flex-1 text-left lg:block">{topic.shortTitle}</span>
                               <Icon
-                                name={passes[ch.chapter] ? 'check_circle' : locked ? 'lock' : TOPICS[i].icon}
+                                name={locked ? 'lock' : passes[ch.chapter] ? 'check_circle' : topic.icon}
                                 size={16}
                               />
-                              Capítulo {ch.chapter}
-                            </span>
-                            <span>
-                              {chapterRead}/{ch.lessons.length} lecciones
-                            </span>
-                          </div>
-                          <h2 className="my-2 text-xl font-semibold tracking-tight sm:text-2xl">{ch.title}</h2>
-                          {locked ? (
-                            <button
-                              className="cursor-pointer text-left text-xs text-on-surface-variant hover:underline"
-                              onClick={() => open(resume)}
-                            >
-                              Aprueba el control anterior para avanzar · Volver al capítulo {resume.chapter}
                             </button>
-                          ) : (
-                            <Progress value={(100 * chapterRead) / ch.lessons.length} />
-                          )}
-                        </div>
-                        <ChapterPath
-                          chapter={ch}
-                          readLessons={readLessons}
-                          passedChapters={passes}
-                          freeMode={freeMode}
-                          onLesson={(index) => open(ch, index)}
-                          onQuiz={() => launchChapterQuiz(ch)}
-                        />
-                      </section>
-                    )
-                  })}
-                  {next.kind === 'complete' && (
-                    <Alert variant="success" title="¡Ruta completada!">
-                      Leíste las {TOTAL_LESSONS} lecciones y aprobaste los 9 controles.
-                    </Alert>
+                          )
+                        })}
+                      </nav>
+                      <div className="min-w-0">
+                        {freeMode && (
+                          <p className="mb-4 text-sm text-on-surface-variant">
+                            Puedes explorar cualquier lección. Los controles solo cuentan si completaste las lecturas y
+                            aprobaste los capítulos anteriores.
+                          </p>
+                        )}
+                        {STUDY_CHAPTERS.map((ch, i) => {
+                          const chapterRead = ch.lessons.filter((l) => readLessons[l.id]).length
+                          const locked = !isChapterUnlocked(ch.chapter, passes, freeMode)
+                          return (
+                            <section key={ch.chapter} data-chapter={ch.chapter} className="scroll-mt-16 lg:scroll-mt-4">
+                              <div className="relative z-[1] rounded-2xl bg-surface-container px-5 py-4">
+                                <div className="flex items-center justify-between gap-2 text-xs font-medium">
+                                  <span className="flex items-center gap-2 uppercase tracking-widest text-primary-ink">
+                                    <Icon
+                                      name={passes[ch.chapter] ? 'check_circle' : locked ? 'lock' : TOPICS[i].icon}
+                                      size={16}
+                                    />
+                                    Capítulo {ch.chapter}
+                                  </span>
+                                  <span>
+                                    {chapterRead}/{ch.lessons.length} lecciones
+                                  </span>
+                                </div>
+                                <h2 className="my-2 text-xl font-semibold tracking-tight sm:text-2xl">{ch.title}</h2>
+                                {locked ? (
+                                  <button
+                                    className="cursor-pointer text-left text-xs text-on-surface-variant hover:underline"
+                                    onClick={() => open(resume)}
+                                  >
+                                    Aprueba el control anterior para avanzar · Volver al capítulo {resume.chapter}
+                                  </button>
+                                ) : (
+                                  <Progress value={(100 * chapterRead) / ch.lessons.length} />
+                                )}
+                              </div>
+                              <ChapterPath
+                                chapter={ch}
+                                readLessons={readLessons}
+                                passedChapters={passes}
+                                freeMode={freeMode}
+                                onLesson={(index) => open(ch, index)}
+                                onQuiz={() => launchChapterQuiz(ch)}
+                              />
+                            </section>
+                          )
+                        })}
+                        {next.kind === 'complete' && (
+                          <Alert variant="success" title="¡Ruta completada!">
+                            Leíste las {TOTAL_LESSONS} lecciones y aprobaste los 9 controles.
+                          </Alert>
+                        )}
+                      </div>
+                    </div>
                   )}
+                </Page.Center>
+              </Page.Body>
+            </div>
+          </div>
+          {reading && (
+            <nav
+              aria-label="Navegación de la lección"
+              className="flex shrink-0 items-center justify-between gap-1 border-t border-outline-variant/60 bg-surface p-2 sm:p-4"
+            >
+              <Button
+                variant="ghost"
+                aria-label="Volver a la ruta"
+                onClick={() => open(unlocked ? current : resume)}
+                className="min-h-11 px-2"
+              >
+                <Icon name="route" size={18} />
+                <span className="hidden sm:inline">Volver a la ruta</span>
+                <span className="sm:hidden">Ruta</span>
+              </Button>
+              {canRead && (
+                <div className="flex items-center gap-1 sm:gap-2">
+                  <Button
+                    variant="surface"
+                    aria-label="Lección anterior"
+                    disabled={!lessonIdx && !previousChapter}
+                    onClick={previousLesson}
+                    className="min-h-11 px-3"
+                  >
+                    <Icon name="arrow_back" size={18} />
+                    <span className="hidden sm:inline">Anterior</span>
+                  </Button>
+                  <Button
+                    variant="filled"
+                    onClick={advance}
+                    disabled={!readLessons[activeLesson.id]}
+                    className="min-h-11 px-3 sm:px-5"
+                  >
+                    {last && !passed ? 'Iniciar control' : last && !nextChapter ? 'Ver ruta' : 'Siguiente lección'}
+                    <Icon name={last && !passed ? 'quiz' : 'arrow_forward'} size={17} />
+                  </Button>
                 </div>
-              </div>
-            )}
-          </Page.Center>
-        </Page.Body>
+              )}
+            </nav>
+          )}
+        </div>
+        {reading && (
+          <aside
+            aria-label="Ruta de aprendizaje"
+            ref={sideRef}
+            className="hidden w-[32%] max-w-[390px] shrink-0 overflow-y-auto overscroll-contain border-l border-outline-variant/60 bg-surface-dim px-4 pb-10 lg:block"
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between bg-surface-dim py-4 font-semibold">
+              Ruta de aprendizaje{' '}
+              <Badge variant="tonal">
+                {totalRead}/{TOTAL_LESSONS}
+              </Badge>
+            </div>
+            {STUDY_CHAPTERS.map((ch) => (
+              <section key={ch.chapter}>
+                <h2 className="rounded-xl bg-surface-container p-3 text-sm font-semibold">
+                  <span className="mb-1 block text-xs text-primary-ink">Capítulo {ch.chapter}</span>
+                  {ch.title}
+                </h2>
+                <ChapterPath
+                  chapter={ch}
+                  readLessons={readLessons}
+                  passedChapters={passes}
+                  selectedLesson={activeLesson.id}
+                  freeMode={freeMode}
+                  onLesson={(index) => open(ch, index)}
+                  onQuiz={() => launchChapterQuiz(ch)}
+                />
+              </section>
+            ))}
+          </aside>
+        )}
       </div>
     </>
   )

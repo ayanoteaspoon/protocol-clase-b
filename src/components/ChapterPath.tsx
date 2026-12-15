@@ -3,6 +3,7 @@ import { CHECKPOINT_SIZE, getStepXPercent, isChapterBossUnlocked, isLessonUnlock
 import type { StudyChapter } from '@/types/exam'
 
 interface ChapterPathProps {
+  selectedLesson?: string
   chapter: StudyChapter
   readLessons: Record<string, boolean>
   passedChapters: Record<number, boolean>
@@ -54,7 +55,15 @@ function RoadSegment({ index, traveled, edge }: { index: number; traveled: boole
   )
 }
 
-export function ChapterPath({ chapter, readLessons, passedChapters, freeMode, onLesson, onQuiz }: ChapterPathProps) {
+export function ChapterPath({
+  selectedLesson,
+  chapter,
+  readLessons,
+  passedChapters,
+  freeMode,
+  onLesson,
+  onQuiz,
+}: ChapterPathProps) {
   const steps = chapter.lessons.map((lesson, index) => ({
     key: lesson.id,
     label: `Lección ${index + 1} · ${lesson.readMinutes} min`,
@@ -85,7 +94,8 @@ export function ChapterPath({ chapter, readLessons, passedChapters, freeMode, on
       >
         {steps.map((step, index) => {
           const quiz = index === steps.length - 1
-          const active = index === current
+          const selected = step.key === selectedLesson
+          const active = selected || (index === current && !selectedLesson)
           const x = getStepXPercent(index)
           const leftLabel = x === 72 || (x === 50 && getStepXPercent(index + 1) === 72)
           const { icon, action } = getStepContent(
@@ -100,7 +110,7 @@ export function ChapterPath({ chapter, readLessons, passedChapters, freeMode, on
               <button
                 type="button"
                 disabled={!step.unlocked}
-                aria-current={active ? 'step' : undefined}
+                aria-current={selected ? 'location' : active ? 'step' : undefined}
                 onClick={step.open}
                 className={cn(
                   'group relative flex h-full min-h-32 w-full items-center py-4 pr-1 pl-[var(--road)] text-left outline-none enabled:cursor-pointer',
@@ -144,7 +154,7 @@ export function ChapterPath({ chapter, readLessons, passedChapters, freeMode, on
                       active || step.done ? 'text-primary-ink' : 'text-on-surface-muted'
                     )}
                   >
-                    {action}
+                    {selected ? 'Estás aquí' : action}
                   </span>
                 </span>
               </button>

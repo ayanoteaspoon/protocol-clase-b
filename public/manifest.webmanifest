@@ -1,10 +1,17 @@
 {
-  "name": "Protocol APDS — All-Purpose Design System",
-  "short_name": "APDS",
-  "description": "All-Purpose Design System & component workbench built with React, Tailwind CSS v4, and Radix UI.",
+  "id": "./",
+  "name": "Clase B · Manual y exámenes de práctica",
+  "short_name": "Clase B",
+  "lang": "es-CL",
+  "description": "Estudia el manual de conducción de Chile y practica el examen teórico de licencia Clase B.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0e1011",
-  "theme_color": "#0e1011"
+  "theme_color": "#0e1011",
+  "icons": [
+    { "src": "./clase-b-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./clase-b-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./clase-b-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

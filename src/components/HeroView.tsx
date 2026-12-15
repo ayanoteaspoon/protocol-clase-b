@@ -98,7 +98,7 @@ export function HeroView({
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-surface-dim [--panel:490px] split-hero:overflow-hidden">
       {/* FULL-SCREEN Interactive Three.js Canvas on Desktop; Dedicated Top Stage on Mobile */}
-      <div className="relative h-[260px] w-full shrink-0 sm:h-[clamp(280px,44vh,520px)] split-hero:absolute split-hero:inset-0 split-hero:z-10 split-hero:h-full">
+      <div className="relative h-[clamp(190px,31dvh,260px)] w-full shrink-0 sm:h-[clamp(280px,44vh,520px)] split-hero:absolute split-hero:inset-0 split-hero:z-10 split-hero:h-full">
         {/* Top-left Endfield Micro Badge */}
         <div className="pointer-events-none absolute left-4 top-3 z-30 flex items-center gap-2 sm:left-8 sm:top-5">
           <div className="flex flex-col gap-0.5">
@@ -119,7 +119,10 @@ export function HeroView({
         </div>
 
         {/* The camera and reticle share the space left by the action panel. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 inset-y-9 mx-auto max-w-[1440px] split-hero:inset-y-14 split-hero:pl-8 split-hero:pr-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 inset-y-9 mx-auto max-w-[1440px] split-hero:inset-y-14 split-hero:pl-8 split-hero:pr-14"
+        >
           <div ref={carFrame} className="flex h-full items-center justify-center split-hero:mr-[var(--panel)]">
             <ReticleSvg className="h-full w-full text-on-surface-muted/35" />
           </div>
@@ -143,7 +146,10 @@ export function HeroView({
       </div>
 
       {/* Desktop Tactical Grid + Right Readability Scrim */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden split-hero:block">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden split-hero:block"
+      >
         <div className="absolute inset-x-0 top-[21%] h-px bg-outline-variant/45" />
         <div className="absolute inset-x-0 bottom-[14%] h-px bg-outline-variant/35" />
         <div className="absolute inset-y-0 left-[12%] w-px bg-outline-variant/35" />
@@ -172,46 +178,51 @@ export function HeroView({
             </h1>
 
             <p className="text-[13.5px] leading-relaxed text-on-surface-variant sm:text-[14px]">
-              Prepárate gratis para el examen teórico municipal CONASET. {OFFICIAL_EXAM_QUESTIONS} preguntas reales (3
-              de doble puntaje), apruebas con {OFFICIAL_PASS_SCORE}/{OFFICIAL_MAX_SCORE} en 45 minutos. Incluye{' '}
-              <strong className="font-medium text-on-surface">{QUESTIONS.length} preguntas</strong> explicadas y el{' '}
-              <em>Manual 2024</em> completo.
+              Estudia el manual y practica con simulacros de {OFFICIAL_EXAM_QUESTIONS} preguntas.
+              <span className="hidden sm:inline">
+                {' '}Necesitas {OFFICIAL_PASS_SCORE}/{OFFICIAL_MAX_SCORE} puntos en 45 minutos.
+                El banco incluye <strong className="font-medium text-on-surface">{QUESTIONS.length} preguntas</strong> explicadas.
+              </span>
             </p>
           </div>
 
-          {/* Primary Modes: 1) Practice Tests  2) Learn the Theory */}
-          <div className="space-y-2.5">
-            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
-              {hasActiveExam ? (
-                <Button variant="filled" size="lg" onClick={onResumeExam} className="w-full sm:w-auto">
-                  <Icon name="play_arrow" size={18} />
-                  <span>Reanudar Simulacro</span>
-                </Button>
-              ) : (
-                <Button
-                  variant="filled"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                  onClick={() =>
-                    onLaunchExam({
-                      mode: 'official',
-                      topic: 'all',
-                      filter: 'all',
-                      count: OFFICIAL_EXAM_QUESTIONS,
-                      title: 'Simulacro Oficial CONASET Clase B',
-                    })
-                  }
-                >
-                  <Icon name="play_arrow" size={18} />
-                  <span>Simulacro Oficial (35P)</span>
-                </Button>
-              )}
-
-              <Button variant="tonal" size="lg" onClick={() => onOpenManual()} className="w-full sm:w-auto">
-                <Icon name="menu_book" size={18} />
-                <span>
-                  Aprender la Teoría{stats.lessonsRead > 0 ? ` (${stats.lessonsRead}/31)` : ''}
+          <div className="space-y-7">
+            <div className="grid gap-3">
+              <Button
+                variant="filled"
+                size="lg"
+                onClick={() => onOpenManual()}
+                className="h-auto min-h-18 w-full justify-start gap-4 rounded-2xl px-5 py-3 text-left"
+              >
+                <Icon name="menu_book" size={27} />
+                <span className="flex min-w-0 flex-1 flex-col whitespace-normal">
+                  <span className="text-[18px] font-bold leading-tight">
+                    {stats.lessonsRead ? 'Continuar aprendiendo' : 'Empezar a aprender'}
+                  </span>
+                  <span className="mt-1 text-xs">Manual y controles · {stats.lessonsRead}/31 lecciones</span>
                 </span>
+                <Icon name="arrow_forward" size={20} />
+              </Button>
+              <Button
+                variant="tonal"
+                size="lg"
+                className="h-auto min-h-14 w-full justify-start gap-4 rounded-2xl px-5 py-3 text-base font-semibold"
+                onClick={
+                  hasActiveExam
+                    ? onResumeExam
+                    : () =>
+                        onLaunchExam({
+                          mode: 'official',
+                          topic: 'all',
+                          filter: 'all',
+                          count: OFFICIAL_EXAM_QUESTIONS,
+                          title: 'Simulacro Oficial CONASET Clase B',
+                        })
+                }
+              >
+                <Icon name="quiz" size={23} />
+                <span className="flex-1 text-left">{hasActiveExam ? 'Reanudar examen' : 'Examen de práctica'}</span>
+                <Icon name="arrow_forward" size={18} />
               </Button>
             </div>
 

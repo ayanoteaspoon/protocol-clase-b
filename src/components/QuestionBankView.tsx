@@ -11,7 +11,6 @@ import {
   Icon,
   Input,
   Page,
-  Switch,
   ToggleGroup,
 } from '@teaspoonlabs/protocol-apds'
 import { AI_GENERATED_COUNT, QUESTIONS } from '@/data/question-bank'
@@ -40,7 +39,8 @@ export function QuestionBankView({
 }: QuestionBankViewProps) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<PracticeFilter>('all')
-  const [quizMode, setQuizMode] = useState(false)
+  const [mode, setMode] = useState<'quiz' | 'solutions'>('quiz')
+  const quizMode = mode === 'quiz'
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
@@ -66,7 +66,8 @@ export function QuestionBankView({
   }, [filter, progress.bookmarks, progress.questions, query, topic])
 
   const shown = filtered.slice(0, visibleCount)
-  const topicLabel = topic === 'all' ? 'Todas las preguntas' : `Cap. ${TOPIC_MAP[topic].chapter} · ${TOPIC_MAP[topic].shortTitle}`
+  const topicLabel =
+    topic === 'all' ? 'Todas las preguntas' : `Cap. ${TOPIC_MAP[topic].chapter} · ${TOPIC_MAP[topic].shortTitle}`
 
   return (
     <>
@@ -76,16 +77,6 @@ export function QuestionBankView({
           <Badge variant="tonal">{filtered.length}</Badge>
         </Page.Leading>
         <Page.Actions>
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface-variant">
-            <span>Quiz</span>
-            <Switch
-              checked={quizMode}
-              onCheckedChange={(v) => {
-                setQuizMode(v)
-                setRevealed({})
-              }}
-            />
-          </label>
           <Button
             variant="filled"
             size="sm"
@@ -110,7 +101,19 @@ export function QuestionBankView({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <Page.Body inset="none" className="p-4 sm:p-6">
           <Page.Center className="max-w-5xl space-y-4 sm:space-y-5">
-            {/* Search & Filter Bar */}
+            <ToggleGroup.Root
+              type="single"
+              value={mode}
+              aria-label="Modo del banco"
+              className="grid grid-cols-2 rounded-full bg-surface-container p-1 sm:flex sm:w-fit"
+              onValueChange={(value) => {
+                if (value) setMode(value)
+                setRevealed({})
+              }}
+            >
+              <ToggleGroup.Item value="quiz">Quiz</ToggleGroup.Item>
+              <ToggleGroup.Item value="solutions">Solucionario</ToggleGroup.Item>
+            </ToggleGroup.Root>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="relative flex-1">
                 <Input
@@ -274,9 +277,7 @@ export function QuestionBankView({
                               {q.explanation && <p className="font-medium text-on-surface">{q.explanation}</p>}
                               {q.manualExcerpt && (
                                 <p>
-                                  <strong className="text-on-surface">
-                                    Manual CONASET 2024 (p. {q.manualPage}):
-                                  </strong>{' '}
+                                  <strong className="text-on-surface">Manual CONASET 2024 (p. {q.manualPage}):</strong>{' '}
                                   {q.manualExcerpt}
                                 </p>
                               )}
@@ -294,11 +295,7 @@ export function QuestionBankView({
 
                 {visibleCount < filtered.length && (
                   <div className="flex justify-center pt-2">
-                    <Button
-                      variant="tonal"
-                      size="md"
-                      onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                    >
+                    <Button variant="tonal" size="md" onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}>
                       Cargar más ({filtered.length - visibleCount} restantes)
                     </Button>
                   </div>
