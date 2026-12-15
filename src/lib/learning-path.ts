@@ -7,6 +7,7 @@ export type StepXPercent = 28 | 50 | 72
 export type NextPathStep =
   | { kind: 'lesson'; chapter: StudyChapter; lesson: StudyLesson; lessonIndex: number }
   | { kind: 'boss-quiz'; chapter: StudyChapter }
+  | { kind: 'final-exam' }
   | { kind: 'complete' }
 
 const WINDING_X_PATTERN: readonly StepXPercent[] = [50, 28, 50, 72]
@@ -106,10 +107,29 @@ export function isChapterBossUnlocked(
   return chapter.lessons.every((l) => Boolean(readLessons[l.id]))
 }
 
-export function getNextPathStep(
+export function isFinalExamUnlocked(
   chapters: StudyChapter[],
   readLessons: Record<string, boolean>,
   passedChapters: Record<number, boolean>
+): boolean {
+  const passes = getGuidedPasses(chapters, readLessons, passedChapters)
+  return chapters.every((ch) => Boolean(passes[ch.chapter]))
+}
+
+export function getRemainingChaptersForFinal(
+  chapters: StudyChapter[],
+  readLessons: Record<string, boolean>,
+  passedChapters: Record<number, boolean>
+): number[] {
+  const passes = getGuidedPasses(chapters, readLessons, passedChapters)
+  return chapters.filter((ch) => !passes[ch.chapter]).map((ch) => ch.chapter)
+}
+
+export function getNextPathStep(
+  chapters: StudyChapter[],
+  readLessons: Record<string, boolean>,
+  passedChapters: Record<number, boolean>,
+  finalExamPassed = false
 ): NextPathStep {
   for (const ch of chapters) {
     const unreadIdx = ch.lessons.findIndex((l) => !readLessons[l.id])
@@ -119,5 +139,5 @@ export function getNextPathStep(
     if (!passedChapters[ch.chapter]) return { kind: 'boss-quiz', chapter: ch }
   }
 
-  return { kind: 'complete' }
+  return finalExamPassed ? { kind: 'complete' } : { kind: 'final-exam' }
 }

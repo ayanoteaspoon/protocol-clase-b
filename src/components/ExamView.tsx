@@ -1,3 +1,4 @@
+import { QuestionSource } from './QuestionSource'
 import { optionLabel, optionShortcut } from '@/lib/answer-options'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
@@ -25,6 +26,7 @@ import {
   IMAGE_QUESTION_COUNT,
   QUESTION_COUNTS_BY_TOPIC,
   QUESTIONS,
+  SIGN_QUESTION_COUNT,
 } from '@/data/question-bank'
 import { TOPIC_MAP, TOPICS } from '@/data/topics'
 import {
@@ -100,6 +102,7 @@ export function ExamView({
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
         return
       }
+      if ((e.key === 'Enter' || e.key === ' ') && target?.closest('button, a, summary')) return
       if (e.metaKey || e.ctrlKey || e.altKey) return
 
       const optionIndex = optionShortcut(e.key, currentQuestion.options.length)
@@ -166,12 +169,12 @@ export function ExamView({
                 <Card variant="elevated" className="flex flex-col justify-between">
                   <CardHeader className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <Badge variant="tonal">MODO OFICIAL</Badge>
+                      <Badge variant="tonal">FORMATO SIMULACRO</Badge>
                       <Badge variant="warning">45 MINUTOS</Badge>
                     </div>
-                    <CardTitle className="text-lg">Simulacro Oficial CONASET Clase B</CardTitle>
+                    <CardTitle className="text-lg">Simulacro Clase B</CardTitle>
                     <CardDescription>
-                      Replica exacta del examen teórico municipal en Chile. Sin pistas durante la prueba; los resultados
+                      Práctica con el formato de puntuación del examen teórico municipal. Los resultados
                       y citas al manual se revelan al finalizar.
                     </CardDescription>
                   </CardHeader>
@@ -196,18 +199,19 @@ export function ExamView({
                       variant="filled"
                       size="lg"
                       className="w-full"
+                      disabled={DOUBLE_POINT_COUNT < 3}
                       onClick={() =>
                         onLaunchExam({
                           mode: 'official',
                           topic: 'all',
                           filter: 'all',
                           count: OFFICIAL_EXAM_QUESTIONS,
-                          title: 'Simulacro Oficial CONASET Clase B',
+                          title: 'Simulacro Clase B',
                         })
                       }
                     >
                       <Icon name="play_arrow" size={18} />
-                      <span>Iniciar Simulacro Oficial (35P)</span>
+                      <span>{DOUBLE_POINT_COUNT < 3 ? 'Pendiente de revisión normativa' : 'Iniciar Simulacro (35P)'}</span>
                     </Button>
                   </CardFooter>
                 </Card>
@@ -222,7 +226,7 @@ export function ExamView({
                     <CardTitle className="text-lg">Entrenamiento Personalizado</CardTitle>
                     <CardDescription>
                       Sin límite de tiempo. Revisa inmediatamente si acertaste junto con la cita exacta del Manual
-                      CONASET 2024.
+                      CONASET.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -239,7 +243,8 @@ export function ExamView({
                       >
                         <ToggleGroup.Item value="all">Todas</ToggleGroup.Item>
                         <ToggleGroup.Item value="double-points">×2 ({DOUBLE_POINT_COUNT})</ToggleGroup.Item>
-                        <ToggleGroup.Item value="images">Señales ({IMAGE_QUESTION_COUNT})</ToggleGroup.Item>
+                        <ToggleGroup.Item value="signs">Señales ({SIGN_QUESTION_COUNT})</ToggleGroup.Item>
+                        <ToggleGroup.Item value="images">Visuales ({IMAGE_QUESTION_COUNT})</ToggleGroup.Item>
                         <ToggleGroup.Item value="ai-generated">IA ({AI_GENERATED_COUNT})</ToggleGroup.Item>
                         <ToggleGroup.Item value="missed">Falladas ({missedCount})</ToggleGroup.Item>
                         <ToggleGroup.Item value="bookmarked">Guardadas ({bookmarkedCount})</ToggleGroup.Item>
@@ -350,6 +355,19 @@ export function ExamView({
             </Badge>
           </Page.Leading>
           <Page.Actions>
+            {exam.config.kind === 'final-exam' && (
+              <Button
+                variant="tonal"
+                size="sm"
+                onClick={() => {
+                  dispatch({ type: 'RESET' })
+                  onOpenManual(9)
+                }}
+              >
+                <Icon name="route" size={16} />
+                <span>Volver a la ruta</span>
+              </Button>
+            )}
             {exam.passed && exam.config.chapterCheck && (
               <Button
                 variant="filled"
@@ -385,15 +403,21 @@ export function ExamView({
               <Alert
                 variant={exam.passed ? 'success' : 'danger'}
                 title={
-                  exam.passed
-                    ? `¡APROBADO! Obtuviste ${exam.score} de ${exam.maxScore} puntos (mínimo ${exam.passThreshold})`
-                    : `REPROBADO — Obtuviste ${exam.score} de ${exam.maxScore} puntos (necesitabas ${exam.passThreshold})`
+                  exam.config.kind === 'final-exam'
+                    ? exam.passed
+                      ? `¡Curso completado! Simulacro final aprobado: ${exam.score} de ${exam.maxScore} pts (mínimo ${exam.passThreshold})`
+                      : `Simulacro final no aprobado — ${exam.score} de ${exam.maxScore} pts (necesitabas ${exam.passThreshold})`
+                    : exam.passed
+                      ? `¡APROBADO! Obtuviste ${exam.score} de ${exam.maxScore} puntos (mínimo ${exam.passThreshold})`
+                      : `REPROBADO — Obtuviste ${exam.score} de ${exam.maxScore} puntos (necesitabas ${exam.passThreshold})`
                 }
               >
                 {correctCount} de {exam.questions.length} preguntas correctas en {formatClock(durationSec)}.
-                {wrongCount > 0
-                  ? ` Tus ${wrongCount} preguntas falladas quedaron guardadas automáticamente en "Repasar Falladas".`
-                  : ' ¡Puntaje perfecto!'}
+                {exam.config.kind === 'final-exam' && !exam.passed
+                  ? ' Tu progreso en la ruta de aprendizaje sigue intacto. Refuerza los capítulos más débiles y vuelve a intentarlo.'
+                  : wrongCount > 0
+                    ? ` Tus ${wrongCount} preguntas falladas quedaron guardadas automáticamente en "Repasar Falladas".`
+                    : ' ¡Puntaje perfecto!'}
               </Alert>
 
               {/* Topic breakdown */}
@@ -417,6 +441,21 @@ export function ExamView({
                           </span>
                         </div>
                         <Progress value={pct} className="mt-2" />
+                        {b.correct < b.total && (
+                          <div className="mt-2 flex justify-end">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                dispatch({ type: 'RESET' })
+                                onOpenManual(meta.chapter)
+                              }}
+                            >
+                              <Icon name="menu_book" size={14} />
+                              <span>Repasar Cap. {meta.chapter}</span>
+                            </Button>
+                          </div>
+                        )}
                       </div>
                     )
                   })}
@@ -485,7 +524,7 @@ export function ExamView({
                         {q.image && (
                           <img
                             src={`${import.meta.env.BASE_URL}${q.image.replace(/^\//, '')}`}
-                            alt="Imagen de la pregunta"
+                            alt={q.imageAlt ?? 'Imagen de la pregunta'}
                             className="max-h-48 rounded-xl border border-outline-variant bg-white object-contain p-1.5"
                           />
                         )}
@@ -521,29 +560,12 @@ export function ExamView({
                           })}
                         </div>
 
-                        {(q.explanation || q.manualExcerpt) && (
+                        {(q.explanation || q.manualExcerpt || q.manualPage) && (
                           <div className="rounded-xl bg-surface-container-high/70 p-3 text-[12.5px] leading-relaxed text-on-surface-variant">
                             {q.explanation && (
                               <p className="mb-1.5 font-medium text-on-surface">{q.explanation}</p>
                             )}
-                            {q.manualExcerpt && (
-                              <div className="flex flex-wrap items-start justify-between gap-2">
-                                <p className="flex-1">
-                                  <span className="font-semibold text-on-surface">
-                                    Manual CONASET 2024 (p. {q.manualPage}):
-                                  </span>{' '}
-                                  {q.manualExcerpt}
-                                </p>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => onOpenManual(q.chapter, q.manualPage)}
-                                >
-                                  <Icon name="menu_book" size={14} />
-                                  <span>Ver pág. {q.manualPage ?? q.chapter}</span>
-                                </Button>
-                              </div>
-                            )}
+                            <QuestionSource question={q} onOpenManual={onOpenManual} />
                           </div>
                         )}
                       </CardContent>
@@ -649,7 +671,7 @@ export function ExamView({
                     <div className="flex justify-center rounded-2xl bg-surface-container p-3">
                       <img
                         src={`${import.meta.env.BASE_URL}${q.image.replace(/^\//, '')}`}
-                        alt="Imagen de señal o situación de tránsito"
+                        alt={q.imageAlt ?? 'Imagen de señal o situación de tránsito'}
                         className="max-h-64 rounded-xl bg-white object-contain p-1.5"
                       />
                     </div>
@@ -725,21 +747,7 @@ export function ExamView({
                       title={ans?.correct ? '¡Respuesta correcta!' : 'Respuesta incorrecta'}
                     >
                       {q.explanation && <p className="mb-1.5">{q.explanation}</p>}
-                      {q.manualExcerpt && (
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <p className="flex-1 text-[12px] opacity-90">
-                            <strong>Manual CONASET 2024 (p. {q.manualPage}):</strong> {q.manualExcerpt}
-                          </p>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => onOpenManual(q.chapter, q.manualPage)}
-                          >
-                            <Icon name="menu_book" size={14} />
-                            <span>Ver pág. {q.manualPage}</span>
-                          </Button>
-                        </div>
-                      )}
+                      <QuestionSource question={q} onOpenManual={onOpenManual} />
                     </Alert>
                   )}
                 </CardContent>

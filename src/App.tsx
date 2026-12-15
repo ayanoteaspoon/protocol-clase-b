@@ -27,6 +27,7 @@ import {
 } from '@teaspoonlabs/protocol-apds'
 import { THEME_LABELS } from '@/data/appearance'
 import { HeroView } from '@/components/HeroView'
+import { FINAL_EXAM_POOL } from '@/data/final-exam-pool'
 import { QUESTIONS } from '@/data/question-bank'
 import { TOPICS } from '@/data/topics'
 import {
@@ -34,6 +35,7 @@ import {
   examReducer,
   OFFICIAL_EXAM_QUESTIONS,
 } from '@/lib/exam-engine'
+import { buildFinalExamQuestions, getWeakTopicsFromAttempt } from '@/lib/final-exam'
 import { useExamProgress } from '@/lib/use-exam-progress'
 import type { ExamConfig, NavSection, TopicSlug } from '@/types/exam'
 
@@ -80,8 +82,15 @@ function DrivingApp() {
   const [bankTopic, setBankTopic] = useState<TopicSlug | 'all'>('all')
   const [manual, setManual] = useState<{ chapter?: number; page?: number | null; visit: number }>({ visit: 0 })
 
-  const { progress, recordExamCompletion, toggleBookmark, markLessonRead, markChapterPassed, resetProgress } =
-    useExamProgress()
+  const {
+    progress,
+    recordExamCompletion,
+    recordFinalExamAttempt,
+    toggleBookmark,
+    markLessonRead,
+    markChapterPassed,
+    resetProgress,
+  } = useExamProgress()
   const [exam, dispatchExam] = useReducer(examReducer, { phase: 'idle' })
   const recordedExamIdRef = useRef<string | null>(null)
 
@@ -104,10 +113,12 @@ function DrivingApp() {
     recordedExamIdRef.current = exam.id
 
     const durationSec = Math.max(1, Math.round((exam.finishedAt - exam.startedAt) / 1000))
+    const kind = exam.config.kind ?? (exam.config.mode === 'official' ? 'simulator' : 'practice')
     recordExamCompletion(
       {
         id: exam.id,
         mode: exam.config.mode,
+        kind,
         title: exam.config.title,
         score: exam.score,
         maxScore: exam.maxScore,
@@ -122,13 +133,26 @@ function DrivingApp() {
       }))
     )
 
-    if (exam.passed && exam.config.chapterCheck) {
+    if (kind === 'final-exam') {
+      recordFinalExamAttempt({
+        score: exam.score,
+        maxScore: exam.maxScore,
+        passed: exam.passed,
+        finishedAt: exam.finishedAt,
+        weakTopics: getWeakTopicsFromAttempt(exam.questions, exam.answers),
+      })
+      notify({
+        title: exam.passed
+          ? `¡Curso completado! Simulacro final aprobado (${exam.score}/${exam.maxScore} pts)`
+          : `Simulacro final: ${exam.score}/${exam.maxScore} pts (mín. ${exam.passThreshold}). Tu progreso sigue intacto.`,
+      })
+    } else if (exam.passed && exam.config.chapterCheck) {
       markChapterPassed(exam.config.chapterCheck)
       notify({
         title:
           exam.config.chapterCheck < 9
             ? `¡Cap. ${exam.config.chapterCheck} superado! Cap. ${exam.config.chapterCheck + 1} desbloqueado`
-            : `¡Completaste todos los capítulos del Manual CONASET!`,
+            : `¡Completaste todos los capítulos! Ya puedes rendir el Simulacro final`,
       })
     } else {
       notify({
@@ -137,7 +161,7 @@ function DrivingApp() {
           : `Resultado: ${exam.score}/${exam.maxScore} pts (mín. ${exam.passThreshold})`,
       })
     }
-  }, [exam, markChapterPassed, notify, recordExamCompletion])
+  }, [exam, markChapterPassed, notify, recordExamCompletion, recordFinalExamAttempt])
 
   const navigate = useCallback((section: NavSection) => {
     startTransition(() => setActiveSection(section))
@@ -155,9 +179,16 @@ function DrivingApp() {
 
   const launchExam = useCallback(
     (config: ExamConfig) => {
-      const picked = buildPracticeQuestions(QUESTIONS, config, progress)
+      const isFinal = config.kind === 'final-exam'
+      const picked = isFinal ? buildFinalExamQuestions(FINAL_EXAM_POOL) : buildPracticeQuestions(QUESTIONS, config, progress)
       if (picked.length === 0) {
-        notify({ title: 'No hay preguntas disponibles para ese filtro' })
+        notify({
+          title: isFinal
+            ? 'El banco del Simulacro final aún no está disponible'
+            : config.mode === 'official'
+              ? 'El simulacro espera preguntas normativas verificadas. Puedes seguir practicando por tema.'
+              : 'No hay preguntas disponibles para ese filtro',
+        })
         return
       }
       dispatchExam({ type: 'START', config, questions: picked })
@@ -172,7 +203,7 @@ function DrivingApp() {
       topic: 'all',
       filter: 'all',
       count: OFFICIAL_EXAM_QUESTIONS,
-      title: 'Simulacro Oficial CONASET Clase B',
+      title: 'Simulacro Clase B',
     })
   }, [launchExam])
 
@@ -431,6 +462,7 @@ function DrivingApp() {
                     targetPage={manual.page}
                     readLessons={progress.readLessons}
                     passedChapters={progress.passedChapters}
+                    finalExam={progress.finalExam}
                     onMarkLessonRead={markLessonRead}
                     onLaunchExam={launchExam}
                   />

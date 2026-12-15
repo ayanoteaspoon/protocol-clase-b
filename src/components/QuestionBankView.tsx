@@ -14,7 +14,7 @@ import {
   Page,
   ToggleGroup,
 } from '@teaspoonlabs/protocol-apds'
-import { AI_GENERATED_COUNT, QUESTIONS } from '@/data/question-bank'
+import { AI_GENERATED_COUNT, IMAGE_QUESTION_COUNT, QUESTIONS, SIGN_QUESTION_COUNT } from '@/data/question-bank'
 import { TOPIC_MAP } from '@/data/topics'
 import type { ExamConfig, PracticeFilter, TopicSlug, UserProgress } from '@/types/exam'
 
@@ -49,6 +49,7 @@ export function QuestionBankView({
     return QUESTIONS.filter((q) => {
       if (topic !== 'all' && q.topic !== topic) return false
       if (filter === 'double-points' && !q.doublePoints) return false
+      if (filter === 'signs' && q.visualKind !== 'sign') return false
       if (filter === 'images' && !q.image) return false
       if (filter === 'ai-generated' && q.source !== 'generated') return false
       if (filter === 'bookmarked' && !progress.bookmarks[q.id]) return false
@@ -146,7 +147,8 @@ export function QuestionBankView({
             >
               <ToggleGroup.Item value="all">Todas</ToggleGroup.Item>
               <ToggleGroup.Item value="double-points">Doble Puntaje ×2</ToggleGroup.Item>
-              <ToggleGroup.Item value="images">Con Imagen</ToggleGroup.Item>
+              <ToggleGroup.Item value="signs">Señales ({SIGN_QUESTION_COUNT})</ToggleGroup.Item>
+              <ToggleGroup.Item value="images">Visuales ({IMAGE_QUESTION_COUNT})</ToggleGroup.Item>
               <ToggleGroup.Item value="ai-generated">IA Generadas ({AI_GENERATED_COUNT})</ToggleGroup.Item>
               <ToggleGroup.Item value="missed">Falladas</ToggleGroup.Item>
               <ToggleGroup.Item value="bookmarked">Guardadas</ToggleGroup.Item>
@@ -235,7 +237,7 @@ export function QuestionBankView({
                         {q.image && (
                           <img
                             src={`${import.meta.env.BASE_URL}${q.image.replace(/^\//, '')}`}
-                            alt="Imagen de la pregunta"
+                            alt={q.imageAlt ?? 'Imagen de la pregunta'}
                             loading="lazy"
                             className="max-h-48 rounded-xl border border-outline-variant bg-white object-contain p-1.5"
                           />
@@ -277,7 +279,7 @@ export function QuestionBankView({
                               {q.explanation && <p className="font-medium text-on-surface">{q.explanation}</p>}
                               {q.manualExcerpt && (
                                 <p>
-                                  <strong className="text-on-surface">Manual CONASET 2024 (p. {q.manualPage}):</strong>{' '}
+                                  <strong className="text-on-surface">Referencia de la pregunta (p. {q.manualPage}):</strong>{' '}
                                   {q.manualExcerpt}
                                 </p>
                               )}

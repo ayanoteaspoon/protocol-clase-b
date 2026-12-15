@@ -46,9 +46,9 @@ export function buildOfficialExamQuestions(
   pool: readonly Question[],
   rng: () => number = Math.random
 ): Question[] {
-  // Prefer modern 2024 single-select questions for realistic official exams, falling back to full pool.
-  const modern = pool.filter((q) => q.source === 'conaset-2024')
-  const base = modern.length >= OFFICIAL_EXAM_QUESTIONS ? modern : pool
+  const base = pool
+  if (base.filter((q) => q.doublePoints).length < OFFICIAL_DOUBLE_POINT_COUNT ||
+      base.filter((q) => !q.doublePoints).length < OFFICIAL_EXAM_QUESTIONS - OFFICIAL_DOUBLE_POINT_COUNT) return []
 
   const doublePool = shuffle(
     base.filter((q) => q.doublePoints),
@@ -88,6 +88,9 @@ export function filterPracticeQuestions(
   switch (config.filter) {
     case 'double-points':
       filtered = filtered.filter((q) => q.doublePoints)
+      break
+    case 'signs':
+      filtered = filtered.filter((q) => q.visualKind === 'sign')
       break
     case 'images':
       filtered = filtered.filter((q) => q.image !== null)

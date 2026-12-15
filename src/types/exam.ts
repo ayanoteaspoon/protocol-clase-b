@@ -11,6 +11,8 @@ export type TopicSlug =
 
 export type NavSection = 'dashboard' | 'exam' | 'bank' | 'manual'
 
+export type VisualKind = 'sign' | 'diagram' | 'scene'
+
 export interface Question {
   id: string
   source: 'conaset-2024' | 'conaset-classic' | 'generated'
@@ -22,9 +24,13 @@ export interface Question {
   multiSelect: boolean
   doublePoints: boolean
   image: string | null
+  imageAlt?: string | null
+  visualKind?: VisualKind | null
   explanation: string | null
   optionExplanations?: string[] | null
   manualPage: number | null
+  edition?: string
+  section?: string
   manualExcerpt: string | null
 }
 
@@ -63,10 +69,13 @@ export interface ManualChapter {
 
 export type ExamMode = 'official' | 'practice'
 
-export type PracticeFilter = 'all' | 'double-points' | 'images' | 'ai-generated' | 'missed' | 'bookmarked'
+export type PracticeFilter = 'all' | 'double-points' | 'signs' | 'images' | 'ai-generated' | 'missed' | 'bookmarked'
+
+export type ExamKind = 'simulator' | 'practice' | 'chapter-check' | 'final-exam'
 
 export interface ExamConfig {
   mode: ExamMode
+  kind?: ExamKind
   topic: TopicSlug | 'all'
   filter: PracticeFilter
   count: number
@@ -124,6 +133,7 @@ export interface QuestionProgress {
 export interface ExamHistoryEntry {
   id: string
   mode: ExamMode
+  kind?: ExamKind
   title: string
   score: number
   maxScore: number
@@ -131,6 +141,17 @@ export interface ExamHistoryEntry {
   questionCount: number
   durationSec: number
   finishedAt: number
+}
+
+export interface FinalExamSummary {
+  passed: boolean
+  bestScore: number
+  maxScore: number
+  lastScore: number
+  lastPassed: boolean
+  lastFinishedAt: number
+  attempts: number
+  weakTopics: TopicSlug[]
 }
 
 export interface UserProgress {
@@ -142,4 +163,5 @@ export interface UserProgress {
   readPages: Record<number, boolean>
   readLessons: Record<string, boolean>
   passedChapters: Record<number, boolean>
+  finalExam?: FinalExamSummary
 }

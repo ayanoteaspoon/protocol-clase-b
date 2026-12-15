@@ -114,7 +114,7 @@ export function HeroView({
             </div>
           </div>
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-on-surface-muted sm:text-[10.5px]">
-            UNIT // CLASE-B · CONASET 2024
+            UNIT // CLASE-B · CONASET
           </span>
         </div>
 
@@ -212,11 +212,11 @@ export function HeroView({
                     ? onResumeExam
                     : () =>
                         onLaunchExam({
-                          mode: 'official',
+                          mode: 'practice',
                           topic: 'all',
                           filter: 'all',
                           count: OFFICIAL_EXAM_QUESTIONS,
-                          title: 'Simulacro Oficial CONASET Clase B',
+                          title: 'Práctica general Clase B',
                         })
                 }
               >
@@ -258,7 +258,7 @@ export function HeroView({
                 }
               >
                 <Icon name="traffic" size={15} />
-                <span>Señales ({IMAGE_QUESTION_COUNT})</span>
+                <span>Visuales ({IMAGE_QUESTION_COUNT})</span>
               </Button>
 
               <Button variant="ghost" size="sm" onClick={() => onOpenBank('all')}>

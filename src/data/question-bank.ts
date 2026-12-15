@@ -1,7 +1,7 @@
-import rawQuestions from './questions.json'
+import { CONCEPT_BANK } from './concept-bank'
 import type { Question, TopicSlug } from '@/types/exam'
 
-export const QUESTIONS: Question[] = rawQuestions as Question[]
+export const QUESTIONS: Question[] = CONCEPT_BANK
 
 export const QUESTION_COUNTS_BY_TOPIC: Record<TopicSlug | 'all', number> = QUESTIONS.reduce(
   (acc, q) => {
@@ -24,5 +24,6 @@ export const QUESTION_COUNTS_BY_TOPIC: Record<TopicSlug | 'all', number> = QUEST
 )
 
 export const DOUBLE_POINT_COUNT = QUESTIONS.filter((q) => q.doublePoints).length
+export const SIGN_QUESTION_COUNT = QUESTIONS.filter((q) => q.visualKind === 'sign').length
 export const IMAGE_QUESTION_COUNT = QUESTIONS.filter((q) => q.image !== null).length
 export const AI_GENERATED_COUNT = QUESTIONS.filter((q) => q.source === 'generated').length

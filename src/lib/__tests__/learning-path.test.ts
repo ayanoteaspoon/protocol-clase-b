@@ -6,8 +6,10 @@ import {
   findLessonForTargetPage,
   getGuidedPasses,
   getNextPathStep,
+  getRemainingChaptersForFinal,
   isChapterBossUnlocked,
   isChapterUnlocked,
+  isFinalExamUnlocked,
   isLessonUnlocked,
 } from '@/lib/learning-path'
 import type { StudyChapter } from '@/types/exam'
@@ -39,9 +41,14 @@ describe('guided learning path', () => {
       expect(getNextPathStep(chapters, read, passed)).toEqual({ kind: 'boss-quiz', chapter })
       expect(isChapterBossUnlocked(chapter, read, passed, false)).toBe(true)
       expect(isChapterUnlocked(chapter.chapter + 1, passed, false)).toBe(false)
+      expect(isFinalExamUnlocked(chapters, read, passed)).toBe(false)
+      expect(getRemainingChaptersForFinal(chapters, read, passed)).toContain(chapter.chapter)
       passed[chapter.chapter] = true
     }
-    expect(getNextPathStep(chapters, read, passed)).toEqual({ kind: 'complete' })
+    expect(isFinalExamUnlocked(chapters, read, passed)).toBe(true)
+    expect(getRemainingChaptersForFinal(chapters, read, passed)).toEqual([])
+    expect(getNextPathStep(chapters, read, passed)).toEqual({ kind: 'final-exam' })
+    expect(getNextPathStep(chapters, read, passed, true)).toEqual({ kind: 'complete' })
   })
 
   it('allows free exploration without skipping gaps when guided mode resumes', () => {

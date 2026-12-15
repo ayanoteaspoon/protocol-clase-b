@@ -12,7 +12,8 @@
     "data:export": "node scripts/export-web-data.mjs",
     "mcp": "node mcp/server.mjs",
     "icons:subset": "node scripts/subset-icons.mjs",
-    "icons:check": "node scripts/subset-icons.mjs --check"
+    "icons:check": "node scripts/subset-icons.mjs --check",
+    "prebuild": "node scripts/verify-public-content.mjs"
   },
   "dependencies": {
     "@teaspoonlabs/protocol-apds": "^0.2.1",

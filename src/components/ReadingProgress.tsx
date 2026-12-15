@@ -2,17 +2,21 @@ import { useLayoutEffect, useState, type RefObject } from 'react'
 
 interface ReadingProgressProps {
   viewport: RefObject<HTMLDivElement | null>
+  readingEnd: RefObject<HTMLElement | null>
   onRead?: () => void
 }
 
-export function ReadingProgress({ viewport, onRead }: ReadingProgressProps) {
+export function ReadingProgress({ viewport, readingEnd, onRead }: ReadingProgressProps) {
   const [percent, setPercent] = useState(0)
   useLayoutEffect(() => {
     const el = viewport.current
     if (!el) return
     const measure = () => {
       if (!el.clientHeight) return
-      const range = el.scrollHeight - el.clientHeight
+      // Expanding the optional drill must never extend the reading distance.
+      const end = readingEnd.current
+      if (!end) return
+      const range = end.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop - el.clientHeight
       const atEnd = el.scrollTop >= range - 2
       setPercent(atEnd ? 100 : Math.max(0, Math.floor((100 * el.scrollTop) / range)))
       if (atEnd) onRead?.()
@@ -25,7 +29,7 @@ export function ReadingProgress({ viewport, onRead }: ReadingProgressProps) {
       observer.disconnect()
       el.removeEventListener('scroll', measure)
     }
-  }, [viewport, onRead])
+  }, [viewport, readingEnd, onRead])
 
   return (
     <div

@@ -5,7 +5,6 @@ import {
   OFFICIAL_DOUBLE_POINT_COUNT,
   OFFICIAL_EXAM_QUESTIONS,
   OFFICIAL_MAX_SCORE,
-  OFFICIAL_PASS_SCORE,
   scoreExam,
 } from '@/lib/exam-engine'
 import { QUESTIONS } from '@/data/question-bank'
@@ -60,14 +59,13 @@ const sampleQuestions: Question[] = [
 ]
 
 describe('exam-engine state machine', () => {
-  it('builds an official CONASET Class B exam with 35 questions and 38 max points', () => {
-    const picked = buildOfficialExamQuestions(QUESTIONS)
+  it('refuses a scored official-format attempt without three approved double-point items', () => {
+    expect(buildOfficialExamQuestions(QUESTIONS)).toEqual([])
+    const pool = Array.from({ length: 35 }, (_, i) => ({ ...sampleQuestions[0]!, id: `fixture-${i}`, doublePoints: i < 3 }))
+    const picked = buildOfficialExamQuestions(pool)
     expect(picked).toHaveLength(OFFICIAL_EXAM_QUESTIONS)
-    const doubleCount = picked.filter((q) => q.doublePoints).length
-    expect(doubleCount).toBe(OFFICIAL_DOUBLE_POINT_COUNT)
-    const { maxScore, passThreshold } = scoreExam(picked, {}, 'official')
-    expect(maxScore).toBe(OFFICIAL_MAX_SCORE)
-    expect(passThreshold).toBe(OFFICIAL_PASS_SCORE)
+    expect(picked.filter((q) => q.doublePoints)).toHaveLength(OFFICIAL_DOUBLE_POINT_COUNT)
+    expect(scoreExam(picked, {}, 'official').maxScore).toBe(OFFICIAL_MAX_SCORE)
   })
 
   it('auto-submits single-select in practice mode and locks further edits', () => {

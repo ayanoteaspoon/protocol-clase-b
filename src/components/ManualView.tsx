@@ -14,6 +14,8 @@ import {
   Page,
   Switch,
 } from '@teaspoonlabs/protocol-apds'
+import { LessonDrill } from './LessonDrill'
+import { DailyReviewCard } from './DailyReviewCard'
 import { ReadingProgress } from './ReadingProgress'
 import { ChapterPath } from './ChapterPath'
 import {
@@ -21,13 +23,17 @@ import {
   findLessonForTargetPage,
   getGuidedPasses,
   getNextPathStep,
+  getRemainingChaptersForFinal,
   isChapterBossUnlocked,
   isChapterUnlocked,
+  isFinalExamUnlocked,
   isLessonUnlocked,
 } from '@/lib/learning-path'
+import { FINAL_EXAM_POOL, type VettedFinalExamItem } from '@/data/final-exam-pool'
+import { evaluateFinalExamPool } from '@/lib/final-exam'
 import rawLessons from '@/data/lessons.json'
-import { TOPICS } from '@/data/topics'
-import type { ExamConfig, StudyChapter, StudyLesson } from '@/types/exam'
+import { TOPIC_MAP, TOPICS } from '@/data/topics'
+import type { ExamConfig, FinalExamSummary, StudyChapter, StudyLesson } from '@/types/exam'
 
 const STUDY_CHAPTERS = rawLessons as StudyChapter[]
 export const TOTAL_LESSONS = STUDY_CHAPTERS.reduce((sum, ch) => sum + ch.lessons.length, 0)
@@ -37,6 +43,8 @@ export interface ManualViewProps {
   targetPage?: number | null
   readLessons: Record<string, boolean>
   passedChapters: Record<number, boolean>
+  finalExam?: FinalExamSummary
+  finalPool?: readonly VettedFinalExamItem[]
   onMarkLessonRead: (lessonId: string) => void
   onLaunchExam: (config: ExamConfig) => void
 }
@@ -171,19 +179,27 @@ function NotionMarkdown({ content, highlight }: { content: string; highlight?: s
         // Headings
         if (block.startsWith('### ')) {
           return (
-            <h3 key={idx} className="pt-2 text-[15px] font-semibold tracking-tight text-on-surface">
+            <h3
+              data-passage={block.slice(4)}
+              tabIndex={-1}
+              key={idx}
+              className="pt-2 text-[15px] font-semibold tracking-tight text-on-surface"
+            >
               {renderInline(block.slice(4), highlight)}
             </h3>
           )
         }
         if (block.startsWith('## ')) {
           return (
-            <h2
-              key={idx}
-              className="border-b border-outline-variant/50 pb-1.5 pt-3 text-[17.5px] font-semibold tracking-tight text-on-surface"
-            >
-              {renderInline(block.slice(3), highlight)}
-            </h2>
+            <Fragment key={idx}>
+              <h2
+                data-passage={block.slice(3)}
+                tabIndex={-1}
+                className="border-b border-outline-variant/50 pb-1.5 pt-3 text-[17.5px] font-semibold tracking-tight text-on-surface"
+              >
+                {renderInline(block.slice(3), highlight)}
+              </h2>
+            </Fragment>
           )
         }
         if (block.startsWith('# ')) {
@@ -256,6 +272,8 @@ export function ManualView({
   targetPage,
   readLessons,
   passedChapters,
+  finalExam,
+  finalPool = FINAL_EXAM_POOL,
   onMarkLessonRead,
   onLaunchExam,
 }: ManualViewProps) {
@@ -263,10 +281,15 @@ export function ManualView({
   const [freeMode, setFreeMode] = useState(false)
   const [visibleChapter, setVisibleChapter] = useState(1)
   const sideRef = useRef<HTMLElement>(null)
+  const draws = useRef(new Map<string, string[]>())
+  const readingEnd = useRef<HTMLParagraphElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const passes = getGuidedPasses(STUDY_CHAPTERS, readLessons, passedChapters)
-  const next = getNextPathStep(STUDY_CHAPTERS, readLessons, passedChapters)
-  const resume = next.kind === 'complete' ? STUDY_CHAPTERS.at(-1)! : next.chapter
+  const next = getNextPathStep(STUDY_CHAPTERS, readLessons, passedChapters, Boolean(finalExam?.passed))
+  const finalUnlocked = isFinalExamUnlocked(STUDY_CHAPTERS, readLessons, passedChapters)
+  const remainingChapters = getRemainingChaptersForFinal(STUDY_CHAPTERS, readLessons, passedChapters)
+  const finalReadiness = useMemo(() => evaluateFinalExamPool(finalPool), [finalPool])
+  const resume = next.kind === 'complete' || next.kind === 'final-exam' ? STUDY_CHAPTERS.at(-1)! : next.chapter
   const [view, setView] = useState(() => {
     if (targetPage) return { ...findLessonForTargetPage(STUDY_CHAPTERS, chapter ?? 1, targetPage), highlight: '' }
     const requested = STUDY_CHAPTERS.find((ch) => ch.chapter === chapter)
@@ -329,10 +352,28 @@ export function ManualView({
   const nextChapter = STUDY_CHAPTERS[current.chapter]
   const last = lessonIdx === current.lessons.length - 1
   const passed = passes[current.chapter]
+  function launchFinalExam() {
+    if (!finalUnlocked || !finalReadiness.ready) return
+    onLaunchExam({
+      mode: 'official',
+      kind: 'final-exam',
+      topic: 'all',
+      filter: 'all',
+      count: finalReadiness.requiredTotal,
+      title: 'Simulacro final · formato CONASET',
+    })
+  }
+
   function resumePath() {
     if (next.kind === 'lesson') open(next.chapter, next.lessonIndex)
     else if (next.kind === 'boss-quiz') launchChapterQuiz(next.chapter)
-    else open(resume)
+    else if (next.kind === 'final-exam' && finalReadiness.ready) launchFinalExam()
+    else {
+      open(resume)
+      window.requestAnimationFrame(() => {
+        document.getElementById('simulacro-final')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      })
+    }
   }
 
   function previousLesson() {
@@ -351,6 +392,7 @@ export function ManualView({
     const credit = isChapterBossUnlocked(current, readLessons, passes, false)
     onLaunchExam({
       mode: 'practice',
+      kind: 'chapter-check',
       topic: current.topic,
       filter: 'ai-generated',
       count: CHECKPOINT_SIZE,
@@ -370,7 +412,13 @@ export function ManualView({
         </Page.Leading>
         <Page.Actions>
           {!activeLesson && (
-            <Button variant="tonal" size="sm" className="min-h-[44px]" onClick={resumePath}>
+            <Button
+              variant="tonal"
+              size="sm"
+              className="min-h-[44px]"
+              aria-label={next.kind === 'final-exam' ? 'Retomar: Simulacro final' : undefined}
+              onClick={resumePath}
+            >
               <Icon name="route" size={15} /> {next.kind === 'complete' ? 'Meta' : 'Retomar'}
             </Button>
           )}
@@ -380,6 +428,7 @@ export function ManualView({
           </label>
         </Page.Actions>
       </Page.Header>
+      {!activeLesson && !searching && <DailyReviewCard readLessons={readLessons} />}
       <div className={cn('mx-auto flex min-h-0 w-full flex-1', reading && 'max-w-[1260px]')}>
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="relative flex min-h-0 flex-1 flex-col">
@@ -387,6 +436,7 @@ export function ManualView({
               <ReadingProgress
                 key={activeLesson.id}
                 viewport={scrollRef}
+                readingEnd={readingEnd}
                 onRead={canRead && !readLessons[activeLesson.id] ? () => onMarkLessonRead(activeLesson.id) : undefined}
               />
             )}
@@ -437,7 +487,7 @@ export function ManualView({
                       </div>
                     )
                   ) : activeLesson ? (
-                    <article className="mx-auto max-w-3xl space-y-4">
+                    <article data-lesson={activeLesson.id} className="mx-auto max-w-3xl space-y-4">
                       {!canRead && (
                         <Alert variant="info" title="Solo consulta">
                           Puedes leer esta referencia. Para registrar tu avance, sigue la ruta o activa el modo libre.
@@ -457,6 +507,38 @@ export function ManualView({
                           <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{activeLesson.title}</h1>
                         </CardHeader>
                         <CardContent className="pt-5">
+                          {activeLesson.id === 'ch2-l1' && (
+                            <figure className="mb-5 space-y-2 rounded-2xl border border-outline-variant bg-surface-container p-3 sm:p-4">
+                              <div className="overflow-hidden rounded-xl border border-outline-variant/60 bg-white p-1.5">
+                                <img
+                                  src={`${import.meta.env.BASE_URL}visuals/dashboard-guide.svg`}
+                                  alt="Esquema del tablero de instrumentos: tacómetro en RPM a la izquierda, velocímetro en km/h a la derecha, odómetro digital y medidores de combustible (E–F) y temperatura del refrigerante (C–H) al centro, y testigos rojo [!], ámbar [▲] y verde [✓] abajo."
+                                  className="h-auto w-full object-contain"
+                                />
+                              </div>
+                              <figcaption className="space-y-1 text-xs leading-relaxed text-on-surface-variant">
+                                <p>
+                                  <strong className="text-on-surface">Panel de instrumentos referencial:</strong>{' '}
+                                  incluye tacómetro (RPM), velocímetro (km/h), odómetro (km), nivel de combustible (E–F),
+                                  temperatura del refrigerante (C–H) y testigos por categoría: rojo [!] (urgente:
+                                  detenerse), ámbar [▲] (precaución: revisar) y verde [✓] (sistema activo). La ubicación y
+                                  símbolos exactos varían según el vehículo.
+                                </p>
+                                <p>
+                                  Referencia:{' '}
+                                  <a
+                                    href="https://mejoresconductores.conaset.cl/assets/data/pdf/B-ESP/Libro_para_la_conduccion_en_Chile_Clase_B_27-02-2026.pdf#page=11"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-medium text-primary-ink underline underline-offset-2"
+                                  >
+                                    Manual CONASET febrero 2026, pág. 11
+                                  </a>
+                                  .
+                                </p>
+                              </figcaption>
+                            </figure>
+                          )}
                           <NotionMarkdown content={activeLesson.markdown} highlight={view.highlight} />
                         </CardContent>
                       </Card>
@@ -467,9 +549,10 @@ export function ManualView({
                             : last && !nextChapter ? 'Leída · Fin del manual' : 'Leída · Siguiente lección disponible'
                         )}
                       </div>
-                      <p className="text-center text-xs text-on-surface-muted">
+                      <p ref={readingEnd} className="text-center text-xs text-on-surface-muted">
                         Apuntes del Libro para la Conducción en Chile · Clase B · CONASET, julio de 2024
                       </p>
+                      <LessonDrill key={activeLesson.id} lessonId={activeLesson.id} draws={draws.current} />
                     </article>
                   ) : (
                     <div className="grid items-start gap-2 lg:gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
@@ -559,11 +642,147 @@ export function ManualView({
                             </section>
                           )
                         })}
-                        {next.kind === 'complete' && (
-                          <Alert variant="success" title="¡Ruta completada!">
-                            Leíste las {TOTAL_LESSONS} lecciones y aprobaste los 9 controles.
-                          </Alert>
-                        )}
+                        <section
+                          id="simulacro-final"
+                          aria-label="Simulacro final"
+                          className={cn(
+                            'rounded-2xl border p-4 sm:p-5',
+                            finalExam?.passed
+                              ? 'border-path-done bg-path-done/10'
+                              : finalUnlocked && finalReadiness.ready
+                                ? 'border-primary bg-primary-container/25'
+                                : 'border-outline-variant bg-surface-container'
+                          )}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span
+                              className={cn(
+                                'flex items-center gap-2 text-xs font-semibold uppercase tracking-widest',
+                                finalExam?.passed
+                                  ? 'text-path-done'
+                                  : finalUnlocked && finalReadiness.ready
+                                    ? 'text-primary-ink'
+                                    : 'text-on-surface-variant'
+                              )}
+                            >
+                              <Icon
+                                name={
+                                  finalExam?.passed
+                                    ? 'emoji_events'
+                                    : finalUnlocked
+                                      ? finalReadiness.ready
+                                        ? 'flag'
+                                        : 'info'
+                                      : 'lock'
+                                }
+                                size={18}
+                              />
+                              Meta del curso
+                            </span>
+                            <Badge
+                              variant={
+                                finalExam?.passed
+                                  ? 'success'
+                                  : finalUnlocked && finalReadiness.ready
+                                    ? 'warning'
+                                    : 'surface'
+                              }
+                            >
+                              {finalExam?.passed
+                                ? 'Aprobado'
+                                : !finalUnlocked
+                                  ? 'Bloqueado'
+                                  : finalReadiness.ready
+                                    ? 'Listo para rendir'
+                                    : 'Banco pendiente'}
+                            </Badge>
+                          </div>
+
+                          <h2 className="mt-2 text-lg font-semibold tracking-tight sm:text-xl">
+                            Simulacro final · formato CONASET
+                          </h2>
+
+                          {!finalUnlocked ? (
+                            <div className="mt-2 space-y-2 text-sm text-on-surface-variant">
+                              <p>
+                                Completa todas las lecturas y aprueba los 9 controles de capítulo para desbloquear el
+                                examen final de práctica.
+                              </p>
+                              <p className="text-xs font-medium text-on-surface">
+                                Restan {remainingChapters.length} capítulo{remainingChapters.length === 1 ? '' : 's'}:{' '}
+                                {remainingChapters.map((n) => `Cap. ${n}`).join(', ')}.
+                              </p>
+                            </div>
+                          ) : !finalReadiness.ready ? (
+                            <div className="mt-2 space-y-2 text-sm text-on-surface-variant">
+                              <p>
+                                Completaste los 9 capítulos de la ruta guiada. El banco validado para el Simulacro final
+                                aún no está disponible ({finalReadiness.totalCount}/{finalReadiness.requiredTotal}{' '}
+                                preguntas validadas).
+                              </p>
+                              <ul className="list-disc space-y-1 pl-5 text-xs">
+                                {finalReadiness.reasons.map((reason) => (
+                                  <li key={reason}>{reason}</li>
+                                ))}
+                              </ul>
+                              <p className="text-xs">
+                                Mientras tanto, puedes usar el Simulador independiente o el Repaso del día.
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="mt-2 space-y-3 text-sm text-on-surface-variant">
+                              <p>
+                                Examen de práctica cronometrado con {finalReadiness.requiredTotal} preguntas (
+                                {finalReadiness.requiredSingle} simples y {finalReadiness.requiredDouble} de doble
+                                puntaje), 45 minutos y aprobación desde 33/38 pts. Evaluación independiente, sin
+                                carácter oficial.
+                              </p>
+                              {finalExam && (
+                                <div className="rounded-xl bg-surface-container-high/70 p-3 text-xs text-on-surface">
+                                  <p className="font-semibold">
+                                    {finalExam.passed
+                                      ? `¡Curso completado! Mejor puntaje: ${finalExam.bestScore}/${finalExam.maxScore} pts (${finalExam.attempts} ${finalExam.attempts === 1 ? 'intento' : 'intentos'}).`
+                                      : `Último intento: ${finalExam.lastScore}/${finalExam.maxScore} pts. Tu progreso de capítulos sigue intacto.`}
+                                  </p>
+                                  {finalExam.weakTopics.length > 0 && (
+                                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                      <span className="text-on-surface-variant">Temas por reforzar:</span>
+                                      {finalExam.weakTopics.map((slug) => {
+                                        const topic = TOPIC_MAP[slug]
+                                        const ch = STUDY_CHAPTERS.find((c) => c.chapter === topic.chapter)
+                                        return (
+                                          <Button
+                                            key={slug}
+                                            variant="surface"
+                                            size="sm"
+                                            className="min-h-[36px]"
+                                            onClick={() => ch && open(ch, 0)}
+                                          >
+                                            Cap. {topic.chapter}: {topic.shortTitle}
+                                          </Button>
+                                        )
+                                      })}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              <Button
+                                variant={finalExam?.passed ? 'tonal' : 'filled'}
+                                className="min-h-[44px]"
+                                onClick={launchFinalExam}
+                              >
+                                <Icon name={finalExam ? 'replay' : 'flag'} size={18} />
+                                <span>
+                                  {finalExam?.passed
+                                    ? 'Repetir Simulacro final'
+                                    : finalExam
+                                      ? 'Reintentar Simulacro final'
+                                      : 'Comenzar Simulacro final'}
+                                </span>
+                              </Button>
+                            </div>
+                          )}
+                        </section>
                       </div>
                     </div>
                   )}

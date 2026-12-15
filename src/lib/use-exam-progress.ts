@@ -1,5 +1,6 @@
+import { dailyPrefix } from './daily-review'
 import { useCallback, useEffect, useState } from 'react'
-import type { ExamHistoryEntry, UserProgress } from '@/types/exam'
+import type { ExamHistoryEntry, TopicSlug, UserProgress } from '@/types/exam'
 
 const STORAGE_KEY = 'protocol-clase-b:progress:v1'
 
@@ -28,6 +29,7 @@ function loadProgress(): UserProgress {
       readPages: parsed.readPages ?? {},
       readLessons: parsed.readLessons ?? {},
       passedChapters: parsed.passedChapters ?? {},
+      finalExam: parsed.finalExam,
     }
   } catch {
     return EMPTY_PROGRESS
@@ -135,7 +137,36 @@ export function useExamProgress() {
     })
   }, [])
 
+  const recordFinalExamAttempt = useCallback(
+    (result: { score: number; maxScore: number; passed: boolean; finishedAt: number; weakTopics: TopicSlug[] }) => {
+      setProgress((prev) => {
+        const previous = prev.finalExam
+        return {
+          ...prev,
+          finalExam: {
+            passed: Boolean(previous?.passed || result.passed),
+            bestScore: Math.max(previous?.bestScore ?? 0, result.score),
+            maxScore: result.maxScore,
+            lastScore: result.score,
+            lastPassed: result.passed,
+            lastFinishedAt: result.finishedAt,
+            attempts: (previous?.attempts ?? 0) + 1,
+            weakTopics: result.weakTopics,
+          },
+        }
+      })
+    },
+    []
+  )
+
   const resetProgress = useCallback(() => {
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith(dailyPrefix)) localStorage.removeItem(key)
+      }
+    } catch {
+      // The browser may block local storage.
+    }
     setProgress(EMPTY_PROGRESS)
   }, [])
 
@@ -147,6 +178,7 @@ export function useExamProgress() {
     markPageRead,
     markLessonRead,
     markChapterPassed,
+    recordFinalExamAttempt,
     resetProgress,
   }
 }
