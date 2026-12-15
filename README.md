@@ -9,11 +9,11 @@ An offline-capable Chilean Class B driving theory study PWA built with React, Ty
 ## What is shipped
 
 - **Guided handbook reader:** 31 lessons across 9 chapters adapted from the July 2024 CONASET handbook, with progress tracking and lesson drills (124 original drill items).
-- **Concept-grounded practice bank:** 227 original multiple-choice questions grounded in the February 2026 CONASET handbook, 21 original SVG question visuals, and compact mobile feedback with expandable source references. Thirteen drafts awaiting regulatory review are excluded.
+- **Concept-grounded practice bank:** 239 original multiple-choice questions grounded in the February 2026 CONASET handbook, 21 original SVG question visuals, and compact mobile feedback with expandable source references. One unsupported draft remains excluded.
 - **Daily recall (*Repaso del día*):** Static spaced-recall review drawn from completed lessons.
 - **Interactive blind-spot explorer:** Low-poly WebGL2 cyclist blind-spot scene in Chapter 2 (*Los espejos y los puntos ciegos*), with pointer-hover look on desktop, one-finger drag on touch devices, keyboard arrows, and an asset-free 2D SVG fallback.
 - **Offline PWA with explicit updates:** Prompted service worker lifecycle with manual update checks and safe restart handling in *Ajustes* so active quiz attempts are never discarded silently.
-- **Honest gating:** The timed final-exam route remains gated until its full validated pool is approved. No legacy question database, scraped dumps, or copied third-party images are included in this release.
+- **Course final:** Complete all readings and nine chapter checks to unlock a timed 35-question practice form. Three questions count twice. Passing requires 33/38. See the [editorial record](docs/final-review.md). No legacy question database, scraped dumps, or copied third-party images are included in this release.
 
 ## Architecture & key modules
 

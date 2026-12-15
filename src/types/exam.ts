@@ -29,6 +29,8 @@ export interface Question {
   explanation: string | null
   optionExplanations?: string[] | null
   manualPage: number | null
+  /** Related July 2024 reader passage when the cited edition differs. */
+  readerPage?: number | null
   edition?: string
   section?: string
   manualExcerpt: string | null

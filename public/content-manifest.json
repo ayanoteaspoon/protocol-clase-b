@@ -1,11 +1,11 @@
 {
-  "release": "2026-12-15-learning-compact-feedback",
-  "bankQuestions": 227,
+  "release": "2026-12-15-reviewed-final",
+  "bankQuestions": 239,
   "lessonDrills": 124,
   "lessons": 31,
   "questionVisuals": 21,
   "dashboardVisuals": 1,
   "questionSourceEdition": "CONASET febrero 2026",
   "readerEdition": "CONASET julio 2024",
-  "finalExamReady": false
+  "finalExamReady": true
 }

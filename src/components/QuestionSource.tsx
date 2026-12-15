@@ -21,9 +21,9 @@ export function QuestionSource({ question, onOpenManual }: {
         </details>
       )}
       {manualPage && (
-        <Button variant="ghost" size="sm" onClick={() => onOpenManual(chapter, manualPage)}>
+        <Button variant="ghost" size="sm" onClick={() => onOpenManual(chapter, question.readerPage ?? manualPage)}>
           <Icon name="menu_book" size={14} />
-          <span>Ver pág. {manualPage} en el lector</span>
+          <span>{question.readerPage ? 'Repasar la lección relacionada' : `Ver pág. ${manualPage} en el lector`}</span>
         </Button>
       )}
     </footer>

@@ -12,14 +12,15 @@ const lessons = chapters.flatMap((c) => c.lessons)
 const lessonMap = new Map(lessons.map((l) => [l.id, l]))
 
 describe('released original concept bank', () => {
-  it('publishes 227 original items and holds regulatory review items', () => {
-    expect(CONCEPT_BANK).toHaveLength(227)
+  it('publishes 239 original items covering all 60 concepts and holds unverified items', () => {
+    expect(CONCEPT_BANK).toHaveLength(239)
     expect(CONCEPT_BANK.every((q) => q.reviewStatus === 'reviewed-original')).toBe(true)
     const byConcept = new Map<string, number>()
     for (const q of CONCEPT_BANK) {
       byConcept.set(q.conceptId, (byConcept.get(q.conceptId) ?? 0) + 1)
     }
-    expect(byConcept.size).toBe(59)
+    expect(byConcept.size).toBe(60)
+    expect(CONCEPT_BANK.filter((q) => q.doublePoints).length).toBeGreaterThanOrEqual(3)
     for (const [conceptId, count] of byConcept) {
       expect(count, `${conceptId} should have a released variant`).toBeGreaterThanOrEqual(1)
     }
@@ -28,7 +29,7 @@ describe('released original concept bank', () => {
   it('covers all 31 lessons with valid pages, unique IDs/prompts, and no legacy third-party sources', () => {
     expect(new Set(CONCEPT_BANK.map((q) => q.id)).size).toBe(CONCEPT_BANK.length)
     expect(new Set(CONCEPT_BANK.map((q) => q.prompt.trim().toLowerCase())).size).toBe(CONCEPT_BANK.length)
-    expect(new Set(CONCEPT_BANK.map((q) => q.lessonId))).toEqual(new Set(lessons.filter((l) => l.id !== 'ch9-l3').map((l) => l.id)))
+    expect(new Set(CONCEPT_BANK.map((q) => q.lessonId))).toEqual(new Set(lessons.map((l) => l.id)))
     expect(QUESTIONS.every((q) => q.source === 'generated')).toBe(true)
 
     for (const q of CONCEPT_BANK) {
@@ -55,7 +56,7 @@ describe('released original concept bank', () => {
       const ties = lens.filter((l) => l === maxLen).length
       if (lens[ci] === maxLen) longestScore += 1 / ties
     }
-    expect(keyCounts).toEqual([54, 57, 58, 58])
+    expect(keyCounts).toEqual([58, 60, 61, 60])
     expect(longestScore / CONCEPT_BANK.length).toBeLessThanOrEqual(0.42)
   })
 

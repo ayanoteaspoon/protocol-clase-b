@@ -39,6 +39,9 @@ function makeFixturePool(): VettedFinalExamItem[] {
         manualPage: 10 + topic.chapter,
         manualExcerpt: `Cita del manual cap. ${topic.chapter}`,
         reviewed: true,
+        section: 'Sección de prueba',
+        reviewRef: 'fixture',
+        reviewStatus: 'reviewed-original',
         rightsCleared: true,
         manualEdition: 'CONASET 2026-02',
       })
@@ -60,6 +63,9 @@ function makeFixturePool(): VettedFinalExamItem[] {
         manualPage: 50 + topic.chapter,
         manualExcerpt: `Cita ×2 cap. ${topic.chapter}`,
         reviewed: true,
+        section: 'Sección de prueba',
+        reviewRef: 'fixture',
+        reviewStatus: 'reviewed-original',
         rightsCleared: true,
         manualEdition: 'CONASET 2026-02',
       })
@@ -77,10 +83,44 @@ function seededRng(seed = 42) {
 }
 
 describe('final exam pool gate and engine (CB-14 / CB-15)', () => {
-  it('keeps the final exam honestly gated pending explicit regulatory approval', () => {
-    expect(FINAL_EXAM_POOL).toEqual([])
-    expect(evaluateFinalExamPool(FINAL_EXAM_POOL).ready).toBe(false)
-    expect(buildFinalExamQuestions(FINAL_EXAM_POOL)).toEqual([])
+  it('opens only the reviewed form and fails closed when any approval is missing', () => {
+    expect(evaluateFinalExamPool(FINAL_EXAM_POOL)).toMatchObject({
+      ready: true,
+      singleCount: 32,
+      doubleCount: 3,
+      totalCount: 35,
+      missingChapters: [],
+    })
+    expect(
+      FINAL_EXAM_POOL.filter((q) => q.doublePoints)
+        .map((q) => q.id)
+        .sort()
+    ).toEqual(['cb-c04-alc-1', 'cb-c05-sri-1', 'cb-c06-vel-1'])
+    for (const q of FINAL_EXAM_POOL) {
+      expect(q.reviewRef).toMatch(/@[0-9a-f]{64}$/)
+      expect(q.edition).toBe('CONASET Clase B · 27-02-2026')
+      expect(buildFinalExamQuestions(FINAL_EXAM_POOL.filter((item) => item !== q))).toEqual([])
+    }
+    expect(buildFinalExamQuestions([])).toEqual([])
+    expect(buildFinalExamQuestions(FINAL_EXAM_POOL.map((q) => ({ ...q, reviewRef: '' })))).toEqual([])
+  })
+
+  it('preserves the exact reviewed answer and source across real shuffled attempts', () => {
+    const byId = new Map(FINAL_EXAM_POOL.map((q) => [q.id, q]))
+    expect(byId.size).toBe(35)
+    expect(FINAL_EXAM_POOL.filter((q) => q.image)).toHaveLength(12)
+    const attempts = [9, 42, 100].map((seed) => buildFinalExamQuestions(FINAL_EXAM_POOL, seededRng(seed)))
+    for (const draw of attempts) {
+      expect(new Set(draw.map((q) => q.id)).size).toBe(35)
+      for (const item of draw) {
+        const original = byId.get(item.id)!
+        expect(item.options[item.correctIndices[0]!]).toBe(original.options[original.correctIndices[0]!])
+        expect(item.manualPage).toBe(original.manualPage)
+        expect(item.explanation).toBe(original.explanation)
+      }
+    }
+    expect(attempts[0]).not.toEqual(attempts[1])
+    expect(attempts[0]).toEqual(buildFinalExamQuestions(FINAL_EXAM_POOL, seededRng(9)))
   })
 
   it('rejects pools with missing chapters or insufficient double/single counts', () => {
@@ -106,6 +146,61 @@ describe('final exam pool gate and engine (CB-14 / CB-15)', () => {
     expect(passThreshold).toBe(OFFICIAL_PASS_SCORE)
   })
 
+  it('quarantines conflicting copies, unsupported keys and missing review evidence', () => {
+    const q = makeFixturePool()[0]!
+    for (const conflict of [
+      { ...q, prompt: 'Otra pregunta' },
+      { ...q, id: 'other', prompt: ' ' + q.prompt.toUpperCase() },
+    ]) {
+      expect(evaluateFinalExamPool([q, conflict]).totalCount).toBe(0)
+    }
+    for (const patch of [
+      { reviewRef: '' },
+      { section: '' },
+      { manualPage: null },
+      { correctIndices: [0, 1] },
+      { options: ['A', ' B', 'b'] },
+      { explanation: null },
+      { image: '/test.svg' },
+      { optionExplanations: ['A'] },
+    ]) {
+      expect(evaluateFinalExamPool([{ ...q, ...patch }]).totalCount).toBe(0)
+    }
+  })
+
+  it('reserves scarce double slots and rejects impossible chapter coverage', () => {
+    const pool = makeFixturePool()
+    for (let i = 0; i < 12; i++) pool.push({ ...pool[0]!, id: 'extra-' + i, prompt: 'Extra ' + i })
+    const scarce = pool.filter((q) => q.doublePoints || ![5, 6, 9].includes(q.chapter))
+    for (let seed = 1; seed <= 50; seed++) {
+      const draw = buildFinalExamQuestions(scarce, seededRng(seed))
+      expect(draw).toHaveLength(35)
+      expect(
+        draw
+          .filter((q) => q.doublePoints)
+          .map((q) => q.chapter)
+          .sort()
+      ).toEqual([5, 6, 9])
+    }
+    expect(evaluateFinalExamPool(scarce.filter((q) => q.doublePoints || q.chapter !== 4)).ready).toBe(false)
+  })
+
+  it.each([32, 33])('uses the 33/38 boundary at %i points', (score) => {
+    const draw = buildFinalExamQuestions(FINAL_EXAM_POOL)
+    let skips = 38 - score
+    const answers = Object.fromEntries(
+      draw
+        .filter((q) => q.doublePoints || skips-- <= 0)
+        .map((q) => [q.id, { selected: q.correctIndices, correct: true, submitted: true }])
+    )
+    expect(scoreExam(draw, answers, 'official')).toEqual({
+      score,
+      maxScore: 38,
+      passThreshold: 33,
+      passed: score >= 33,
+    })
+  })
+
   it('remaps correctIndices and optionExplanations when shuffling options', () => {
     const fixture = makeFixturePool()[0]!
     const shuffled = shuffleQuestionOptions(fixture, seededRng(13))
@@ -115,7 +210,7 @@ describe('final exam pool gate and engine (CB-14 / CB-15)', () => {
   })
 
   it('supports fail-then-retry and pass in examReducer with weak topic tracking', () => {
-    const fixture = makeFixturePool()
+    const fixture = FINAL_EXAM_POOL
     const questions = buildFinalExamQuestions(fixture, seededRng(99))
     const config: ExamConfig = {
       mode: 'official',

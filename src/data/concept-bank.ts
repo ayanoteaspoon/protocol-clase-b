@@ -3100,7 +3100,7 @@ const RAW_CONCEPT_BANK: Array<Omit<ReviewedConceptItem, 'source' | 'multiSelect'
     "chapter": 5,
     "topic": "usuarios-vulnerables",
     "taskType": "recall",
-    "prompt": "Trasladas en el asiento trasero a una niña de 8 años que mide 128 cm y pesa 29 kg. ¿Cómo debe viajar según la normativa vigente?",
+    "prompt": "En un automóvil particular trasladas en el asiento trasero a una niña de 8 años que mide 128 cm y pesa 29 kg. ¿Cómo debe viajar?",
     "options": [
       "Sentada con cinturón de tres puntas sin alzador.",
       "En sistema de retención infantil adecuado a talla y peso.",
@@ -3111,8 +3111,8 @@ const RAW_CONCEPT_BANK: Array<Omit<ReviewedConceptItem, 'source' | 'multiSelect'
       1
     ],
     "doublePoints": true,
-    "explanation": "Los menores de 9 años (y quienes midan menos de 135 cm y pesen menos de 33 kg) deben viajar en un sistema de retención infantil apropiado en el asiento trasero.",
-    "commonError": "Retirar el alzador antes de cumplir 9 años o superar los 135 cm y 33 kg.",
+    "explanation": "A los 8 años aún corresponde usar un sistema de retención infantil adecuado en el asiento trasero del auto particular.",
+    "commonError": "Sustituir el sistema de retención por el cinturón del auto antes de tiempo.",
     "manualPage": 73,
     "section": "Niñas y niños en el automóvil",
     "edition": "CONASET Clase B · 27-02-2026",
@@ -6363,6 +6363,342 @@ const RAW_CONCEPT_BANK: Array<Omit<ReviewedConceptItem, 'source' | 'multiSelect'
     "commonError": "Desconocer cómo actúa la retención al soltar el acelerador.",
     "manualPage": 148,
     "section": "Electromovilidad",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c02-neum-2",
+    "conceptId": "C02-neumaticos",
+    "lessonId": "ch2-l2",
+    "chapter": 2,
+    "topic": "principios-conduccion",
+    "taskType": "scenario",
+    "prompt": "Según el manual, ¿por debajo de qué profundidad de los surcos empeora la fricción del neumático con el pavimento mojado?",
+    "options": [
+      "1,0 mm",
+      "1,6 mm",
+      "2,5 mm",
+      "3,0 mm"
+    ],
+    "correctIndices": [
+      1
+    ],
+    "doublePoints": false,
+    "explanation": "Bajo 1,6 mm empeora la fricción sobre pavimento mojado. La profundidad mínima aconsejada por el manual es de 3 mm.",
+    "commonError": "Confundir el umbral de deterioro descrito con la profundidad aconsejada.",
+    "manualPage": 18,
+    "section": "Los neumáticos",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c04-alc-1",
+    "conceptId": "C04-alcohol",
+    "lessonId": "ch4-l2",
+    "chapter": 4,
+    "topic": "persona-transito",
+    "taskType": "recall",
+    "prompt": "Según la Ley Tolerancia Cero citada en el manual, ¿cuál es la suspensión de licencia en una primera infracción bajo la influencia del alcohol sin causar daños ni lesiones?",
+    "options": [
+      "3 meses.",
+      "1 mes.",
+      "6 meses.",
+      "2 años."
+    ],
+    "correctIndices": [
+      0
+    ],
+    "doublePoints": true,
+    "explanation": "En la primera infracción bajo la influencia del alcohol, sin daños ni lesiones, la suspensión es de tres meses. La tabla distingue este caso del estado de ebriedad.",
+    "commonError": "Confundir los 3 meses (sin daños) con 6 meses o penas de estado de ebriedad.",
+    "manualPage": 50,
+    "section": "Sobre el alcohol en la conducción",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c05-sri-1",
+    "conceptId": "C05-retencion-infantil",
+    "lessonId": "ch5-l3",
+    "chapter": 5,
+    "topic": "usuarios-vulnerables",
+    "taskType": "recall",
+    "prompt": "Una niña ya cumple los requisitos para usar el cinturón del vehículo sin alzador. ¿Dónde debe quedar la banda inferior?",
+    "options": [
+      "Cruzando horizontalmente por la mitad del abdomen.",
+      "Bien ajustada sobre la parte superior de los muslos.",
+      "Apoyada en la zona baja del pecho, bajo las costillas.",
+      "Por detrás de la espalda si el asiento es muy alto."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "doublePoints": true,
+    "explanation": "La banda inferior debe quedar bien ajustada sobre la parte superior de los muslos y nunca sobre el abdomen, para evitar lesiones internas.",
+    "commonError": "Permitir que la banda pélvica quede sobre el abdomen.",
+    "manualPage": 74,
+    "section": "Niñas y niños en el automóvil",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c06-vel-1",
+    "conceptId": "C06-velocidad",
+    "lessonId": "ch6-l4",
+    "chapter": 6,
+    "topic": "normas-circulacion",
+    "taskType": "recall",
+    "prompt": "En una zona de escuela durante la entrada o salida de clases, sin otra restricción más baja, ¿cuál es el máximo permitido?",
+    "options": [
+      "No más de 20 km/h.",
+      "No más de 40 km/h.",
+      "No más de 30 km/h.",
+      "No más de 50 km/h."
+    ],
+    "correctIndices": [
+      2
+    ],
+    "doublePoints": true,
+    "explanation": "El manual indica reducir a no más de 30 km/h frente a establecimientos educacionales en horarios de entrada y salida.",
+    "commonError": "Circular a 50 km/h en zona escolar activa.",
+    "manualPage": 97,
+    "section": "La velocidad",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c06-vel-3",
+    "conceptId": "C06-velocidad",
+    "lessonId": "ch6-l4",
+    "chapter": 6,
+    "topic": "normas-circulacion",
+    "taskType": "recall",
+    "prompt": "Según la norma general vigente indicada en el manual, ¿cuál es el límite máximo de velocidad en zonas urbanas para vehículos livianos si no hay otra señal?",
+    "options": [
+      "40 km/h.",
+      "60 km/h.",
+      "50 km/h.",
+      "70 km/h."
+    ],
+    "correctIndices": [
+      2
+    ],
+    "doublePoints": true,
+    "explanation": "El límite máximo general urbano para vehículos livianos es de 50 km/h.",
+    "commonError": "Aplicar el antiguo límite de 60 km/h.",
+    "manualPage": 96,
+    "section": "La velocidad",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c07-rem-1",
+    "conceptId": "C07-remolque",
+    "lessonId": "ch7-l4",
+    "chapter": 7,
+    "topic": "circunstancias-especiales",
+    "taskType": "recall",
+    "prompt": "Según el manual, ¿a partir de qué capacidad de carga es obligatorio que un remolque cuente con frenos propios?",
+    "options": [
+      "Sobre 750 kg.",
+      "Sobre 500 kg.",
+      "Desde 350 kg.",
+      "Desde 1.500 kg."
+    ],
+    "correctIndices": [
+      0
+    ],
+    "doublePoints": false,
+    "explanation": "Los remolques con capacidad de carga superior a 750 kg deben poseer frenos propios.",
+    "commonError": "Llevar remolques sobre 750 kg sin frenos independientes.",
+    "manualPage": 115,
+    "section": "Conducción con remolque",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c09-lic-1",
+    "conceptId": "C09-licencia",
+    "lessonId": "ch9-l2",
+    "chapter": 9,
+    "topic": "informaciones-importantes",
+    "taskType": "recall",
+    "prompt": "En tu primer proceso de obtención de licencia repruebas dos veces el mismo examen. Tras esta primera denegación, ¿qué ocurre?",
+    "options": [
+      "Se deniega la licencia y debes esperar 30 días hábiles para iniciar un nuevo proceso.",
+      "Puedes repetir el mismo examen al día siguiente sin iniciar un nuevo trámite.",
+      "Quedas inhabilitado de forma permanente para volver a postular a Clase B.",
+      "Obtienes una licencia provisoria mientras esperas la tercera oportunidad."
+    ],
+    "correctIndices": [
+      0
+    ],
+    "doublePoints": false,
+    "explanation": "Tras la primera denegación debes esperar 30 días hábiles para iniciar otro proceso. Desde la segunda denegación, la espera es de seis meses.",
+    "commonError": "Confundir el plazo de repetición (25 días hábiles) con el de espera tras la primera denegación (30 días hábiles).",
+    "manualPage": 169,
+    "section": "Obtención de licencia",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c09-lic-4",
+    "conceptId": "C09-licencia",
+    "lessonId": "ch9-l2",
+    "chapter": 9,
+    "topic": "informaciones-importantes",
+    "taskType": "misconception",
+    "prompt": "Si obtienes licencia Clase B a los 17 años de forma excepcional, ¿qué condición rige hasta cumplir 18 años?",
+    "options": [
+      "Solo puedes circular de día por vías urbanas locales.",
+      "Ir con alguien adelante que pueda reemplazarte y tenga licencia habilitante para Clase B desde hace al menos 5 años.",
+      "No necesitas autorización de padres ni aprobar curso en escuela.",
+      "Puedes trabajar en transporte remunerado de pasajeros si llevas acompañante."
+    ],
+    "correctIndices": [
+      1
+    ],
+    "doublePoints": false,
+    "explanation": "Hasta cumplir 18 años debes conducir acompañado en el asiento delantero por una persona en condiciones de sustituirte, con licencia que habilite Clase B de al menos 5 años de antigüedad.",
+    "commonError": "Conducir solo teniendo licencia excepcional de 17 años.",
+    "manualPage": 142,
+    "section": "Informaciones importantes",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c09-inf-1",
+    "conceptId": "C09-infracciones",
+    "lessonId": "ch9-l3",
+    "chapter": 9,
+    "topic": "informaciones-importantes",
+    "taskType": "recall",
+    "prompt": "Según la Ley de Tránsito citada en el manual, ¿cómo se clasifica conducir un vehículo sin la placa patente única grabada en sus vidrios y espejos laterales?",
+    "options": [
+      "Infracción grave.",
+      "Infracción menos grave.",
+      "Infracción leve.",
+      "Infracción gravísima."
+    ],
+    "correctIndices": [
+      0
+    ],
+    "doublePoints": false,
+    "explanation": "Conducir sin la placa patente única grabada de forma permanente en vidrios y espejos laterales está clasificado como infracción grave.",
+    "commonError": "Confundir la falta de grabado con circular sin placa patente física (infracción gravísima).",
+    "manualPage": 144,
+    "section": "Infracciones y sanciones",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c09-inf-2",
+    "conceptId": "C09-infracciones",
+    "lessonId": "ch9-l3",
+    "chapter": 9,
+    "topic": "informaciones-importantes",
+    "taskType": "scenario",
+    "prompt": "Estás detenido en un taco o esperando luz roja y tomas el celular con la mano para responder un mensaje. ¿Cometes infracción?",
+    "options": [
+      "No, porque el vehículo no está en movimiento.",
+      "Solo si hay un carabinero fiscalizando cerca.",
+      "No, si el mensaje dura menos de cinco segundos.",
+      "Sí, porque esperar en luz roja o taco sigue siendo conducción."
+    ],
+    "correctIndices": [
+      3
+    ],
+    "doublePoints": false,
+    "explanation": "Según la Ley No Chat citada en el manual, está prohibido manipular un celular con la mano incluso al esperar en una luz roja, un taco o una señal PARE.",
+    "commonError": "Creer que en luz roja se puede usar el celular sin manos libres.",
+    "manualPage": 141,
+    "section": "Infracciones y sanciones",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c09-inf-3",
+    "conceptId": "C09-infracciones",
+    "lessonId": "ch9-l3",
+    "chapter": 9,
+    "topic": "informaciones-importantes",
+    "taskType": "recall",
+    "prompt": "¿Cuál de las siguientes conductas constituye una infracción gravísima en la Ley de Tránsito?",
+    "options": [
+      "No señalizar antes de efectuar un viraje.",
+      "Estacionar en un lugar prohibido fuera de cruce.",
+      "No respetar la luz roja de un semáforo o una señal PARE.",
+      "Conducir marcha atrás en un tramo permitido."
+    ],
+    "correctIndices": [
+      2
+    ],
+    "doublePoints": false,
+    "explanation": "La lista de infracciones gravísimas incluye no detenerse ante una luz roja o una señal PARE.",
+    "commonError": "Subestimar la gravedad de pasar una luz roja o PARE frente a faltas menos graves.",
+    "manualPage": 143,
+    "section": "Infracciones y sanciones",
+    "edition": "CONASET Clase B · 27-02-2026",
+    "reviewStatus": "reviewed-original",
+    "image": null,
+    "imageAlt": null,
+    "visualKind": null
+  },
+  {
+    "id": "cb-c09-inf-4",
+    "conceptId": "C09-infracciones",
+    "lessonId": "ch9-l3",
+    "chapter": 9,
+    "topic": "informaciones-importantes",
+    "taskType": "compare",
+    "prompt": "Si superas en 35 km/h el límite máximo permitido, ¿cómo se clasifica esa infracción según el manual?",
+    "options": [
+      "Infracción menos grave.",
+      "Infracción grave.",
+      "Infracción leve.",
+      "Infracción gravísima."
+    ],
+    "correctIndices": [
+      3
+    ],
+    "doublePoints": false,
+    "explanation": "El exceso de 35 km/h está dentro del tramo gravísimo de la tabla del manual.",
+    "commonError": "Confundir la velocidad del auto con el exceso sobre el máximo permitido.",
+    "manualPage": 143,
+    "section": "Infracciones y sanciones",
     "edition": "CONASET Clase B · 27-02-2026",
     "reviewStatus": "reviewed-original",
     "image": null,

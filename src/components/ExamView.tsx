@@ -46,7 +46,7 @@ export interface ExamViewProps {
   progress: UserProgress
   onLaunchExam: (config: ExamConfig) => void
   onToggleBookmark: (questionId: string) => void
-  onOpenManual: (chapter: number, page?: number | null) => void
+  onOpenManual: (chapter?: number, page?: number | null) => void
 }
 
 function formatClock(totalSec: number): string {
@@ -78,7 +78,7 @@ export function ExamView({
     return () => window.clearInterval(id)
   }, [exam.phase])
 
-  const elapsedSec = exam.phase === 'active' ? Math.floor((nowMs - exam.startedAt) / 1000) : 0
+  const elapsedSec = exam.phase === 'active' ? Math.max(0, Math.floor((nowMs - exam.startedAt) / 1000)) : 0
   const remainingSec =
     exam.phase === 'active' && exam.timeLimitSec !== null
       ? Math.max(0, exam.timeLimitSec - elapsedSec)
@@ -359,13 +359,14 @@ export function ExamView({
               <Button
                 variant="tonal"
                 size="sm"
+                className="min-h-11"
                 onClick={() => {
                   dispatch({ type: 'RESET' })
-                  onOpenManual(9)
+                  onOpenManual()
                 }}
               >
                 <Icon name="route" size={16} />
-                <span>Volver a la ruta</span>
+                <span>Ruta</span>
               </Button>
             )}
             {exam.passed && exam.config.chapterCheck && (
@@ -382,13 +383,16 @@ export function ExamView({
                 <Icon name="arrow_forward" size={16} />
               </Button>
             )}
-            <Button variant="ghost" size="sm" aria-label="Configurar otro" onClick={() => dispatch({ type: 'RESET' })}>
-              <Icon name="tune" className="sm:hidden" size={16} />
-              <span className="hidden sm:inline">Configurar otro</span>
-            </Button>
+            {exam.config.kind !== 'final-exam' && (
+              <Button variant="ghost" size="sm" aria-label="Configurar otro" onClick={() => dispatch({ type: 'RESET' })}>
+                <Icon name="tune" className="sm:hidden" size={16} />
+                <span className="hidden sm:inline">Configurar otro</span>
+              </Button>
+            )}
             <Button
               variant={exam.passed && exam.config.chapterCheck ? 'surface' : 'filled'}
               size="sm"
+              className="min-h-11"
               onClick={() => onLaunchExam(exam.config)}
             >
               <Icon name="replay" size={16} />
@@ -413,8 +417,10 @@ export function ExamView({
                 }
               >
                 {correctCount} de {exam.questions.length} preguntas correctas en {formatClock(durationSec)}.
-                {exam.config.kind === 'final-exam' && !exam.passed
-                  ? ' Tu progreso en la ruta de aprendizaje sigue intacto. Refuerza los capítulos más débiles y vuelve a intentarlo.'
+                {exam.config.kind === 'final-exam'
+                  ? wrongCount > 0
+                    ? ' Tu avance se conserva. Revisa las respuestas y refuerza los capítulos con errores.'
+                    : ' ¡Puntaje perfecto!'
                   : wrongCount > 0
                     ? ` Tus ${wrongCount} preguntas falladas quedaron guardadas automáticamente en "Repasar Falladas".`
                     : ' ¡Puntaje perfecto!'}
@@ -583,14 +589,14 @@ export function ExamView({
   // --- PHASE 2: ACTIVE EXAM ---
   const q = currentQuestion!
   const ans = currentAnswer
-  const answeredCount = Object.keys(exam.answers).length
+  const answeredCount = Object.values(exam.answers).filter((answer) => answer.selected.length > 0).length
   const showFeedback = exam.config.mode === 'practice' && Boolean(ans?.submitted)
   const selectedSet = new Set(ans?.selected ?? [])
   const correctSet = new Set(q.correctIndices)
   const topicMeta = TOPIC_MAP[q.topic]
   const isFlagged = Boolean(exam.flagged[q.id])
   const isBookmarked = Boolean(progress.bookmarks[q.id])
-  const pctDone = Math.round(((exam.currentIndex + 1) / exam.questions.length) * 100)
+  const pctDone = Math.round((answeredCount / exam.questions.length) * 100)
 
   return (
     <>
@@ -618,6 +624,11 @@ export function ExamView({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <Page.Body inset="none" className="p-4 sm:p-6">
           <Page.Center className="max-w-5xl space-y-4 sm:space-y-5">
+            {exam.config.kind === 'final-exam' && (
+              <p className="text-sm text-on-surface-variant">
+                Simulacro final · {answeredCount} de {exam.questions.length} respondidas · Meta 33/38 pts
+              </p>
+            )}
             <Progress value={pctDone} />
 
             <div className="grid gap-6 lg:grid-cols-[1fr_240px]">
@@ -804,7 +815,7 @@ export function ExamView({
                         cellClass = rec.correct
                           ? 'bg-tertiary-container text-on-tertiary-container'
                           : 'bg-danger-container text-on-danger-container'
-                      } else if (rec) {
+                      } else if (rec?.selected.length) {
                         cellClass = 'bg-primary-container text-on-primary-container'
                       }
 
@@ -844,7 +855,7 @@ export function ExamView({
         description={
           answeredCount < exam.questions.length
             ? `Te quedan ${exam.questions.length - answeredCount} preguntas sin responder. Se evaluarán como incorrectas.`
-            : 'Has respondido todas las preguntas. Se calculará tu puntaje oficial.'
+            : 'Has respondido todas las preguntas. Se calculará tu puntaje.'
         }
         confirmLabel="Evaluar ahora"
         cancelLabel="Seguir respondiendo"

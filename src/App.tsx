@@ -114,24 +114,26 @@ function DrivingApp() {
 
     const durationSec = Math.max(1, Math.round((exam.finishedAt - exam.startedAt) / 1000))
     const kind = exam.config.kind ?? (exam.config.mode === 'official' ? 'simulator' : 'practice')
-    recordExamCompletion(
-      {
-        id: exam.id,
-        mode: exam.config.mode,
-        kind,
-        title: exam.config.title,
-        score: exam.score,
-        maxScore: exam.maxScore,
-        passed: exam.passed,
-        questionCount: exam.questions.length,
-        durationSec,
-        finishedAt: exam.finishedAt,
-      },
-      exam.questions.map((q) => ({
-        questionId: q.id,
-        correct: Boolean(exam.answers[q.id]?.correct),
-      }))
-    )
+    if (kind !== 'final-exam') {
+      recordExamCompletion(
+        {
+          id: exam.id,
+          mode: exam.config.mode,
+          kind,
+          title: exam.config.title,
+          score: exam.score,
+          maxScore: exam.maxScore,
+          passed: exam.passed,
+          questionCount: exam.questions.length,
+          durationSec,
+          finishedAt: exam.finishedAt,
+        },
+        exam.questions.map((q) => ({
+          questionId: q.id,
+          correct: Boolean(exam.answers[q.id]?.correct),
+        }))
+      )
+    }
 
     if (kind === 'final-exam') {
       recordFinalExamAttempt({
@@ -141,18 +143,13 @@ function DrivingApp() {
         finishedAt: exam.finishedAt,
         weakTopics: getWeakTopicsFromAttempt(exam.questions, exam.answers),
       })
-      notify({
-        title: exam.passed
-          ? `¡Curso completado! Simulacro final aprobado (${exam.score}/${exam.maxScore} pts)`
-          : `Simulacro final: ${exam.score}/${exam.maxScore} pts (mín. ${exam.passThreshold}). Tu progreso sigue intacto.`,
-      })
     } else if (exam.passed && exam.config.chapterCheck) {
       markChapterPassed(exam.config.chapterCheck)
       notify({
         title:
           exam.config.chapterCheck < 9
             ? `¡Cap. ${exam.config.chapterCheck} superado! Cap. ${exam.config.chapterCheck + 1} desbloqueado`
-            : `¡Completaste todos los capítulos! Ya puedes rendir el Simulacro final`,
+            : `Control 9 aprobado. Revisa el estado del Simulacro final en la ruta.`,
       })
     } else {
       notify({
@@ -524,6 +521,7 @@ function DrivingApp() {
               onDensityChange={setDensity}
               hasActiveQuiz={exam.phase === 'active'}
               onResetProgress={() => {
+                if (exam.phase !== 'idle' && exam.config.kind === 'final-exam') dispatchExam({ type: 'RESET' })
                 resetProgress()
                 notify({ title: 'Progreso local reiniciado' })
               }}

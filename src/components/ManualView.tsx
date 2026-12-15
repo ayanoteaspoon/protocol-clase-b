@@ -14,6 +14,7 @@ import {
   Page,
   Switch,
 } from '@teaspoonlabs/protocol-apds'
+import { diagrams } from './ReadingDiagram'
 import { BlindSpot } from './blind-spot/BlindSpot'
 import { LessonDrill } from './LessonDrill'
 import { DailyReviewCard } from './DailyReviewCard'
@@ -191,6 +192,7 @@ function NotionMarkdown({ content, highlight, lessonId }: { content: string; hig
           )
         }
         if (block.startsWith('## ')) {
+          const Figure = diagrams.find(d => d.lesson === lessonId && d.heading === block.slice(3))?.Figure
           return (
             <Fragment key={idx}>
               <h2
@@ -200,6 +202,7 @@ function NotionMarkdown({ content, highlight, lessonId }: { content: string; hig
               >
                 {renderInline(block.slice(3), highlight)}
               </h2>
+              {Figure && <Figure />}
               {lessonId === 'ch2-l3' && block === '## Los espejos y los puntos ciegos' && <BlindSpot />}
             </Fragment>
           )
@@ -295,7 +298,12 @@ export function ManualView({
   const [view, setView] = useState(() => {
     if (targetPage) return { ...findLessonForTargetPage(STUDY_CHAPTERS, chapter ?? 1, targetPage), highlight: '' }
     const requested = STUDY_CHAPTERS.find((ch) => ch.chapter === chapter)
-    return { chapter: requested ?? resume, lessonIndex: -1, highlight: '' }
+    return {
+      chapter: requested ?? resume,
+      lessonIndex: -1,
+      highlight: '',
+      focusFinal: !requested && finalUnlocked,
+    }
   })
   const { chapter: current, lessonIndex: lessonIdx } = view
   const activeLesson = current.lessons[lessonIdx]
@@ -322,6 +330,9 @@ export function ManualView({
     const step = section?.querySelector<HTMLElement>('ol button[aria-current="step"]')
     if (step && step.getBoundingClientRect().bottom > container.getBoundingClientRect().bottom) {
       step.scrollIntoView({ block: 'center' })
+    }
+    if ('focusFinal' in view && view.focusFinal) {
+      container.querySelector('#simulacro-final')?.scrollIntoView({ block: 'center' })
     }
     function updateChapter() {
       const top = container!.getBoundingClientRect().top + 120
@@ -732,7 +743,7 @@ export function ManualView({
                                 ))}
                               </ul>
                               <p className="text-xs">
-                                Mientras tanto, puedes usar el Simulador independiente o el Repaso del día.
+                                Mientras tanto, puedes practicar por tema o hacer el Repaso del día.
                               </p>
                             </div>
                           ) : (
@@ -747,12 +758,12 @@ export function ManualView({
                                 <div className="rounded-xl bg-surface-container-high/70 p-3 text-xs text-on-surface">
                                   <p className="font-semibold">
                                     {finalExam.passed
-                                      ? `¡Curso completado! Mejor puntaje: ${finalExam.bestScore}/${finalExam.maxScore} pts (${finalExam.attempts} ${finalExam.attempts === 1 ? 'intento' : 'intentos'}).`
+                                      ? `¡Curso completado! Último: ${finalExam.lastScore}/${finalExam.maxScore} pts. Mejor: ${finalExam.bestScore}/${finalExam.maxScore} pts (${finalExam.attempts} ${finalExam.attempts === 1 ? 'intento' : 'intentos'}).`
                                       : `Último intento: ${finalExam.lastScore}/${finalExam.maxScore} pts. Tu progreso de capítulos sigue intacto.`}
                                   </p>
                                   {finalExam.weakTopics.length > 0 && (
                                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                      <span className="text-on-surface-variant">Temas por reforzar:</span>
+                                      <span className="text-on-surface-variant">Por reforzar del último intento:</span>
                                       {finalExam.weakTopics.map((slug) => {
                                         const topic = TOPIC_MAP[slug]
                                         const ch = STUDY_CHAPTERS.find((c) => c.chapter === topic.chapter)
@@ -761,7 +772,7 @@ export function ManualView({
                                             key={slug}
                                             variant="surface"
                                             size="sm"
-                                            className="min-h-[36px]"
+                                            className="min-h-[44px]"
                                             onClick={() => ch && open(ch, 0)}
                                           >
                                             Cap. {topic.chapter}: {topic.shortTitle}

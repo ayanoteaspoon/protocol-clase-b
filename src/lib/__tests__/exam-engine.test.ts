@@ -60,10 +60,10 @@ const sampleQuestions: Question[] = [
 ]
 
 describe('exam-engine state machine', () => {
-  it('refuses a scored official-format attempt without three approved double-point items', () => {
-    expect(buildOfficialExamQuestions(QUESTIONS)).toEqual([])
-    const pool = Array.from({ length: 35 }, (_, i) => ({ ...sampleQuestions[0]!, id: `fixture-${i}`, doublePoints: i < 3 }))
-    const picked = buildOfficialExamQuestions(pool)
+  it('refuses a scored official-format attempt without three approved double-point items and builds 35 when ready', () => {
+    const insufficient = QUESTIONS.filter((q) => !q.doublePoints || q.id === 'cb-c05-sri-2')
+    expect(buildOfficialExamQuestions(insufficient)).toEqual([])
+    const picked = buildOfficialExamQuestions(QUESTIONS)
     expect(picked).toHaveLength(OFFICIAL_EXAM_QUESTIONS)
     expect(picked.filter((q) => q.doublePoints)).toHaveLength(OFFICIAL_DOUBLE_POINT_COUNT)
     expect(scoreExam(picked, {}, 'official').maxScore).toBe(OFFICIAL_MAX_SCORE)
